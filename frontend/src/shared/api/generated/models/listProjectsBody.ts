@@ -6,10 +6,9 @@
  */
 
 export type ListProjectsBody = {
-  mine?: boolean;
   /**
      * @maxLength 64
      * @pattern ^(?!-)(?!.*--)(?!.*-$)[A-Za-z0-9-]+$
      */
-  username?: string;
+  username: string;
 };

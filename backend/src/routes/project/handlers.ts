@@ -36,22 +36,13 @@ export const listProjects: RouteHandler<{
   Body: contracts.ListProjectsRequest;
   Reply: contracts.ListProjectsResponse;
 }> = async (req, res) => {
-  const { mine, username } = req.body;
+  const { username } = req.body;
 
-  const query = req.server.drizzle
+  const projects = await req.server.drizzle
     .select({ project: tables.project })
-    .from(tables.project);
-
-  if (mine === true) {
-    query
-      .where(eq(tables.project.userId, req.user.userId));
-  } else if (username !== undefined) {
-    query
-      .leftJoin(tables.profile, eq(tables.profile.userId, tables.project.userId))
-      .where(eq(tables.profile.username, username));
-  }
-
-  const projects = await query;
+    .from(tables.project)
+    .innerJoin(tables.profile, eq(tables.profile.userId, tables.project.userId))
+    .where(eq(tables.profile.username, username));
 
   return res.code(200).send(projects.map(({ project }) => ({
     ...project,

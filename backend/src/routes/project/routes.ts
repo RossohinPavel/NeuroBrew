@@ -29,13 +29,11 @@ export const projectRoutes: FastifyPluginAsync = async (server) => {
   }, handlers.getProject);
 
   server.post(".list", {
-    preHandler: async (req) => req.body.mine ? await requireAccessToken(req) : undefined,
     schema: {
       operationId: "listProjects",
       summary: "List projects",
-      description: "Lists projects by username or the authenticated user when mine=true.",
+      description: "Lists projects by username.",
       tags: ["project"],
-      security: [{}, { bearerAuth: [] }],
       body: toJsonSchema(
         contracts.ListProjectsRequestSchema,
         { typeMode: "input", errorMode: "throw" },
@@ -46,7 +44,6 @@ export const projectRoutes: FastifyPluginAsync = async (server) => {
           { typeMode: "output", errorMode: "throw" },
         ),
         400: { $ref: "HttpError" },
-        401: { $ref: "HttpError" },
         500: { $ref: "HttpError" },
       },
     },

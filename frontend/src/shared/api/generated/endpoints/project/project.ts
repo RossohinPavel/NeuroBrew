@@ -99,11 +99,6 @@ export type listProjectsResponse400 = {
   status: 400
 }
 
-export type listProjectsResponse401 = {
-  data: Def0
-  status: 401
-}
-
 export type listProjectsResponse500 = {
   data: Def0
   status: 500
@@ -112,7 +107,7 @@ export type listProjectsResponse500 = {
 export type listProjectsResponseSuccess = (listProjectsResponse200) & {
   headers: Headers;
 };
-export type listProjectsResponseError = (listProjectsResponse400 | listProjectsResponse401 | listProjectsResponse500) & {
+export type listProjectsResponseError = (listProjectsResponse400 | listProjectsResponse500) & {
   headers: Headers;
 };
 
@@ -127,7 +122,7 @@ export const getListProjectsUrl = () => {
 }
 
 /**
- * Lists projects by username or the authenticated user when mine=true.
+ * Lists projects by username.
  * @summary List projects
  */
 export const listProjects = async (listProjectsBody: ListProjectsBody, options?: Parameters<typeof apiFetch>[1]): Promise<listProjectsResponse> => {

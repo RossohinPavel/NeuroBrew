@@ -16,8 +16,7 @@ export const ProjectResponseSchema = v.object({
 });
 
 export const ListProjectsRequestSchema = v.object({
-  mine: v.optional(v.boolean()),
-  username: v.optional(fields.UsernameInputSchema),
+  username: fields.UsernameInputSchema,
 });
 
 export const ListProjectsResponseSchema = v.array(ProjectResponseSchema);
