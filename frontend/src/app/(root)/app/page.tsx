@@ -4,6 +4,6 @@ import { redirect } from "next/navigation";
 export const instant = false;
 
 /** Перенаправляет посетителя из раздела приложения на главную страницу. */
-export default function App() {
+export default function Page() {
   redirect("/");
 }
