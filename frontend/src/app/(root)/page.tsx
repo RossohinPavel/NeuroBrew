@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { Suspense } from "react";
 import { ChangelogList } from "@/entities/changelog";
+import { MyProjectsList } from "@/entities/my-projects";
 import { getPayload } from "@/entities/session";
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/shadcn/ui/card";
 
@@ -21,7 +22,18 @@ export default async function Page() {
   return (
     <main className="flex min-h-0 flex-1 flex-col p-4">
       <div className="grid flex-1 grid-cols-4 gap-4">
-        <section className="col-span-1" />
+        <section className="col-span-1">
+          <Card className="h-full">
+            <CardHeader className="border-b">
+              <CardTitle>Мои проекты</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {/* Этот компонент обязателен на основной странице. */}
+              {/* Его результат нужно дождаться перед рендером. */}
+              <MyProjectsList username={payload.username} />
+            </CardContent>
+          </Card>
+        </section>
         <section className="col-span-2">
           <Card className="h-full">
             <CardHeader>
