@@ -2,7 +2,7 @@ import { RiStarLine } from "@remixicon/react";
 import { cacheLife, cacheTag } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { listProjects } from "@/shared/api/generated/endpoints";
+import { getProject, listProjects } from "@/shared/api/generated/endpoints";
 import { Button } from "@/shared/shadcn/ui/button";
 import {
   Item,
@@ -16,6 +16,39 @@ import {
 import { buildUriPath } from "@/shared/utils";
 import type { ComponentProps } from "react";
 
+
+/** Загружает проект пользователя и показывает его название и дату создания. */
+export async function Project({
+  username,
+  name,
+}: {
+  username: string;
+  name: string;
+}) {
+  "use cache: remote";
+
+  cacheLife("minutes");
+  cacheTag(`project:${username}:${name}`);
+
+  const response = await getProject({ username, name });
+
+  if (response.status !== 200) {
+    notFound();
+  }
+
+  const project = response.data;
+  const createdAt = new Date(project.createdAt)
+    .toLocaleDateString("ru-RU", { timeZone: "Europe/Moscow" });
+
+  return (
+    <>
+      <h1 className="text-xl font-semibold">{project.name}</h1>
+      <p className="text-sm text-muted-foreground">
+        Дата создания: <time dateTime={project.createdAt}>{createdAt}</time>
+      </p>
+    </>
+  );
+}
 
 /** Загружает и показывает кешируемый список проектов пользователя. */
 export async function UserProjects({
