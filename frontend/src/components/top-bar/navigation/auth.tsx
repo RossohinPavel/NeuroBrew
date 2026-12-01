@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { buttonVariants } from "@/shared/shadcn/ui/button";
+import { Avatar, AvatarFallback } from "@/shared/shadcn/ui/avatar";
+import { Button } from "@/shared/shadcn/ui/button";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -12,12 +13,14 @@ import {
   NavigationMenuTrigger,
 } from "@/shared/shadcn/ui/navigation-menu";
 import { Separator } from "@/shared/shadcn/ui/separator";
+import { buildUriPath } from "@/shared/utils";
 
 
 /** Отображает навигацию для авторизованного пользователя. */
 export function AuthenticatedNavigation({ username }: { username: string }) {
   const [value, setValue] = useState<string | null>(null);
-  
+  const profileHref = buildUriPath(username);
+
   return (
     <NavigationMenu
       align="end"
@@ -27,21 +30,32 @@ export function AuthenticatedNavigation({ username }: { username: string }) {
         if (eventDetails.reason === "trigger-hover") {
           return;
         }
+
         setValue(nextValue as string | null);
       }}
     >
       <NavigationMenuList>
         <NavigationMenuItem value="user-menu">
           <NavigationMenuTrigger
-            className={buttonVariants({ variant: "secondary", size: "lg" })}
+            className="size-8 rounded-full p-0 [&>svg]:hidden"
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                className="rounded-full"
+                aria-label={`Меню пользователя ${username}`}
+              />
+            }
           >
-            {username}
+            <Avatar>
+              <AvatarFallback>{username.charAt(0).toUpperCase()}</AvatarFallback>
+            </Avatar>
           </NavigationMenuTrigger>
           <NavigationMenuContent className="min-w-40">
             <NavigationMenuLink
-              href={`/${encodeURIComponent(username)}`}
+              href={profileHref}
               closeOnClick
-              render={<Link href={`/${encodeURIComponent(username)}`} />}
+              render={<Link href={profileHref} />}
             >
               Profile
             </NavigationMenuLink>

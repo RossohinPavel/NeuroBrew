@@ -3,10 +3,10 @@
 import { revalidateTag } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import type { CreateFileRequest } from "@shared/contracts";
 import * as session from "@/entities/session";
 import { createFile } from "@/shared/api/generated/endpoints";
 import type { ActionResponse } from "@/shared/types/server-action";
+import type { CreateFileRequest } from "@shared/contracts";
 
 
 /** Создает файл в проекте текущего пользователя и обновляет список файлов. */
