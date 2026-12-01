@@ -73,4 +73,26 @@ export const projectRoutes: FastifyPluginAsync = async (server) => {
       },
     },
   }, handlers.createProject);
+
+  server.post(".delete", {
+    onRequest: requireAccessToken,
+    schema: {
+      operationId: "deleteProject",
+      summary: "Delete a project",
+      description: "Deletes a project owned by the authenticated user.",
+      tags: ["project"],
+      security: [{ bearerAuth: [] }],
+      body: toJsonSchema(
+        contracts.DeleteProjectRequestSchema,
+        { typeMode: "input", errorMode: "throw" },
+      ),
+      response: {
+        204: { type: "null" },
+        400: { $ref: "HttpError" },
+        401: { $ref: "HttpError" },
+        404: { $ref: "HttpError" },
+        500: { $ref: "HttpError" },
+      },
+    },
+  }, handlers.deleteProject);
 };

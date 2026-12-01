@@ -29,8 +29,13 @@ export const CreateProjectRequestSchema = v.object({
   )),
 });
 
+export const DeleteProjectRequestSchema = v.object({
+  name: fields.ProjectNameInputSchema,
+});
+
 export type GetProjectRequest = v.InferInput<typeof GetProjectRequestSchema>;
 export type ProjectResponse = v.InferOutput<typeof ProjectResponseSchema>;
 export type ListProjectsRequest = v.InferInput<typeof ListProjectsRequestSchema>;
 export type ListProjectsResponse = v.InferOutput<typeof ListProjectsResponseSchema>;
 export type CreateProjectRequest = v.InferInput<typeof CreateProjectRequestSchema>;
+export type DeleteProjectRequest = v.InferInput<typeof DeleteProjectRequestSchema>;

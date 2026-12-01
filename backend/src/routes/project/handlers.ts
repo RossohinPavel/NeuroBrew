@@ -91,3 +91,21 @@ export const createProject: RouteHandler<{
   });
 };
 
+// Удаляет проект текущего пользователя вместе с его файлами.
+export const deleteProject: RouteHandler<{
+  Body: contracts.DeleteProjectRequest;
+}> = async (req, res) => {
+  const result = await req.server.drizzle
+    .delete(tables.project)
+    .where(and(
+      eq(tables.project.userId, req.user.userId),
+      eq(tables.project.name, req.body.name),
+    ));
+
+  if (result.count === 0) {
+    throw req.server.httpErrors.notFound("Project not found");
+  }
+
+  return res.code(204).send();
+};
+

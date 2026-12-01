@@ -8,6 +8,7 @@ import type {
   CreateProject201,
   CreateProjectBody,
   Def0,
+  DeleteProjectBody,
   GetProject200,
   GetProjectBody,
   ListProjects200Item,
@@ -191,6 +192,64 @@ export const createProject = async (createProjectBody: CreateProjectBody, option
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(createProjectBody)
+  }
+);}
+
+
+export type deleteProjectResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deleteProjectResponse400 = {
+  data: Def0
+  status: 400
+}
+
+export type deleteProjectResponse401 = {
+  data: Def0
+  status: 401
+}
+
+export type deleteProjectResponse404 = {
+  data: Def0
+  status: 404
+}
+
+export type deleteProjectResponse500 = {
+  data: Def0
+  status: 500
+}
+
+export type deleteProjectResponseSuccess = (deleteProjectResponse204) & {
+  headers: Headers;
+};
+export type deleteProjectResponseError = (deleteProjectResponse400 | deleteProjectResponse401 | deleteProjectResponse404 | deleteProjectResponse500) & {
+  headers: Headers;
+};
+
+export type deleteProjectResponse = (deleteProjectResponseSuccess | deleteProjectResponseError)
+
+export const getDeleteProjectUrl = () => {
+
+
+
+
+  return `/project.delete`
+}
+
+/**
+ * Deletes a project owned by the authenticated user.
+ * @summary Delete a project
+ */
+export const deleteProject = async (deleteProjectBody: DeleteProjectBody, options?: Parameters<typeof apiFetch>[1]): Promise<deleteProjectResponse> => {
+
+  return apiFetch<deleteProjectResponse>(getDeleteProjectUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(deleteProjectBody)
   }
 );}
 

@@ -14,6 +14,7 @@ export * from './createFileBodyType';
 export * from './createProject201';
 export * from './createProjectBody';
 export * from './def0';
+export * from './deleteProjectBody';
 export * from './getFile200';
 export * from './getFile200Type';
 export * from './getFileBody';
