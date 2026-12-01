@@ -6,10 +6,12 @@ export const EmailInputSchema = v.pipe(
 );
 
 // Имя проекта допускает латинские буквы, цифры и одиночные дефисы внутри имени.
+// Значение new зарезервировано для маршрута создания проекта.
 // Проверка через regex сохраняется при преобразовании схемы в JSON Schema.
 export const ProjectNameInputSchema = v.pipe(
   v.string(),
   v.maxLength(128),
+  v.notValue("new"),
   v.regex(/^(?!-)(?!.*--)(?!.*-$)[A-Za-z0-9-]+$/),
 );
 
