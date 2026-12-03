@@ -4,19 +4,16 @@ import type { ApiRequestInit } from "@/shared/api/fetcher";
 import { refresh as refreshRequest } from "@/shared/api/generated/endpoints";
 import type { Login200, Refresh200, Register201 } from "@/shared/api/generated/models";
 import { ENV } from "@/shared/env";
+import type { CurrentUserResponse } from "@shared/contracts";
 import type { ResponseCookie } from "next/dist/compiled/@edge-runtime/cookies";
 import type { NextRequest, NextResponse } from "next/server";
 
 
 export const ACCESS_TOKEN_COOKIE = "access-token";
 export const REFRESH_TOKEN_COOKIE = "refresh-token";
-export const USER_ID_COOKIE = "user-id";
-export const USERNAME_COOKIE = "username";
+export const USER_SESSION_COOKIE = "user-session";
 
-export type SessionPayload = {
-  userId: number;
-  username: string;
-};
+export type SessionPayload = Pick<CurrentUserResponse, "id" | "username">;
 
 const COOKIE_CONFIG: Partial<ResponseCookie> = {
   secure: ENV.NODE_ENV === "production",
@@ -29,22 +26,26 @@ export const clear = (responseCookies: Pick<NextResponse["cookies"], "delete">) 
   responseCookies
     .delete(ACCESS_TOKEN_COOKIE)
     .delete(REFRESH_TOKEN_COOKIE)
-    .delete(USER_ID_COOKIE)
-    .delete(USERNAME_COOKIE);
+    .delete(USER_SESSION_COOKIE);
 };
 
-/** Возвращает данные пользователя из cookie, если они заполнены корректно. */
+/** Возвращает данные пользователя из cookie, если закодированный JSON удалось прочитать. */
 export const getPayload = (
   cookieStore: Pick<NextRequest["cookies"], "get">,
 ): SessionPayload | undefined => {
-  const userId = Number(cookieStore.get(USER_ID_COOKIE)?.value);
-  const username = cookieStore.get(USERNAME_COOKIE)?.value;
+  const value = cookieStore.get(USER_SESSION_COOKIE)?.value;
 
-  if (username === undefined || !Number.isSafeInteger(userId)) {
-    return undefined;
+  if (value === undefined) {
+    return;
   }
 
-  return { userId, username };
+  try {
+    const json = Buffer.from(value, "base64").toString("utf8");
+
+    return JSON.parse(json) as SessionPayload;
+  } catch {
+    return;
+  }
 };
 
 /** Возвращает настройки запросов к API при наличии access token в cookie. */
@@ -94,10 +95,9 @@ export const getApiOption = (
   };
 };
 
-/** Проверяет наличие userId и username в cookie запроса. */
+/** Проверяет наличие cookie с данными пользователя в запросе. */
 export const hasPayload = (requestCookies: Pick<NextRequest["cookies"], "get">) =>
-  requestCookies.get(USER_ID_COOKIE) !== undefined &&
-  requestCookies.get(USERNAME_COOKIE) !== undefined;
+  requestCookies.get(USER_SESSION_COOKIE) !== undefined;
 
 /** Проверяет наличие обоих токенов сессии в cookie запроса. */
 export const hasTokens = (requestCookies: Pick<NextRequest["cookies"], "get">) =>
@@ -152,16 +152,16 @@ export const set = (
   });
 
   if ("user" in data) {
-    responseCookies.set({
-      ...COOKIE_CONFIG,
-      name: USER_ID_COOKIE,
-      value: String(data.user.id),
-    });
+    const payload: SessionPayload = {
+      id: data.user.id,
+      username: data.user.username,
+    };
 
     responseCookies.set({
       ...COOKIE_CONFIG,
-      name: USERNAME_COOKIE,
-      value: data.user.username,
+      httpOnly: true,
+      name: USER_SESSION_COOKIE,
+      value: Buffer.from(JSON.stringify(payload), "utf8").toString("base64"),
     });
   }
 };
