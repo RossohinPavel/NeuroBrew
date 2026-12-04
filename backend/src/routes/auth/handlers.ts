@@ -98,24 +98,3 @@ export const refresh: RouteHandler<{
     expiresIn: 900,
   });
 };
-
-export const me: RouteHandler<{
-  Reply: contracts.CurrentUserResponse;
-}> = async (req, res) => {
-  const { userId } = req.user;
-
-  const [user] = await req.server.drizzle
-    .select()
-    .from(tables.user)
-    .where(eq(tables.user.id, userId))
-    .limit(1);
-
-  if (!user) {
-    throw req.server.httpErrors.unauthorized("Invalid access token");
-  }
-
-  return res.code(200).send({
-    ...user,
-    createdAt: user.createdAt.toISOString(),
-  });
-};

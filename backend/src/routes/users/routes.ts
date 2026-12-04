@@ -4,13 +4,13 @@ import type { FastifyPluginAsync } from "fastify";
 import { toJsonSchema } from "@valibot/to-json-schema";
 
 
-export const userRoutes: FastifyPluginAsync = async (server) => {
+export const usersRoutes: FastifyPluginAsync = async (server) => {
   server.post(".get", {
     schema: {
       operationId: "getUser",
       summary: "Get a user",
       description: "Returns a user by username.",
-      tags: ["user"],
+      tags: ["users"],
       body: toJsonSchema(
         contracts.GetUserRequestSchema,
         { typeMode: "input", errorMode: "throw" },

@@ -66,7 +66,7 @@ export const getGetUserUrl = () => {
 
 
 
-  return `/user.get`
+  return `/users.get`
 }
 
 /**
