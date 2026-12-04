@@ -14,12 +14,11 @@ export const getUser: RouteHandler<{
     .select({
       id: tables.user.id,
       email: tables.user.email,
-      username: tables.profile.username,
+      username: tables.user.username,
       createdAt: tables.user.createdAt,
     })
     .from(tables.user)
-    .innerJoin(tables.profile, eq(tables.profile.userId, tables.user.id))
-    .where(eq(tables.profile.username, username))
+    .where(eq(tables.user.username, username))
     .limit(1);
 
   if (!user) {

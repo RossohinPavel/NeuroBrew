@@ -16,9 +16,9 @@ export const getFile: RouteHandler<{
     .select({ file: tables.file })
     .from(tables.file)
     .innerJoin(tables.project, eq(tables.file.projectId, tables.project.id))
-    .innerJoin(tables.profile, eq(tables.project.userId, tables.profile.userId))
+    .innerJoin(tables.user, eq(tables.project.userId, tables.user.id))
     .where(and(
-      eq(tables.profile.username, username),
+      eq(tables.user.username, username),
       eq(tables.project.name, projectName),
       eq(tables.file.name, name),
     ))
@@ -46,9 +46,9 @@ export const listFiles: RouteHandler<{
     .select({ file: tables.file })
     .from(tables.file)
     .innerJoin(tables.project, eq(tables.file.projectId, tables.project.id))
-    .innerJoin(tables.profile, eq(tables.project.userId, tables.profile.userId))
+    .innerJoin(tables.user, eq(tables.project.userId, tables.user.id))
     .where(and(
-      eq(tables.profile.username, username),
+      eq(tables.user.username, username),
       eq(tables.project.name, projectName),
     ));
 

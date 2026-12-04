@@ -13,9 +13,9 @@ export const getProject: RouteHandler<{
   const [result] = await req.server.drizzle
     .select({ project: tables.project })
     .from(tables.project)
-    .innerJoin(tables.profile, and(
-      eq(tables.project.userId, tables.profile.userId),
-      eq(tables.profile.username, username),
+    .innerJoin(tables.user, and(
+      eq(tables.project.userId, tables.user.id),
+      eq(tables.user.username, username),
     ))
     .where(eq(tables.project.name, name))
     .limit(1);
@@ -41,8 +41,8 @@ export const listProjects: RouteHandler<{
   const projects = await req.server.drizzle
     .select({ project: tables.project })
     .from(tables.project)
-    .innerJoin(tables.profile, eq(tables.profile.userId, tables.project.userId))
-    .where(eq(tables.profile.username, username));
+    .innerJoin(tables.user, eq(tables.user.id, tables.project.userId))
+    .where(eq(tables.user.username, username));
 
   return res.code(200).send(projects.map(({ project }) => ({
     ...project,
