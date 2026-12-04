@@ -1,17 +1,22 @@
+"use client";
+
 import Link from "next/link";
-import { UserProjects } from "@/entities/project";
+import { useAuth } from "@/entities/session/provider";
 import { Button } from "@/shared/shadcn/ui/button";
 import { Separator } from "@/shared/shadcn/ui/separator";
+import type { ReactNode } from "react";
 
 
 /** Показывает вкладку проектов и действие создания для владельца профиля. */
 export function ProjectsTab({
   username,
-  isAuthor,
+  children,
 }: {
   username: string;
-  isAuthor: boolean;
+  children: ReactNode;
 }) {
+  const isAuthor = useAuth()?.username === username;
+
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between px-3">
@@ -25,7 +30,7 @@ export function ProjectsTab({
       <div className="px-3">
         <Separator />
       </div>
-      <UserProjects className="pt-1.5" username={username} />
+      {children}
     </div>
   );
 }
