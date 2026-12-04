@@ -6,16 +6,14 @@ import { userSchema } from "./schema.js";
 
 /*
  * Первичный ключ userId ограничивает аккаунт одним профилем.
- * Имя пользователя ограничено 64 символами, чтобы не раздувать индекс;
- * точное ограничение определяется бизнес-логикой.
  */
 export const profile = userSchema.table("profile", {
   userId: integer()
     .primaryKey()
     .references(() => user.id, { onDelete: "cascade" }),
-  username: varchar({ length: 64 })
-    .notNull()
-    .unique(),
+  name: varchar({ length: 64 }),
+  bio: varchar({ length: 1024 }),
+  location: varchar({ length: 255 }),
 });
 
 export type ProfileInsert = InferInsertModel<typeof profile>;
