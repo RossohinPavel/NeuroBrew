@@ -1,13 +1,13 @@
-import { cookies } from "next/headers";
-import { getPayload } from "@/entities/session";
+"use client";
+
+import { useAuth } from "@/entities/session/provider";
 import { AuthenticatedNavigation } from "./auth";
 import { UnauthenticatedNavigation } from "./unauth";
 
 
-/** Выбирает навигацию по данным пользователя в cookie сессии. */
-export async function Navigation() {
-  const cookieStore = await cookies();
-  const payload = getPayload(cookieStore);
+/** Выбирает навигацию по данным пользователя из контекста авторизации. */
+export function Navigation() {
+  const payload = useAuth();
 
   if (payload !== undefined) {
     return <AuthenticatedNavigation username={payload.username} />;
