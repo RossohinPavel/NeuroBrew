@@ -4,16 +4,14 @@ import type { ApiRequestInit } from "@/shared/api/fetcher";
 import { refresh as refreshRequest } from "@/shared/api/generated/endpoints";
 import type { Login200, Refresh200, Register201 } from "@/shared/api/generated/models";
 import { ENV } from "@/shared/env";
-import type { CurrentUserResponse } from "@shared/contracts";
 import type { ResponseCookie } from "next/dist/compiled/@edge-runtime/cookies";
 import type { NextRequest, NextResponse } from "next/server";
+import type { SessionPayload } from "./types";
 
 
 export const ACCESS_TOKEN_COOKIE = "access-token";
 export const REFRESH_TOKEN_COOKIE = "refresh-token";
 export const USER_SESSION_COOKIE = "user-session";
-
-export type SessionPayload = Pick<CurrentUserResponse, "id" | "username">;
 
 const COOKIE_CONFIG: Partial<ResponseCookie> = {
   secure: ENV.NODE_ENV === "production",
