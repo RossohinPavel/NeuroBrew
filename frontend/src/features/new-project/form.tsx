@@ -4,6 +4,7 @@ import { valibotResolver } from "@hookform/resolvers/valibot";
 import { RiNumber1 } from "@remixicon/react";
 import { CreateProjectRequestSchema, type CreateProjectRequest } from "@shared/contracts";
 import { useRouter } from "next/navigation";
+import { useLayoutEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Button } from "@/shared/shadcn/ui/button";
 import {
@@ -31,6 +32,7 @@ export function NewProjectForm({ className }: { className?: string }) {
     resolver: valibotResolver(CreateProjectRequestSchema),
     defaultValues: { name: "", description: "" },
   });
+  const { reset } = form;
 
   const onSubmit = async (formData: CreateProjectRequest) => {
     form.clearErrors("root.server");
@@ -43,6 +45,9 @@ export function NewProjectForm({ className }: { className?: string }) {
 
     router.push(`/${encodeURIComponent(data.username)}?tab=projects`);
   };
+
+  // Очищает черновик при уходе со страницы, в том числе при её скрытии через Activity.
+  useLayoutEffect(() => reset, [reset]);
 
   return (
     <form
