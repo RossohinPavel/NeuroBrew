@@ -8,7 +8,7 @@ export const RefreshResponseSchema = v.object({
   expiresIn: v.number(),
 });
 
-// Данные текущего пользователя для ответа me и ответов авторизации.
+// Данные пользователя для ответов авторизации.
 export const CurrentUserResponseSchema = v.object({
   id: v.number(),
   email: v.string(),
@@ -19,13 +19,13 @@ export const CurrentUserResponseSchema = v.object({
 // Пароль ограничен печатными ASCII-символами без пробелов и требует буквы обоих регистров и цифру.
 export const RegisterRequestSchema = v.object({
   email: fields.EmailInputSchema,
+  username: fields.UsernameInputSchema,
   password: v.pipe(
     v.string(),
     v.minLength(8),
     v.maxLength(128),
     v.regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[\x21-\x7E]+$/),
   ),
-  username: fields.UsernameInputSchema,
 });
 
 export const RegisterResponseSchema = v.object({

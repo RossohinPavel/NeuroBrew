@@ -8,14 +8,14 @@
 export type RegisterBody = {
   email: string;
   /**
+     * @maxLength 64
+     * @pattern ^(?!-)(?!.*--)(?!.*-$)[A-Za-z0-9-]+$
+     */
+  username: string;
+  /**
      * @minLength 8
      * @maxLength 128
      * @pattern ^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[\x21-\x7E]+$
      */
   password: string;
-  /**
-     * @maxLength 64
-     * @pattern ^(?!-)(?!.*--)(?!.*-$)[A-Za-z0-9-]+$
-     */
-  username: string;
 };

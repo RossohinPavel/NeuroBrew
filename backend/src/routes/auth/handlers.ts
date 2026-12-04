@@ -9,39 +9,29 @@ export const register: RouteHandler<{
   Body: contracts.RegisterRequest;
   Reply: contracts.RegisterResponse;
 }> = async (req, res) => {
-  const { email, password, username } = req.body;
+  const { email, username, password } = req.body;
 
   const passwordHash = await hash(password);
 
-  // onConflictDoNothing пропускает вставку при конфликте уникальности по указанному target.
+  // onConflictDoNothing пропускает вставку при конфликте уникальности email или username.
   // В этом случае returning возвращает пустой массив, и мы выбрасываем ошибку 409,
   // чтобы откатить всю транзакцию. Остальные ошибки БД не подавляются.
   const user = await req.server.drizzle.transaction(async (tx) => {
     const [user] = await tx
       .insert(tables.user)
-      .values({ email, passwordHash })
-      .onConflictDoNothing({ target: tables.user.email })
-      .returning({
-        id: tables.user.id,
-        email: tables.user.email,
-        createdAt: tables.user.createdAt,
-      });
+      .values({ email, username, passwordHash })
+      .onConflictDoNothing()
+      .returning();
 
     if (!user) {
-      throw req.server.httpErrors.conflict("Email is already registered");
+      throw req.server.httpErrors.conflict("Email or username is already registered");
     }
 
-    const [userProfile] = await tx
+    await tx
       .insert(tables.profile)
-      .values({ userId: user.id, username })
-      .onConflictDoNothing({ target: tables.profile.username })
-      .returning({ username: tables.profile.username });
+      .values({ userId: user.id });
 
-    if (!userProfile) {
-      throw req.server.httpErrors.conflict("Username is already registered");
-    }
-
-    return { ...user, username: userProfile.username };
+    return user;
   });
 
   return res.code(201).send({
@@ -63,15 +53,8 @@ export const login: RouteHandler<{
   const { email, password } = req.body;
 
   const [user] = await req.server.drizzle
-    .select({
-      id: tables.user.id,
-      email: tables.user.email,
-      username: tables.profile.username,
-      createdAt: tables.user.createdAt,
-      passwordHash: tables.user.passwordHash,
-    })
+    .select()
     .from(tables.user)
-    .innerJoin(tables.profile, eq(tables.profile.userId, tables.user.id))
     .where(eq(tables.user.email, email))
     .limit(1);
 
@@ -122,14 +105,8 @@ export const me: RouteHandler<{
   const { userId } = req.user;
 
   const [user] = await req.server.drizzle
-    .select({
-      id: tables.user.id,
-      email: tables.user.email,
-      username: tables.profile.username,
-      createdAt: tables.user.createdAt,
-    })
+    .select()
     .from(tables.user)
-    .innerJoin(tables.profile, eq(tables.profile.userId, tables.user.id))
     .where(eq(tables.user.id, userId))
     .limit(1);
 
