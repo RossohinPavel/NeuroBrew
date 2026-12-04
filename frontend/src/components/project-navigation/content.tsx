@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useSelectedLayoutSegment } from "next/navigation";
+import { useAuth } from "@/entities/session/provider";
 import { Tabs, TabsList, TabsTrigger } from "@/shared/shadcn/ui/tabs";
 import { buildUriPath } from "@/shared/utils";
 
@@ -12,22 +13,32 @@ export function ProjectNavigation() {
     username: string;
     project: string;
   }>();
-  const projectHref = buildUriPath(username, project);
+  const segment = useSelectedLayoutSegment();
+  const isAuthor = useAuth()?.username === username;
 
   return (
-    <Tabs value={""}>
+    <Tabs value={segment === "settings" ? "settings" : "files"}>
       <TabsList
         variant="line"
         aria-label="Навигация проекта"
         render={<nav />}
       >
         <TabsTrigger
-          value=""
+          value="files"
           nativeButton={false}
-          render={<Link href={projectHref} />}
+          render={<Link href={buildUriPath(username, project)} />}
         >
           Files
         </TabsTrigger>
+        {isAuthor && (
+          <TabsTrigger
+            value="settings"
+            nativeButton={false}
+            render={<Link href={buildUriPath(username, project, "settings")} />}
+          >
+            Settings
+          </TabsTrigger>
+        )}
       </TabsList>
     </Tabs>
   );

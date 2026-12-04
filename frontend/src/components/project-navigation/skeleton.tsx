@@ -1,12 +1,12 @@
 import { Tabs, TabsList, TabsTrigger } from "@/shared/shadcn/ui/tabs";
 
 
-/** Сохраняет размеры навигации проекта во время загрузки её содержимого. */
+/** Показывает вкладку файлов во время загрузки навигации проекта. */
 export function ProjectNavigationSkeleton() {
   return (
-    <Tabs value="">
+    <Tabs value="files">
       <TabsList variant="line" render={<nav inert />}>
-        <TabsTrigger value="">Files</TabsTrigger>
+        <TabsTrigger value="files">Files</TabsTrigger>
       </TabsList>
     </Tabs>
   );
