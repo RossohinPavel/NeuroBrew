@@ -28,7 +28,13 @@ export const apiFetch = async <T>(url: string | URL, options: ApiRequestInit): P
     response = await processResponse(response, requestUrl, fetchOptions);
   }
 
-  const data = await response.json() as unknown;
+  let data: unknown;
+
+  if (response.status === 204) {
+    data = undefined;
+  } else {
+    data = await response.json() as unknown;
+  }
 
   if (response.status >= 500) {
     throw new Error(
