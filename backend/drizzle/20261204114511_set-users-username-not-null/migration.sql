@@ -1,0 +1,1 @@
+ALTER TABLE "users"."users" ALTER COLUMN "username" SET NOT NULL;
