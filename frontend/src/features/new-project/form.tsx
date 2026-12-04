@@ -32,7 +32,6 @@ export function NewProjectForm({ className }: { className?: string }) {
     resolver: valibotResolver(CreateProjectRequestSchema),
     defaultValues: { name: "", description: "" },
   });
-  const { reset } = form;
 
   const onSubmit = async (formData: CreateProjectRequest) => {
     form.clearErrors("root.server");
@@ -47,7 +46,7 @@ export function NewProjectForm({ className }: { className?: string }) {
   };
 
   // Очищает черновик при уходе со страницы, в том числе при её скрытии через Activity.
-  useLayoutEffect(() => reset, [reset]);
+  useLayoutEffect(() => form.reset, [form.reset]);
 
   return (
     <form
