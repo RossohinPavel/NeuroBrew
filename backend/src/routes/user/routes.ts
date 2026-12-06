@@ -5,14 +5,14 @@ import { requireAccessToken } from "../../session/session.guard.js";
 import { toJsonSchema } from "@valibot/to-json-schema";
 
 
-export const meRoutes: FastifyPluginAsync = async (server) => {
-  server.post(".get", {
+export const userRoutes: FastifyPluginAsync = async (server) => {
+  server.get("/account", {
     onRequest: requireAccessToken,
     schema: {
-      operationId: "getMe",
-      summary: "Get current user",
-      description: "Returns the currently authenticated user.",
-      tags: ["me"],
+      operationId: "getAccount",
+      summary: "Get account information",
+      description: "Returns account information for the authenticated user.",
+      tags: ["user"],
       security: [{ bearerAuth: [] }],
       response: {
         200: toJsonSchema(contracts.CurrentUserResponseSchema, {
