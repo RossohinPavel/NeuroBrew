@@ -11,7 +11,7 @@ import { usersRoutes } from "./users/routes.js";
 // Подключает разделы API с их маршрутными префиксами.
 export const apiRoutes: FastifyPluginAsync = async (server) => {
   server.register(healthRoutes, { prefix: "/health" });
-  server.register(changelogRoutes, { prefix: "/metadata.changelog" });
+  server.register(changelogRoutes, { prefix: "/changelog" });
   server.register(authRoutes, { prefix: "/auth" });
   server.register(meRoutes, { prefix: "/me" });
   server.register(usersRoutes, { prefix: "/users" });

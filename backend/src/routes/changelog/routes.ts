@@ -6,7 +6,7 @@ import { toJsonSchema } from "@valibot/to-json-schema";
 
 
 export const changelogRoutes: FastifyPluginAsync = async (server) => {
-  server.post(".list", {
+  server.get("/", {
     schema: {
       operationId: "listChangelog",
       summary: "List changelog entries",
@@ -22,7 +22,7 @@ export const changelogRoutes: FastifyPluginAsync = async (server) => {
     },
   }, handlers.listChangelog);
 
-  server.post(".create", {
+  server.post("/", {
     schema: {
       operationId: "createChangelog",
       summary: "Create a changelog entry",

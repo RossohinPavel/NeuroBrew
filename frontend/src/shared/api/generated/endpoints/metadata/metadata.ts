@@ -57,7 +57,7 @@ export const getListChangelogUrl = () => {
 
 
 
-  return `/metadata.changelog.list`
+  return `/changelog/`
 }
 
 /**
@@ -69,7 +69,7 @@ export const listChangelog = async ( options?: Parameters<typeof apiFetch>[1]): 
   return apiFetch<listChangelogResponse>(getListChangelogUrl(),
   {
     ...options,
-    method: 'POST'
+    method: 'GET'
 
 
   }
@@ -105,7 +105,7 @@ export const getCreateChangelogUrl = () => {
 
 
 
-  return `/metadata.changelog.create`
+  return `/changelog/`
 }
 
 /**

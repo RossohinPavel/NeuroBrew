@@ -10,7 +10,7 @@ export const healthRoutes: FastifyPluginAsync = async (server) => {
   // Это упрощеный live запрос. Отвечат на вопрос - живы ли сервисы или нет. 
   // При чем, этот ответ именно для стороннего сервиса. Т.е. даже если процесс запущен, но
   // намертво завис (например, застрял в вечном цикле) - то мы считаем, что этот сервис мертв.
-  server.post(".live", {
+  server.get("/live", {
     schema: {
       operationId: "health",
       summary: "Check service health",
