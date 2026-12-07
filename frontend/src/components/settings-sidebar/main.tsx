@@ -14,7 +14,7 @@ export function SettingsSidebar({ activePage }: { activePage?: string }) {
   return (
     <Sidebar
       aria-label="Навигация по настройкам"
-      className="absolute! h-full! [&>[data-slot=sidebar-inner]]:bg-transparent! [&>[data-slot=sidebar-inner]]:ring-0! [&>[data-slot=sidebar-inner]]:shadow-none!"
+      className="absolute! h-full! *:bg-transparent! *:ring-0! *:shadow-none!"
       variant="floating"
     >
       <SidebarContent>
