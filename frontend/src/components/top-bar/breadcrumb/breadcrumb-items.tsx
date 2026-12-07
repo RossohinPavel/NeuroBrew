@@ -10,41 +10,57 @@ import {
 } from "@/shared/shadcn/ui/breadcrumb";
 
 
-/** Показывает уровни текущего пути после ссылки на главную. */
+/** Показывает выбранные уровни текущего пути после ссылки на главную. */
 export function BreadcrumbItems() {
   const pathname = usePathname();
+
+  if (pathname === "/") {
+    return null;
+  }
+
   // Намеренно не используем encodeURIComponent и decodeURIComponent:
   // имена профиля и проекта допускают только латинские буквы, цифры и дефис.
-  let previousHref = "";
-  let visibleCount = 0;
+  const { breadcrumbs } = pathname
+    .split("/")
+    .filter(Boolean)
+    .reduce(
+      (accumulator, name) => {
+        const href = `${accumulator.href}/${name}`;
+
+        return {
+          href,
+          breadcrumbs: [
+            ...accumulator.breadcrumbs,
+            { name, href, isCurrent: href === pathname },
+          ],
+        };
+      },
+      {
+        href: "",
+        breadcrumbs: [] as { name: string; href: string; isCurrent: boolean }[],
+      },
+    );
+
+  const visibleBreadcrumbs = breadcrumbs[0]?.name === "app"
+    ? breadcrumbs.slice(1, 2)
+    : breadcrumbs.slice(0, 2);
 
   return (
     <>
-      {pathname.split("/").map((name, index, segments) => {
-        if (name === "" || name === "app" || ++visibleCount > 2) {
-          previousHref += `${name}/`;
-          return null;
-        }
-
-        const href = `${previousHref}${name}`;
-        previousHref = `${href}/`;
-        const isCurrent = visibleCount === 2 || index === segments.length - 1;
-
-        return (
-          <Fragment key={href}>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink
-                render={<Link href={href} />}
-                className={isCurrent ? "text-foreground" : undefined}
-                aria-current={isCurrent ? "page" : undefined}
-              >
-                {name}
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-          </Fragment>
-        );
-      })}
+      {visibleBreadcrumbs.map(({ name, href, isCurrent }) => (
+        <Fragment key={href}>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink
+              render={<Link href={href} />}
+              className={isCurrent ? "text-foreground" : undefined}
+              aria-current={isCurrent ? "page" : undefined}
+            >
+              {name}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+        </Fragment>
+      ))}
     </>
   );
 }
