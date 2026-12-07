@@ -59,6 +59,13 @@ export function AuthenticatedNavigation({ username }: { username: string }) {
             >
               Profile
             </NavigationMenuLink>
+            <NavigationMenuLink
+              href="/app/settings"
+              closeOnClick
+              render={<Link href="/app/settings" />}
+            >
+              Settings
+            </NavigationMenuLink>
             <Separator className="my-1" />
             <NavigationMenuLink
               href="/app/logout"
