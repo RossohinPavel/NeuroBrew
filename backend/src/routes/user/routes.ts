@@ -6,12 +6,13 @@ import { toJsonSchema } from "@valibot/to-json-schema";
 
 
 export const userRoutes: FastifyPluginAsync = async (server) => {
-  server.get("/account", {
+  server.get("/", {
+    prefixTrailingSlash: "no-slash",
     onRequest: requireAccessToken,
     schema: {
-      operationId: "getAccount",
-      summary: "Get account information",
-      description: "Returns account information for the authenticated user.",
+      operationId: "getUser",
+      summary: "Get current user",
+      description: "Returns the authenticated user.",
       tags: ["user"],
       security: [{ bearerAuth: [] }],
       response: {
@@ -24,5 +25,5 @@ export const userRoutes: FastifyPluginAsync = async (server) => {
         500: { $ref: "HttpError" },
       },
     },
-  }, handlers.getAccount);
+  }, handlers.getUser);
 };

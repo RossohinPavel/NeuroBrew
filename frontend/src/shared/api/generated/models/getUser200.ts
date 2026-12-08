@@ -5,7 +5,7 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type GetAccount200 = {
+export type GetUser200 = {
   id: number;
   email: string;
   username: string;

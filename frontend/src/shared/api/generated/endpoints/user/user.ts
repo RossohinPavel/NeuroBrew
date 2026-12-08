@@ -6,55 +6,55 @@
  */
 import type {
   Def0,
-  GetAccount200
+  GetUser200
 } from '../../models';
 
 import { apiFetch } from '../../../fetcher';
 
-export type getAccountResponse200 = {
-  data: GetAccount200
+export type getUserResponse200 = {
+  data: GetUser200
   status: 200
 }
 
-export type getAccountResponse400 = {
+export type getUserResponse400 = {
   data: Def0
   status: 400
 }
 
-export type getAccountResponse401 = {
+export type getUserResponse401 = {
   data: Def0
   status: 401
 }
 
-export type getAccountResponse500 = {
+export type getUserResponse500 = {
   data: Def0
   status: 500
 }
 
-export type getAccountResponseSuccess = (getAccountResponse200) & {
+export type getUserResponseSuccess = (getUserResponse200) & {
   headers: Headers;
 };
-export type getAccountResponseError = (getAccountResponse400 | getAccountResponse401 | getAccountResponse500) & {
+export type getUserResponseError = (getUserResponse400 | getUserResponse401 | getUserResponse500) & {
   headers: Headers;
 };
 
-export type getAccountResponse = (getAccountResponseSuccess | getAccountResponseError)
+export type getUserResponse = (getUserResponseSuccess | getUserResponseError)
 
-export const getGetAccountUrl = () => {
-
-
+export const getGetUserUrl = () => {
 
 
-  return `/user/account`
+
+
+  return `/user`
 }
 
 /**
- * Returns account information for the authenticated user.
- * @summary Get account information
+ * Returns the authenticated user.
+ * @summary Get current user
  */
-export const getAccount = async ( options?: Parameters<typeof apiFetch>[1]): Promise<getAccountResponse> => {
+export const getUser = async ( options?: Parameters<typeof apiFetch>[1]): Promise<getUserResponse> => {
 
-  return apiFetch<getAccountResponse>(getGetAccountUrl(),
+  return apiFetch<getUserResponse>(getGetUserUrl(),
   {
     ...options,
     method: 'GET'

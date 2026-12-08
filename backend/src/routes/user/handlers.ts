@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import type { RouteHandler } from "fastify";
 
 
-export const getAccount: RouteHandler<{
+export const getUser: RouteHandler<{
   Reply: contracts.UserResponse;
 }> = async (req, res) => {
   const { userId } = req.user;
