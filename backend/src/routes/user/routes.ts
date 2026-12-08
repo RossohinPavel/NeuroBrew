@@ -26,4 +26,8 @@ export const userRoutes: FastifyPluginAsync = async (server) => {
       },
     },
   }, handlers.getUser);
+
+  // server.put("/email", { onRequest: requireAccessToken }, handlers.changeEmail);
+  // server.put("/username", { onRequest: requireAccessToken }, handlers.changeUsername);
+  // server.put("/password", { onRequest: requireAccessToken }, handlers.changePassword);
 };
