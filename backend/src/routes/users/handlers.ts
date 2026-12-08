@@ -5,18 +5,13 @@ import type { RouteHandler } from "fastify";
 
 
 export const getUser: RouteHandler<{
-  Body: contracts.GetUserRequest;
-  Reply: contracts.UserResponse;
+  Querystring: contracts.LookupUserQuery;
+  Reply: contracts.PublicUserResponse;
 }> = async (req, res) => {
-  const { username } = req.body;
+  const { username } = req.query;
 
   const [user] = await req.server.drizzle
-    .select({
-      id: tables.user.id,
-      email: tables.user.email,
-      username: tables.user.username,
-      createdAt: tables.user.createdAt,
-    })
+    .select()
     .from(tables.user)
     .where(eq(tables.user.username, username))
     .limit(1);

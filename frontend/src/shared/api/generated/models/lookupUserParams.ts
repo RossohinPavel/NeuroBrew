@@ -5,10 +5,10 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type GetUserBody = {
+export type LookupUserParams = {
   /**
-     * @maxLength 64
-     * @pattern ^(?!-)(?!.*--)(?!.*-$)[A-Za-z0-9-]+$
-     */
+   * @maxLength 64
+   * @pattern ^(?!-)(?!.*--)(?!.*-$)[A-Za-z0-9-]+$
+   */
   username: string;
 };

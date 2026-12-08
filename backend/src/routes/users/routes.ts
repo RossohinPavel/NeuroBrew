@@ -5,19 +5,19 @@ import { toJsonSchema } from "@valibot/to-json-schema";
 
 
 export const usersRoutes: FastifyPluginAsync = async (server) => {
-  server.post(".get", {
+  server.get("/lookup", {
     schema: {
-      operationId: "getUser",
-      summary: "Get a user",
-      description: "Returns a user by username.",
+      operationId: "lookupUser",
+      summary: "Look up a public user",
+      description: "Looks up a public user by the username query parameter.",
       tags: ["users"],
-      body: toJsonSchema(
-        contracts.GetUserRequestSchema,
+      querystring: toJsonSchema(
+        contracts.LookupUserQuerySchema,
         { typeMode: "input", errorMode: "throw" },
       ),
       response: {
         200: toJsonSchema(
-          contracts.UserResponseSchema,
+          contracts.PublicUserResponseSchema,
           { typeMode: "output", errorMode: "throw" },
         ),
         400: { $ref: "HttpError" },

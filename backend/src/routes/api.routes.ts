@@ -16,8 +16,8 @@ export const apiRoutes: FastifyPluginAsync = async (server) => {
   // Роуты бизнес-части приложения
   server.register(authRoutes, { prefix: "/auth" });
   server.register(userRoutes, { prefix: "/user" });
-  // Эти еще нужно зарефакторить
   server.register(usersRoutes, { prefix: "/users" });
+  // Эти еще нужно зарефакторить
   server.register(projectRoutes, { prefix: "/project" });
   server.register(fileRoutes, { prefix: "/file" });
 };

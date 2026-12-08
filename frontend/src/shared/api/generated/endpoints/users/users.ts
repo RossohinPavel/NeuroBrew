@@ -6,81 +6,68 @@
  */
 import type {
   Def0,
-  GetUser200,
-  GetUserBody
+  LookupUser200,
+  LookupUserParams
 } from '../../models';
 
 import { apiFetch } from '../../../fetcher';
 
-const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
-  const seen = new Set<string>();
-  const layers: [string, string | readonly string[]][][] = [];
-  for (const source of sources.reverse()) {
-    if (!source) continue;
-    const entries = source instanceof Headers
-      ? source.entries()
-      : Symbol.iterator in source
-        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
-        : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(source);
-    const layer: [string, string | readonly string[]][] = [];
-    for (const [name, value] of entries) {
-      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, typeof value === 'object' ? value : String(value)]);
-    }
-    for (const [name] of layer) seen.add(name.toLowerCase());
-    layers.push(layer);
-  }
-  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
-};
-
-export type getUserResponse200 = {
-  data: GetUser200
+export type lookupUserResponse200 = {
+  data: LookupUser200
   status: 200
 }
 
-export type getUserResponse400 = {
+export type lookupUserResponse400 = {
   data: Def0
   status: 400
 }
 
-export type getUserResponse404 = {
+export type lookupUserResponse404 = {
   data: Def0
   status: 404
 }
 
-export type getUserResponse500 = {
+export type lookupUserResponse500 = {
   data: Def0
   status: 500
 }
 
-export type getUserResponseSuccess = (getUserResponse200) & {
+export type lookupUserResponseSuccess = (lookupUserResponse200) & {
   headers: Headers;
 };
-export type getUserResponseError = (getUserResponse400 | getUserResponse404 | getUserResponse500) & {
+export type lookupUserResponseError = (lookupUserResponse400 | lookupUserResponse404 | lookupUserResponse500) & {
   headers: Headers;
 };
 
-export type getUserResponse = (getUserResponseSuccess | getUserResponseError)
+export type lookupUserResponse = (lookupUserResponseSuccess | lookupUserResponseError)
 
-export const getGetUserUrl = () => {
+export const getLookupUserUrl = (params: LookupUserParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `/users.get`
+  return stringifiedParams.length > 0 ? `/users/lookup?${stringifiedParams}` : `/users/lookup`
 }
 
 /**
- * Returns a user by username.
- * @summary Get a user
+ * Looks up a public user by the username query parameter.
+ * @summary Look up a public user
  */
-export const getUser = async (getUserBody: GetUserBody, options?: Parameters<typeof apiFetch>[1]): Promise<getUserResponse> => {
+export const lookupUser = async (params: LookupUserParams, options?: Parameters<typeof apiFetch>[1]): Promise<lookupUserResponse> => {
 
-  return apiFetch<getUserResponse>(getGetUserUrl(),
+  return apiFetch<lookupUserResponse>(getLookupUserUrl(params),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(getUserBody)
+    method: 'GET'
+
+
   }
 );}
 

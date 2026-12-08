@@ -2,7 +2,7 @@ import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
 import { notFound } from "next/navigation";
-import { getUser } from "@/shared/api/generated/endpoints";
+import { lookupUser } from "@/shared/api/generated/endpoints";
 
 
 /** Загружает и показывает кешируемые сведения о пользователе. */
@@ -10,9 +10,11 @@ export async function User({ username }: { username: string }) {
   "use cache: remote";
 
   cacheLife("hours");
-  cacheTag(`username:${username}`);
+  
+  const response = await lookupUser({ username });
 
-  const response = await getUser({ username });
+  const userId = response.status === 200 ? response.data.id : -1;
+  cacheTag(`user:${userId}`);
 
   if (response.status !== 200) {
     notFound();
