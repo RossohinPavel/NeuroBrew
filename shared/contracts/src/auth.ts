@@ -1,19 +1,12 @@
 import * as v from "valibot";
 import * as fields from "./fields.js";
+import { UserResponseSchema } from "./user.js";
 
 export const RefreshResponseSchema = v.object({
   accessToken: v.string(),
   refreshToken: v.string(),
   tokenType: v.literal("Bearer"),
   expiresIn: v.number(),
-});
-
-// Данные пользователя для ответов авторизации.
-export const CurrentUserResponseSchema = v.object({
-  id: v.number(),
-  email: v.string(),
-  username: v.string(),
-  createdAt: v.string(),
 });
 
 // Пароль ограничен печатными ASCII-символами без пробелов и требует буквы обоих регистров и цифру.
@@ -30,7 +23,7 @@ export const RegisterRequestSchema = v.object({
 
 export const RegisterResponseSchema = v.object({
   ...RefreshResponseSchema.entries,
-  user: CurrentUserResponseSchema,
+  user: UserResponseSchema,
 });
 
 // Добавлять дополнительные проверки для пароля в схеме логина не имеет большого смысла. 
@@ -46,7 +39,6 @@ export const LoginRequestSchema = v.object({
 });
 
 export type RefreshResponse = v.InferOutput<typeof RefreshResponseSchema>;
-export type CurrentUserResponse = v.InferOutput<typeof CurrentUserResponseSchema>;
 export type RegisterRequest = v.InferInput<typeof RegisterRequestSchema>;
 export type RegisterResponse = v.InferOutput<typeof RegisterResponseSchema>;
 export type LoginRequest = v.InferInput<typeof LoginRequestSchema>;

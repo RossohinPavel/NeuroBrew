@@ -15,7 +15,7 @@ export const userRoutes: FastifyPluginAsync = async (server) => {
       tags: ["user"],
       security: [{ bearerAuth: [] }],
       response: {
-        200: toJsonSchema(contracts.CurrentUserResponseSchema, {
+        200: toJsonSchema(contracts.UserResponseSchema, {
           typeMode: "output",
           errorMode: "throw",
         }),
@@ -24,5 +24,5 @@ export const userRoutes: FastifyPluginAsync = async (server) => {
         500: { $ref: "HttpError" },
       },
     },
-  }, handlers.getMe);
+  }, handlers.getAccount);
 };

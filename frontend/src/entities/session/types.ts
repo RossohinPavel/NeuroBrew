@@ -1,4 +1,4 @@
-import type { CurrentUserResponse } from "@shared/contracts";
+import type { UserResponse } from "@shared/contracts";
 
 
-export type SessionPayload = Pick<CurrentUserResponse, "id" | "username">;
+export type SessionPayload = Pick<UserResponse, "id" | "username">;
