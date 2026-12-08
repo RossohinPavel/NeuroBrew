@@ -18,6 +18,7 @@ export * from './deleteProjectBody';
 export * from './getFile200';
 export * from './getFile200Type';
 export * from './getFileBody';
+export * from './getProfile200';
 export * from './getProject200';
 export * from './getProjectBody';
 export * from './getUser200';

@@ -8,4 +8,13 @@ export const UserResponseSchema = v.object({
   createdAt: v.string(),
 });
 
+// Профиль текущего пользователя; незаполненные поля отсутствуют в ответе.
+export const ProfileResponseSchema = v.object({
+  userId: v.number(),
+  name: v.optional(v.string()),
+  bio: v.optional(v.string()),
+  location: v.optional(v.string()),
+});
+
 export type UserResponse = v.InferOutput<typeof UserResponseSchema>;
+export type ProfileResponse = v.InferOutput<typeof ProfileResponseSchema>;

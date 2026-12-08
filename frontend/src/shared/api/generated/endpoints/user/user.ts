@@ -6,6 +6,7 @@
  */
 import type {
   Def0,
+  GetProfile200,
   GetUser200
 } from '../../models';
 
@@ -14,11 +15,6 @@ import { apiFetch } from '../../../fetcher';
 export type getUserResponse200 = {
   data: GetUser200
   status: 200
-}
-
-export type getUserResponse400 = {
-  data: Def0
-  status: 400
 }
 
 export type getUserResponse401 = {
@@ -34,7 +30,7 @@ export type getUserResponse500 = {
 export type getUserResponseSuccess = (getUserResponse200) & {
   headers: Headers;
 };
-export type getUserResponseError = (getUserResponse400 | getUserResponse401 | getUserResponse500) & {
+export type getUserResponseError = (getUserResponse401 | getUserResponse500) & {
   headers: Headers;
 };
 
@@ -55,6 +51,59 @@ export const getGetUserUrl = () => {
 export const getUser = async ( options?: Parameters<typeof apiFetch>[1]): Promise<getUserResponse> => {
 
   return apiFetch<getUserResponse>(getGetUserUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+export type getProfileResponse200 = {
+  data: GetProfile200
+  status: 200
+}
+
+export type getProfileResponse401 = {
+  data: Def0
+  status: 401
+}
+
+export type getProfileResponse404 = {
+  data: Def0
+  status: 404
+}
+
+export type getProfileResponse500 = {
+  data: Def0
+  status: 500
+}
+
+export type getProfileResponseSuccess = (getProfileResponse200) & {
+  headers: Headers;
+};
+export type getProfileResponseError = (getProfileResponse401 | getProfileResponse404 | getProfileResponse500) & {
+  headers: Headers;
+};
+
+export type getProfileResponse = (getProfileResponseSuccess | getProfileResponseError)
+
+export const getGetProfileUrl = () => {
+
+
+
+
+  return `/user/profile`
+}
+
+/**
+ * Returns the profile of the authenticated user.
+ * @summary Get current user's profile
+ */
+export const getProfile = async ( options?: Parameters<typeof apiFetch>[1]): Promise<getProfileResponse> => {
+
+  return apiFetch<getProfileResponse>(getGetProfileUrl(),
   {
     ...options,
     method: 'GET'
