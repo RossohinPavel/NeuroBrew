@@ -1,7 +1,6 @@
 import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
-import { notFound } from "next/navigation";
 import { lookupUser } from "@/shared/api/generated/endpoints";
 
 
@@ -13,7 +12,8 @@ export async function User({ username }: { username: string }) {
 
   if (response.status !== 200) {
     cacheLife({ expire: 0 });
-    notFound();
+
+    throw new Error(`Failed to load user "${username}" (HTTP ${response.status})`);
   }
 
   const user = response.data;
