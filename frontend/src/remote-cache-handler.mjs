@@ -135,6 +135,10 @@ const handler = {
     // The entry may still be streaming, so await it, then drain the stream.
     const entry = await pendingEntry;
 
+    if ( entry.expire === 0) {
+      return;
+    }
+
     const reader = entry.value.getReader();
     const chunks = [];
     try {

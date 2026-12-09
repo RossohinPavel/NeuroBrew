@@ -9,18 +9,17 @@ import { lookupUser } from "@/shared/api/generated/endpoints";
 export async function User({ username }: { username: string }) {
   "use cache: remote";
 
-  cacheLife("hours");
-  
   const response = await lookupUser({ username });
 
-  const userId = response.status === 200 ? response.data.id : -1;
-  cacheTag(`user:${userId}`);
-
   if (response.status !== 200) {
+    cacheLife({ expire: 0 });
     notFound();
   }
 
   const user = response.data;
+
+  cacheLife("hours");
+  cacheTag(`user:${user.id}`);
 
   return (
     <dl className="space-y-4 p-6 text-sm">
