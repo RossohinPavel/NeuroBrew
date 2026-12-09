@@ -1,23 +1,34 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { getPayload } from "@/entities/session";
+import { getApiOption, getPayload } from "@/entities/session";
+import { UpdateUserProfileForm } from "@/features/update-user-profile";
+import { getProfile } from "@/shared/api/generated/endpoints";
+import { Separator } from "@/shared/shadcn/ui/separator";
 
 
 export const instant = false;
 
-/** Показывает заглушку настроек профиля пользователю с сессией. */
+/** Показывает публичный профиль текущего пользователя в настройках. */
 export default async function Page() {
   const cookieStore = await cookies();
   const payload = getPayload(cookieStore);
+  const apiOptions = getApiOption(cookieStore);
 
-  if (payload === undefined) {
+  if (payload === undefined || apiOptions === undefined) {
     redirect("/app/login");
   }
 
+  const result = await getProfile(apiOptions);
+
+  if (result.status !== 200) {
+    throw new Error(`Failed to load profile: ${result.status}`);
+  }
+
   return (
-    <div className="mx-auto w-full max-w-[1024px] flex-1">
+    <main className="flex-1">
       <h1 className="mt-6 text-2xl">Профиль</h1>
-      <p className="mt-4 text-muted-foreground">Раздел в разработке.</p>
-    </div>
+      <Separator className="mt-4" />
+      <UpdateUserProfileForm className="mt-6" publicProfile={result.data} />
+    </main>
   );
 }

@@ -7,11 +7,11 @@ import { SidebarProvider } from "@/shared/shadcn/ui/sidebar";
 export const instant = false;
 
 /** Показывает список файлов рядом с содержимым проекта. */
-export default async function Layout(props: LayoutProps<"/[username]/[project]">) {
-  const [{ username, project }, cookieStore] = await Promise.all([
-    props.params,
-    cookies(),
-  ]);
+export default async function Layout({ 
+  params, 
+  children 
+}: LayoutProps<"/[username]/[project]">) {
+  const [{ username, project }, cookieStore] = await Promise.all([params, cookies()]);
   const isAuthor = getPayload(cookieStore)?.username === username;
 
   return (
@@ -21,7 +21,7 @@ export default async function Layout(props: LayoutProps<"/[username]/[project]">
         project={project}
         isAuthor={isAuthor}
       />
-      {props.children}
+      {children}
     </SidebarProvider>
   );
 }
