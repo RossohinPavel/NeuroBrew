@@ -7,7 +7,7 @@
 
 export type GetProfile200 = {
   userId: number;
-  name?: string;
-  bio?: string;
-  location?: string;
+  name: string | null;
+  bio: string | null;
+  location: string | null;
 };

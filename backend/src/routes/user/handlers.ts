@@ -41,10 +41,5 @@ export const getProfile: RouteHandler<{
     throw req.server.httpErrors.notFound("Profile not found");
   }
 
-  return res.code(200).send({
-    userId: profile.userId,
-    name: profile.name ?? undefined,
-    bio: profile.bio ?? undefined,
-    location: profile.location ?? undefined,
-  });
+  return res.code(200).send(profile);
 };
