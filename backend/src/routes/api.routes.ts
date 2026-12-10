@@ -1,4 +1,4 @@
-import { authRoutes } from "./auth/routes.js";
+import { authRoutes } from "./auth/index.js";
 import { changelogRoutes } from "./changelog/index.js";
 import type { FastifyPluginAsync } from "fastify";
 import { fileRoutes } from "./file/routes.js";

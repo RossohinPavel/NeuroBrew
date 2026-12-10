@@ -1,8 +1,8 @@
 import * as contracts from "@shared/contracts";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import type { RouteOptions } from "fastify";
-import { toJsonSchema } from "@valibot/to-json-schema";
 import { sql } from "drizzle-orm";
+import { toJsonSchema } from "@valibot/to-json-schema";
 
 
 const checkDependency = (

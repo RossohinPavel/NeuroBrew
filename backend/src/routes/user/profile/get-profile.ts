@@ -1,10 +1,10 @@
 import * as contracts from "@shared/contracts";
 import * as tables from "../../../database/index.js";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
-import type { RouteOptions } from "fastify";
-import { toJsonSchema } from "@valibot/to-json-schema";
 import { eq } from "drizzle-orm";
 import { requireAccessToken } from "../../../session/session.guard.js";
+import type { RouteOptions } from "fastify";
+import { toJsonSchema } from "@valibot/to-json-schema";
 
 
 export const getProfileRoute: RouteOptions<

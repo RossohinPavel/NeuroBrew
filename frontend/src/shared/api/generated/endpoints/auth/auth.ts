@@ -64,7 +64,7 @@ export const getRegisterUrl = () => {
 
 
 
-  return `/auth.register`
+  return `/auth/register`
 }
 
 /**
@@ -112,7 +112,7 @@ export const getLoginUrl = () => {
 
 
 
-  return `/auth.login`
+  return `/auth/login`
 }
 
 /**
@@ -165,7 +165,7 @@ export const getRefreshUrl = () => {
 
 
 
-  return `/auth.refresh`
+  return `/auth/refresh`
 }
 
 /**

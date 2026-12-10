@@ -1,0 +1,11 @@
+import type { FastifyInstance } from "fastify";
+import { loginRoute } from "./login.js";
+import { refreshRoute } from "./refresh.js";
+import { registerRoute } from "./register.js";
+
+
+export async function authRoutes(app: FastifyInstance) {
+  app.route(registerRoute);
+  app.route(loginRoute);
+  app.route(refreshRoute);
+}
