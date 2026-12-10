@@ -1,0 +1,52 @@
+import * as contracts from "@shared/contracts";
+import * as tables from "../../database/index.js";
+import type { IncomingMessage, Server, ServerResponse } from "node:http";
+import type { RouteOptions } from "fastify";
+import { toJsonSchema } from "@valibot/to-json-schema";
+import { eq } from "drizzle-orm";
+import { requireAccessToken } from "../../session/session.guard.js";
+
+
+export const getUserRoute: RouteOptions<
+  Server,
+  IncomingMessage,
+  ServerResponse,
+  { Reply: contracts.UserResponse }
+> = {
+  method: "GET",
+  url: "/",
+  schema: {
+    operationId: "getUser",
+    summary: "Get current user",
+    description: "Returns the authenticated user.",
+    tags: ["user"],
+    security: [{ bearerAuth: [] }],
+    response: {
+      200: toJsonSchema(contracts.UserResponseSchema, {
+        typeMode: "output",
+        errorMode: "throw",
+      }),
+      401: { $ref: "HttpError" },
+      500: { $ref: "HttpError" },
+    },
+  },
+  onRequest: requireAccessToken,
+  async handler(req, res) {
+    const { userId } = req.user;
+
+    const [user] = await req.server.drizzle
+      .select()
+      .from(tables.user)
+      .where(eq(tables.user.id, userId))
+      .limit(1);
+
+    if (!user) {
+      throw req.server.httpErrors.unauthorized("Invalid access token");
+    }
+
+    return res.code(200).send({
+      ...user,
+      createdAt: user.createdAt.toISOString(),
+    });
+  },
+};

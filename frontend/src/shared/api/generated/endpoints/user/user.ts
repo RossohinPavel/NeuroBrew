@@ -41,7 +41,7 @@ export const getGetUserUrl = () => {
 
 
 
-  return `/user`
+  return `/user/`
 }
 
 /**
@@ -94,7 +94,7 @@ export const getGetProfileUrl = () => {
 
 
 
-  return `/user/profile`
+  return `/user/profile/`
 }
 
 /**
