@@ -3,7 +3,7 @@ import * as fields from "./fields.js";
 
 
 // Определяет файл по имени владельца, названию проекта и имени файла.
-export const GetFileRequestSchema = v.object({
+export const LookupFileQuerySchema = v.object({
   username: fields.UsernameInputSchema,
   projectName: fields.ProjectNameInputSchema,
   name: v.pipe(
@@ -24,7 +24,7 @@ export const FileResponseSchema = v.object({
 });
 
 // Определяет проект, файлы которого нужно получить.
-export const ListFilesRequestSchema = v.object({
+export const ListFilesQuerySchema = v.object({
   username: fields.UsernameInputSchema,
   projectName: fields.ProjectNameInputSchema,
 });
@@ -47,8 +47,8 @@ export const CreateFileRequestSchema = v.object({
   ),
 });
 
-export type GetFileRequest = v.InferInput<typeof GetFileRequestSchema>;
+export type LookupFileQuery = v.InferInput<typeof LookupFileQuerySchema>;
 export type FileResponse = v.InferOutput<typeof FileResponseSchema>;
-export type ListFilesRequest = v.InferInput<typeof ListFilesRequestSchema>;
+export type ListFilesQuery = v.InferInput<typeof ListFilesQuerySchema>;
 export type ListFilesResponse = v.InferOutput<typeof ListFilesResponseSchema>;
 export type CreateFileRequest = v.InferInput<typeof CreateFileRequestSchema>;

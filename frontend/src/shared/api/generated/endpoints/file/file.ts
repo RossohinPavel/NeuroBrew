@@ -8,10 +8,10 @@ import type {
   CreateFile201,
   CreateFileBody,
   Def0,
-  GetFile200,
-  GetFileBody,
   ListFiles200Item,
-  ListFilesBody
+  ListFilesParams,
+  LookupFile200,
+  LookupFileParams
 } from '../../models';
 
 import { apiFetch } from '../../../fetcher';
@@ -36,55 +36,62 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
-export type getFileResponse200 = {
-  data: GetFile200
+export type lookupFileResponse200 = {
+  data: LookupFile200
   status: 200
 }
 
-export type getFileResponse400 = {
+export type lookupFileResponse400 = {
   data: Def0
   status: 400
 }
 
-export type getFileResponse404 = {
+export type lookupFileResponse404 = {
   data: Def0
   status: 404
 }
 
-export type getFileResponse500 = {
+export type lookupFileResponse500 = {
   data: Def0
   status: 500
 }
 
-export type getFileResponseSuccess = (getFileResponse200) & {
+export type lookupFileResponseSuccess = (lookupFileResponse200) & {
   headers: Headers;
 };
-export type getFileResponseError = (getFileResponse400 | getFileResponse404 | getFileResponse500) & {
+export type lookupFileResponseError = (lookupFileResponse400 | lookupFileResponse404 | lookupFileResponse500) & {
   headers: Headers;
 };
 
-export type getFileResponse = (getFileResponseSuccess | getFileResponseError)
+export type lookupFileResponse = (lookupFileResponseSuccess | lookupFileResponseError)
 
-export const getGetFileUrl = () => {
+export const getLookupFileUrl = (params: LookupFileParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `/file.get`
+  return stringifiedParams.length > 0 ? `/file/lookup?${stringifiedParams}` : `/file/lookup`
 }
 
 /**
- * Returns a file by username, project name and file name.
- * @summary Get a file
+ * Looks up a file by username, project name and file name query parameters.
+ * @summary Look up a file
  */
-export const getFile = async (getFileBody: GetFileBody, options?: Parameters<typeof apiFetch>[1]): Promise<getFileResponse> => {
+export const lookupFile = async (params: LookupFileParams, options?: Parameters<typeof apiFetch>[1]): Promise<lookupFileResponse> => {
 
-  return apiFetch<getFileResponse>(getGetFileUrl(),
+  return apiFetch<lookupFileResponse>(getLookupFileUrl(params),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(getFileBody)
+    method: 'GET'
+
+
   }
 );}
 
@@ -113,26 +120,33 @@ export type listFilesResponseError = (listFilesResponse400 | listFilesResponse50
 
 export type listFilesResponse = (listFilesResponseSuccess | listFilesResponseError)
 
-export const getListFilesUrl = () => {
+export const getListFilesUrl = (params: ListFilesParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `/file.list`
+  return stringifiedParams.length > 0 ? `/file/?${stringifiedParams}` : `/file/`
 }
 
 /**
- * Lists files in a project by username and project name.
+ * Lists files in a project by username and project name query parameters.
  * @summary List files
  */
-export const listFiles = async (listFilesBody: ListFilesBody, options?: Parameters<typeof apiFetch>[1]): Promise<listFilesResponse> => {
+export const listFiles = async (params: ListFilesParams, options?: Parameters<typeof apiFetch>[1]): Promise<listFilesResponse> => {
 
-  return apiFetch<listFilesResponse>(getListFilesUrl(),
+  return apiFetch<listFilesResponse>(getListFilesUrl(params),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(listFilesBody)
+    method: 'GET'
+
+
   }
 );}
 
@@ -181,7 +195,7 @@ export const getCreateFileUrl = () => {
 
 
 
-  return `/file.create`
+  return `/file/`
 }
 
 /**

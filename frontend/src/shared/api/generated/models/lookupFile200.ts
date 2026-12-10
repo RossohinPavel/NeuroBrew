@@ -4,12 +4,12 @@
  * NeuroBrew API
  * OpenAPI spec version: 1.0.0
  */
-import type { GetFile200Type } from './getFile200Type';
+import type { LookupFile200Type } from './lookupFile200Type';
 
-export type GetFile200 = {
+export type LookupFile200 = {
   id: number;
   projectId: number;
-  type: GetFile200Type;
+  type: LookupFile200Type;
   name: string;
   content: string;
   createdAt: string;

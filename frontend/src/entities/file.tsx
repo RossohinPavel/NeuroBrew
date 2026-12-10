@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
-import { getFile, listFiles } from "@/shared/api/generated/endpoints";
+import { listFiles, lookupFile } from "@/shared/api/generated/endpoints";
 import type { ListFiles200Item } from "@/shared/api/generated/models";
 
 
@@ -14,7 +14,7 @@ export async function File({ username, projectName, fileName }: {
   cacheLife("minutes");
   cacheTag(`file:${username}:${projectName}:${fileName}`);
 
-  const response = await getFile({
+  const response = await lookupFile({
     username,
     projectName,
     name: fileName,

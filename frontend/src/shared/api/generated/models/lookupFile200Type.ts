@@ -5,10 +5,10 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type GetFile200Type = typeof GetFile200Type[keyof typeof GetFile200Type];
+export type LookupFile200Type = typeof LookupFile200Type[keyof typeof LookupFile200Type];
 
 
-export const GetFile200Type = {
+export const LookupFile200Type = {
   agentsmd: 'agentsmd',
   skill: 'skill',
   rule: 'rule',
