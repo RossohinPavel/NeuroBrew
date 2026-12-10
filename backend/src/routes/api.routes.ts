@@ -1,5 +1,5 @@
 import { authRoutes } from "./auth/routes.js";
-import { changelogRoutes } from "./changelog/routes.js";
+import { changelogRoutes } from "./changelog/index.js";
 import type { FastifyPluginAsync } from "fastify";
 import { fileRoutes } from "./file/routes.js";
 import { healthRoutes } from "./health/index.js";
