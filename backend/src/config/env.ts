@@ -20,10 +20,6 @@ const EnvSchema = v.object({
     v.string(),
     v.url(),
   ),
-  FRONTEND_API_URL: v.pipe(
-    v.string(),
-    v.url(),
-  ),
 });
 
 // Loads environment variables from the local file during local development.

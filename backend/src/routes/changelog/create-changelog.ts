@@ -2,7 +2,6 @@ import * as contracts from "@shared/contracts";
 import * as tables from "../../database/index.js";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import type { RouteOptions } from "fastify";
-import { revalidateFrontendCache } from "../../service/revalidate-frontend-cache.js";
 import { toJsonSchema } from "@valibot/to-json-schema";
 
 
@@ -47,10 +46,5 @@ export const createChangelogRoute: RouteOptions<
       ...entry,
       createdAt: entry.createdAt.toISOString(),
     });
-  },
-  async onResponse(_, res) {
-    if (res.statusCode === 201) {
-      await revalidateFrontendCache(["changelog"]);
-    }
   },
 };
