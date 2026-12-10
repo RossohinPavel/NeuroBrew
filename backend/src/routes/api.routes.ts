@@ -6,7 +6,7 @@ import { healthRoutes } from "./health/index.js";
 import { profileRoutes } from "./user/profile/index.js";
 import { projectRoutes } from "./project/routes.js";
 import { userRoutes } from "./user/index.js";
-import { usersRoutes } from "./users/routes.js";
+import { usersRoutes } from "./users/index.js";
 
 
 // Подключает разделы API с их маршрутными префиксами.
