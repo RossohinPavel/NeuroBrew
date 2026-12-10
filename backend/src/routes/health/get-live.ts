@@ -1,0 +1,66 @@
+import * as contracts from "@shared/contracts";
+import type { IncomingMessage, Server, ServerResponse } from "node:http";
+import type { RouteOptions } from "fastify";
+import { toJsonSchema } from "@valibot/to-json-schema";
+import { sql } from "drizzle-orm";
+
+
+const checkDependency = (
+  check: PromiseLike<unknown>,
+  errorStatus: "fail" | "warn" = "fail",
+): Promise<contracts.LiveResponse["detail"]["postgres"]> =>
+  Promise.resolve(check)
+    .then(() => ({ status: "pass" as const }))
+    .catch((error) => ({
+      status: errorStatus,
+      output: error instanceof Error ? error.message : String(error),
+    }));
+
+// Придерживаемся спецификации: RFC 8663.
+export const getLiveRoute: RouteOptions<
+  Server,
+  IncomingMessage,
+  ServerResponse,
+  { Reply: { 200: contracts.LiveResponse; 503: contracts.LiveResponse } }
+> = {
+  method: "GET",
+  url: "/live",
+  schema: {
+    operationId: "health",
+    summary: "Check service health",
+    description: "Returns the current health status of the backend service.",
+    tags: ["health"],
+    response: {
+      200: toJsonSchema(contracts.LiveResponseSchema, {
+        typeMode: "output",
+        errorMode: "throw",
+      }),
+      503: toJsonSchema(contracts.LiveResponseSchema, {
+        typeMode: "output",
+        errorMode: "throw",
+      }),
+    },
+  },
+  // Отвечает внешнему сервису, жив ли процесс и его зависимости.
+  async handler(req, res) {
+    const [postgres, redis] = await Promise.all([
+      checkDependency(req.server.drizzle.execute(sql`select 1`)),
+      checkDependency(req.server.redis.ping()),
+    ]);
+
+    const status = [postgres, redis].reduce<contracts.LiveResponse["status"]>(
+      (result, value) => value.status === "fail" ? "fail" : result,
+      "pass",
+    );
+
+    return res.code(status === "pass" ? 200 : 503).send({
+      status,
+      timestamp: new Date().toISOString(),
+      detail: {
+        backend: { status: "pass" },
+        postgres,
+        redis,
+      },
+    });
+  },
+};

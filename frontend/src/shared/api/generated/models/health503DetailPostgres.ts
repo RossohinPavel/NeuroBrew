@@ -8,6 +8,6 @@
 export type Health503DetailPostgres = {
   status: 'pass';
 } | {
-  status: 'fail';
+  status: 'fail' | 'warn';
   output: string;
 };

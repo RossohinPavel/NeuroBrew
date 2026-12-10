@@ -2,7 +2,7 @@ import { authRoutes } from "./auth/routes.js";
 import { changelogRoutes } from "./changelog/routes.js";
 import type { FastifyPluginAsync } from "fastify";
 import { fileRoutes } from "./file/routes.js";
-import { healthRoutes } from "./health/routes.js";
+import { healthRoutes } from "./health/index.js";
 import { profileRoutes } from "./user/profile/index.js";
 import { projectRoutes } from "./project/routes.js";
 import { userRoutes } from "./user/index.js";

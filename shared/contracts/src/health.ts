@@ -6,7 +6,7 @@ export const PassSchema = v.object({
 });
 
 export const FailSchema = v.object({
-  status: v.literal("fail"),
+  status: v.picklist(["fail", "warn"]),
   output: v.string(),
 });
 
