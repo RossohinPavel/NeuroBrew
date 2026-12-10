@@ -4,7 +4,7 @@ import type { FastifyPluginAsync } from "fastify";
 import { fileRoutes } from "./file/routes.js";
 import { healthRoutes } from "./health/index.js";
 import { profileRoutes } from "./user/profile/index.js";
-import { projectRoutes } from "./project/routes.js";
+import { projectRoutes } from "./project/index.js";
 import { userRoutes } from "./user/index.js";
 import { usersRoutes } from "./users/index.js";
 
@@ -19,7 +19,7 @@ export const apiRoutes: FastifyPluginAsync = async (server) => {
   server.register(userRoutes, { prefix: "/user" });
   server.register(profileRoutes, { prefix: "/user/profile" });
   server.register(usersRoutes, { prefix: "/users" });
-  // Эти еще нужно зарефакторить
   server.register(projectRoutes, { prefix: "/project" });
+  // Эти еще нужно зарефакторить
   server.register(fileRoutes, { prefix: "/file" });
 };

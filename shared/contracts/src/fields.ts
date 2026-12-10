@@ -5,6 +5,18 @@ export const EmailInputSchema = v.pipe(
   v.email(),
 );
 
+// Идентификатор записи, созданный PostgreSQL в столбце integer identity.
+export const PostgresIdInputSchema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1),
+  v.maxValue(2147483647),
+);
+
+export const PostgresIdParamsSchema = v.object({
+  id: PostgresIdInputSchema,
+});
+
 // Имя проекта допускает латинские буквы, цифры и одиночные дефисы внутри имени.
 // Значение new зарезервировано для маршрута создания проекта.
 // Проверка через regex сохраняется при преобразовании схемы в JSON Schema.
@@ -23,3 +35,5 @@ export const UsernameInputSchema = v.pipe(
   v.notValues(["app", "new"]),
   v.regex(/^(?!-)(?!.*--)(?!.*-$)[A-Za-z0-9-]+$/),
 );
+
+export type PostgresIdParams = v.InferInput<typeof PostgresIdParamsSchema>;

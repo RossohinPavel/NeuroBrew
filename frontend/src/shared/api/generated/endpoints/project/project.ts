@@ -8,11 +8,10 @@ import type {
   CreateProject201,
   CreateProjectBody,
   Def0,
-  DeleteProjectBody,
-  GetProject200,
-  GetProjectBody,
   ListProjects200Item,
-  ListProjectsBody
+  ListProjectsParams,
+  LookupProject200,
+  LookupProjectParams
 } from '../../models';
 
 import { apiFetch } from '../../../fetcher';
@@ -37,55 +36,62 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
-export type getProjectResponse200 = {
-  data: GetProject200
+export type lookupProjectResponse200 = {
+  data: LookupProject200
   status: 200
 }
 
-export type getProjectResponse400 = {
+export type lookupProjectResponse400 = {
   data: Def0
   status: 400
 }
 
-export type getProjectResponse404 = {
+export type lookupProjectResponse404 = {
   data: Def0
   status: 404
 }
 
-export type getProjectResponse500 = {
+export type lookupProjectResponse500 = {
   data: Def0
   status: 500
 }
 
-export type getProjectResponseSuccess = (getProjectResponse200) & {
+export type lookupProjectResponseSuccess = (lookupProjectResponse200) & {
   headers: Headers;
 };
-export type getProjectResponseError = (getProjectResponse400 | getProjectResponse404 | getProjectResponse500) & {
+export type lookupProjectResponseError = (lookupProjectResponse400 | lookupProjectResponse404 | lookupProjectResponse500) & {
   headers: Headers;
 };
 
-export type getProjectResponse = (getProjectResponseSuccess | getProjectResponseError)
+export type lookupProjectResponse = (lookupProjectResponseSuccess | lookupProjectResponseError)
 
-export const getGetProjectUrl = () => {
+export const getLookupProjectUrl = (params: LookupProjectParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `/project.get`
+  return stringifiedParams.length > 0 ? `/project/lookup?${stringifiedParams}` : `/project/lookup`
 }
 
 /**
- * Returns a project by username and project name.
- * @summary Get a project
+ * Looks up a project by the username and project name query parameters.
+ * @summary Look up a project
  */
-export const getProject = async (getProjectBody: GetProjectBody, options?: Parameters<typeof apiFetch>[1]): Promise<getProjectResponse> => {
+export const lookupProject = async (params: LookupProjectParams, options?: Parameters<typeof apiFetch>[1]): Promise<lookupProjectResponse> => {
 
-  return apiFetch<getProjectResponse>(getGetProjectUrl(),
+  return apiFetch<lookupProjectResponse>(getLookupProjectUrl(params),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(getProjectBody)
+    method: 'GET'
+
+
   }
 );}
 
@@ -114,26 +120,33 @@ export type listProjectsResponseError = (listProjectsResponse400 | listProjectsR
 
 export type listProjectsResponse = (listProjectsResponseSuccess | listProjectsResponseError)
 
-export const getListProjectsUrl = () => {
+export const getListProjectsUrl = (params: ListProjectsParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `/project.list`
+  return stringifiedParams.length > 0 ? `/project/?${stringifiedParams}` : `/project/`
 }
 
 /**
- * Lists projects by username.
+ * Lists projects by the username query parameter.
  * @summary List projects
  */
-export const listProjects = async (listProjectsBody: ListProjectsBody, options?: Parameters<typeof apiFetch>[1]): Promise<listProjectsResponse> => {
+export const listProjects = async (params: ListProjectsParams, options?: Parameters<typeof apiFetch>[1]): Promise<listProjectsResponse> => {
 
-  return apiFetch<listProjectsResponse>(getListProjectsUrl(),
+  return apiFetch<listProjectsResponse>(getListProjectsUrl(params),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(listProjectsBody)
+    method: 'GET'
+
+
   }
 );}
 
@@ -177,7 +190,7 @@ export const getCreateProjectUrl = () => {
 
 
 
-  return `/project.create`
+  return `/project/`
 }
 
 /**
@@ -230,26 +243,26 @@ export type deleteProjectResponseError = (deleteProjectResponse400 | deleteProje
 
 export type deleteProjectResponse = (deleteProjectResponseSuccess | deleteProjectResponseError)
 
-export const getDeleteProjectUrl = () => {
+export const getDeleteProjectUrl = (id: number,) => {
 
 
 
 
-  return `/project.delete`
+  return `/project/${id}`
 }
 
 /**
  * Deletes a project owned by the authenticated user.
  * @summary Delete a project
  */
-export const deleteProject = async (deleteProjectBody: DeleteProjectBody, options?: Parameters<typeof apiFetch>[1]): Promise<deleteProjectResponse> => {
+export const deleteProject = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<deleteProjectResponse> => {
 
-  return apiFetch<deleteProjectResponse>(getDeleteProjectUrl(),
+  return apiFetch<deleteProjectResponse>(getDeleteProjectUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(deleteProjectBody)
+    method: 'DELETE'
+
+
   }
 );}
 
