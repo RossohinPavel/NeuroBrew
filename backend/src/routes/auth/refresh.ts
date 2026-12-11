@@ -33,23 +33,23 @@ export const refreshRoute: RouteOptions<
   },
   onRequest: requireRefreshToken,
   // Проверяет пользователя текущей сессии и обновляет токен доступа.
-  async handler(req, res) {
+  async handler(request, reply) {
     // Это стандартное поле jwt плагина, поэтому используем его.
-    const { userId } = req.user;
+    const { userId } = request.user;
 
-    const [user] = await req.server.drizzle
+    const [user] = await request.server.drizzle
       .select({ id: tables.user.id })
       .from(tables.user)
       .where(eq(tables.user.id, userId))
       .limit(1);
 
     if (!user) {
-      throw req.server.httpErrors.unauthorized("Invalid refresh token");
+      throw request.server.httpErrors.unauthorized("Invalid refresh token");
     }
 
-    return res.code(200).send({
-      accessToken: req.server.jwt.access.sign({ userId: user.id }),
-      refreshToken: req.server.jwt.refresh.lookupToken(req),
+    return reply.code(200).send({
+      accessToken: request.server.jwt.access.sign({ userId: user.id }),
+      refreshToken: request.server.jwt.refresh.lookupToken(request),
       tokenType: "Bearer",
       expiresIn: 900,
     });

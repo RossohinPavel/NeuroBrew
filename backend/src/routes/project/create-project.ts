@@ -36,20 +36,20 @@ export const createProjectRoute: RouteOptions<
     },
   },
   onRequest: requireAccessToken,
-  async handler(req, res) {
-    const project = await req.server.drizzle.transaction(async (tx) => {
+  async handler(request, reply) {
+    const project = await request.server.drizzle.transaction(async (tx) => {
       const [project] = await tx
         .insert(tables.project)
         .values({
-          userId: req.user.userId,
-          name: req.body.name,
-          description: req.body.description || null,
+          userId: request.user.userId,
+          name: request.body.name,
+          description: request.body.description || null,
         })
         .onConflictDoNothing({ target: [tables.project.userId, tables.project.name] })
         .returning();
 
       if (!project) {
-        throw req.server.httpErrors.conflict("Project name is already in use");
+        throw request.server.httpErrors.conflict("Project name is already in use");
       }
 
       await tx
@@ -64,7 +64,7 @@ export const createProjectRoute: RouteOptions<
       return project;
     });
 
-    return res.code(201).send({
+    return reply.code(201).send({
       ...project,
       description: project.description ?? undefined,
       createdAt: project.createdAt.toISOString(),

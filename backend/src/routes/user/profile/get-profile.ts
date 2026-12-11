@@ -33,19 +33,19 @@ export const getProfileRoute: RouteOptions<
   },
   onRequest: requireAccessToken,
   // Возвращает профиль пользователя, определённого токеном доступа.
-  async handler(req, res) {
-    const { userId } = req.user;
+  async handler(request, reply) {
+    const { userId } = request.user;
 
-    const [profile] = await req.server.drizzle
+    const [profile] = await request.server.drizzle
       .select()
       .from(tables.profile)
       .where(eq(tables.profile.userId, userId))
       .limit(1);
 
     if (!profile) {
-      throw req.server.httpErrors.notFound("Profile not found");
+      throw request.server.httpErrors.notFound("Profile not found");
     }
 
-    return res.code(200).send(profile);
+    return reply.code(200).send(profile);
   },
 };

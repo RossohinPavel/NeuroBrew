@@ -34,10 +34,10 @@ export const lookupFileRoute: RouteOptions<
     },
   },
   // Возвращает файл по имени владельца, названию проекта и имени файла.
-  async handler(req, res) {
-    const { username, projectName, name } = req.query;
+  async handler(request, reply) {
+    const { username, projectName, name } = request.query;
 
-    const [result] = await req.server.drizzle
+    const [result] = await request.server.drizzle
       .select({ file: tables.file })
       .from(tables.file)
       .innerJoin(tables.project, eq(tables.file.projectId, tables.project.id))
@@ -50,10 +50,10 @@ export const lookupFileRoute: RouteOptions<
       .limit(1);
 
     if (!result) {
-      throw req.server.httpErrors.notFound("File not found");
+      throw request.server.httpErrors.notFound("File not found");
     }
 
-    return res.code(200).send({
+    return reply.code(200).send({
       ...result.file,
       createdAt: result.file.createdAt.toISOString(),
       updatedAt: result.file.updatedAt.toISOString(),

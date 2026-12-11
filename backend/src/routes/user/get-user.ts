@@ -31,20 +31,20 @@ export const getUserRoute: RouteOptions<
     },
   },
   onRequest: requireAccessToken,
-  async handler(req, res) {
-    const { userId } = req.user;
+  async handler(request, reply) {
+    const { userId } = request.user;
 
-    const [user] = await req.server.drizzle
+    const [user] = await request.server.drizzle
       .select()
       .from(tables.user)
       .where(eq(tables.user.id, userId))
       .limit(1);
 
     if (!user) {
-      throw req.server.httpErrors.unauthorized("Invalid access token");
+      throw request.server.httpErrors.unauthorized("Invalid access token");
     }
 
-    return res.code(200).send({
+    return reply.code(200).send({
       ...user,
       createdAt: user.createdAt.toISOString(),
     });

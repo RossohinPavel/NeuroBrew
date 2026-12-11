@@ -33,10 +33,10 @@ export const listFilesRoute: RouteOptions<
     },
   },
   // Возвращает файлы проекта по имени владельца и названию проекта.
-  async handler(req, res) {
-    const { username, projectName } = req.query;
+  async handler(request, reply) {
+    const { username, projectName } = request.query;
 
-    const files = await req.server.drizzle
+    const files = await request.server.drizzle
       .select({ file: tables.file })
       .from(tables.file)
       .innerJoin(tables.project, eq(tables.file.projectId, tables.project.id))
@@ -46,7 +46,7 @@ export const listFilesRoute: RouteOptions<
         eq(tables.project.name, projectName),
       ));
 
-    return res.code(200).send(files.map(({ file }) => ({
+    return reply.code(200).send(files.map(({ file }) => ({
       ...file,
       createdAt: file.createdAt.toISOString(),
       updatedAt: file.updatedAt.toISOString(),

@@ -33,16 +33,16 @@ export const listProjectsRoute: RouteOptions<
     },
   },
   // Возвращает список проектов пользователя по его имени.
-  async handler(req, res) {
-    const { username } = req.query;
+  async handler(request, reply) {
+    const { username } = request.query;
 
-    const projects = await req.server.drizzle
+    const projects = await request.server.drizzle
       .select({ project: tables.project })
       .from(tables.project)
       .innerJoin(tables.user, eq(tables.user.id, tables.project.userId))
       .where(eq(tables.user.username, username));
 
-    return res.code(200).send(projects.map(({ project }) => ({
+    return reply.code(200).send(projects.map(({ project }) => ({
       ...project,
       description: project.description ?? undefined,
       createdAt: project.createdAt.toISOString(),

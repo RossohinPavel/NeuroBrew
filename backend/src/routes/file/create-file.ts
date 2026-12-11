@@ -40,14 +40,14 @@ export const createFileRoute: RouteOptions<
   },
   onRequest: requireAccessToken,
   // Создает файл в проекте текущего пользователя и закрепляет имя AGENTS.md за типом agentsmd.
-  async handler(req, res) {
-    const { projectName, type, content } = req.body;
-    const name = type === "agentsmd" ? "AGENTS.md" : req.body.name;
+  async handler(request, reply) {
+    const { projectName, type, content } = request.body;
+    const name = type === "agentsmd" ? "AGENTS.md" : request.body.name;
 
     try {
-      const [file] = await req.server.drizzle
+      const [file] = await request.server.drizzle
         .insert(tables.file)
-        .select(req.server.drizzle
+        .select(request.server.drizzle
           .select({
             projectId: tables.project.id,
             type: sql<contracts.CreateFileRequest["type"]>`${type}`.as("type"),
@@ -57,15 +57,15 @@ export const createFileRoute: RouteOptions<
           .from(tables.project)
           .where(and(
             eq(tables.project.name, projectName),
-            eq(tables.project.userId, req.user.userId),
+            eq(tables.project.userId, request.user.userId),
           )))
         .returning();
 
       if (!file) {
-        throw req.server.httpErrors.notFound("Project not found");
+        throw request.server.httpErrors.notFound("Project not found");
       }
 
-      return res.code(201).send({
+      return reply.code(201).send({
         ...file,
         createdAt: file.createdAt.toISOString(),
         updatedAt: file.updatedAt.toISOString(),
@@ -76,7 +76,7 @@ export const createFileRoute: RouteOptions<
         && error.cause instanceof postgres.PostgresError
         && error.cause.code === "23505"
       ) {
-        throw req.server.httpErrors.conflict("File name is already in use");
+        throw request.server.httpErrors.conflict("File name is already in use");
       }
 
       throw error;

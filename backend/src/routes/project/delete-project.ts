@@ -35,18 +35,18 @@ export const deleteProjectRoute: RouteOptions<
   },
   onRequest: requireAccessToken,
   // Удаляет проект текущего пользователя вместе с его файлами.
-  async handler(req, res) {
-    const result = await req.server.drizzle
+  async handler(request, reply) {
+    const result = await request.server.drizzle
       .delete(tables.project)
       .where(and(
-        eq(tables.project.userId, req.user.userId),
-        eq(tables.project.id, req.params.id),
+        eq(tables.project.userId, request.user.userId),
+        eq(tables.project.id, request.params.id),
       ));
 
     if (result.count === 0) {
-      throw req.server.httpErrors.notFound("Project not found");
+      throw request.server.httpErrors.notFound("Project not found");
     }
 
-    return res.code(204).send();
+    return reply.code(204).send();
   },
 };

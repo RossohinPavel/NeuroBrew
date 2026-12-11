@@ -32,17 +32,17 @@ export const createChangelogRoute: RouteOptions<
     },
   },
   // Сохраняет новую запись истории изменений.
-  async handler(req, res) {
-    const [entry] = await req.server.drizzle
+  async handler(request, reply) {
+    const [entry] = await request.server.drizzle
       .insert(tables.changelog)
-      .values({ title: req.body.title })
+      .values({ title: request.body.title })
       .returning();
 
     if (!entry) {
-      throw req.server.httpErrors.internalServerError("Failed to create changelog entry");
+      throw request.server.httpErrors.internalServerError("Failed to create changelog entry");
     }
 
-    return res.code(201).send({
+    return reply.code(201).send({
       ...entry,
       createdAt: entry.createdAt.toISOString(),
     });

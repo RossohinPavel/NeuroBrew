@@ -33,10 +33,10 @@ export const lookupProjectRoute: RouteOptions<
       500: { $ref: "HttpError" },
     },
   },
-  async handler(req, res) {
-    const { username, name } = req.query;
+  async handler(request, reply) {
+    const { username, name } = request.query;
 
-    const [result] = await req.server.drizzle
+    const [result] = await request.server.drizzle
       .select({ project: tables.project })
       .from(tables.project)
       .innerJoin(tables.user, and(
@@ -47,10 +47,10 @@ export const lookupProjectRoute: RouteOptions<
       .limit(1);
 
     if (!result) {
-      throw req.server.httpErrors.notFound("Project not found");
+      throw request.server.httpErrors.notFound("Project not found");
     }
 
-    return res.code(200).send({
+    return reply.code(200).send({
       ...result.project,
       description: result.project.description ?? undefined,
       createdAt: result.project.createdAt.toISOString(),

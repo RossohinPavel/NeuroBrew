@@ -34,20 +34,20 @@ export const lookupUserRoute: RouteOptions<
     },
   },
   // Находит пользователя по имени и возвращает его открытые данные.
-  async handler(req, res) {
-    const { username } = req.query;
+  async handler(request, reply) {
+    const { username } = request.query;
 
-    const [user] = await req.server.drizzle
+    const [user] = await request.server.drizzle
       .select()
       .from(tables.user)
       .where(eq(tables.user.username, username))
       .limit(1);
 
     if (!user) {
-      throw req.server.httpErrors.notFound("User not found");
+      throw request.server.httpErrors.notFound("User not found");
     }
 
-    return res.code(200).send({
+    return reply.code(200).send({
       ...user,
       createdAt: user.createdAt.toISOString(),
     });

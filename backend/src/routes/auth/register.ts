@@ -33,15 +33,15 @@ export const registerRoute: RouteOptions<
     },
   },
   // Создаёт пользователя и профиль в одной транзакции и выдаёт токены сессии.
-  async handler(req, res) {
-    const { email, username, password } = req.body;
+  async handler(request, reply) {
+    const { email, username, password } = request.body;
 
     const passwordHash = await hash(password);
 
     // onConflictDoNothing пропускает вставку при конфликте уникальности email или username.
     // В этом случае returning возвращает пустой массив, и мы выбрасываем ошибку 409,
     // чтобы откатить всю транзакцию. Остальные ошибки БД не подавляются.
-    const user = await req.server.drizzle.transaction(async (tx) => {
+    const user = await request.server.drizzle.transaction(async (tx) => {
       const [user] = await tx
         .insert(tables.user)
         .values({ email, username, passwordHash })
@@ -49,7 +49,7 @@ export const registerRoute: RouteOptions<
         .returning();
 
       if (!user) {
-        throw req.server.httpErrors.conflict("Email or username is already registered");
+        throw request.server.httpErrors.conflict("Email or username is already registered");
       }
 
       await tx
@@ -59,9 +59,9 @@ export const registerRoute: RouteOptions<
       return user;
     });
 
-    return res.code(201).send({
-      accessToken: req.server.jwt.access.sign({ userId: user.id }),
-      refreshToken: req.server.jwt.refresh.sign({ userId: user.id }),
+    return reply.code(201).send({
+      accessToken: request.server.jwt.access.sign({ userId: user.id }),
+      refreshToken: request.server.jwt.refresh.sign({ userId: user.id }),
       tokenType: "Bearer",
       expiresIn: 900,
       user: {

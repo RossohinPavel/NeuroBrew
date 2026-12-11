@@ -34,22 +34,22 @@ export const loginRoute: RouteOptions<
     },
   },
   // Проверяет учётные данные пользователя и выдаёт токены сессии.
-  async handler(req, res) {
-    const { email, password } = req.body;
+  async handler(request, reply) {
+    const { email, password } = request.body;
 
-    const [user] = await req.server.drizzle
+    const [user] = await request.server.drizzle
       .select()
       .from(tables.user)
       .where(eq(tables.user.email, email))
       .limit(1);
 
     if (!user || !await verify(user.passwordHash, password)) {
-      throw req.server.httpErrors.unauthorized("Invalid email or password");
+      throw request.server.httpErrors.unauthorized("Invalid email or password");
     }
 
-    return res.code(200).send({
-      accessToken: req.server.jwt.access.sign({ userId: user.id }),
-      refreshToken: req.server.jwt.refresh.sign({ userId: user.id }),
+    return reply.code(200).send({
+      accessToken: request.server.jwt.access.sign({ userId: user.id }),
+      refreshToken: request.server.jwt.refresh.sign({ userId: user.id }),
       tokenType: "Bearer",
       expiresIn: 900,
       user: {
