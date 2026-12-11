@@ -1,6 +1,5 @@
 import * as contracts from "@shared/contracts";
 import * as tables from "../../database/index.js";
-import { redisKeys } from "../../config/redis.keys.js";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { desc } from "drizzle-orm";
 import type { RouteOptions } from "fastify";
@@ -30,10 +29,10 @@ export const listChangelogRoute: RouteOptions<
   },
   // Отвечает сохранённым списком, если он есть в Redis.
   async preHandler(request, reply) {
-    const cachedEntries = await request.server.redis.get(redisKeys.changelog());
+    const cachedEntries = await request.server.appRedis.getChangelog();
 
     if (cachedEntries !== null) {
-      return reply.code(200).send(JSON.parse(cachedEntries) as contracts.ListChangelogResponse);
+      return reply.code(200).send(cachedEntries);
     }
   },
   // Возвращает записи истории изменений от новых к старым, сохраняя список в Redis.
@@ -48,7 +47,7 @@ export const listChangelogRoute: RouteOptions<
       createdAt: entry.createdAt.toISOString(),
     }));
 
-    await request.server.redis.set(redisKeys.changelog(), JSON.stringify(response));
+    void request.server.appRedis.setChangelog(response);
 
     return reply.code(200).send(response);
   },

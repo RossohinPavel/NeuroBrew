@@ -1,5 +1,6 @@
 import { accessTokenConfig, refreshTokenConfig } from "./session/session.config.js";
 import { apiRoutes } from "./routes/api.routes.js";
+import { appRedisPlugin } from "./redis/index.js";
 import { drizzlePlugin } from "./database/drizzle.plugin.js";
 import { ENV } from "./config/index.js";
 import fastify from "fastify";
@@ -21,6 +22,7 @@ app.register(fastifyRedis, {
   url: ENV.REDIS_URL,
   keyPrefix: "backend:",
 });
+app.register(appRedisPlugin);
 app.register(drizzlePlugin, { url: ENV.DATABASE_URL });
 app.register(fastifyJwt, accessTokenConfig);
 app.register(fastifyJwt, refreshTokenConfig);
