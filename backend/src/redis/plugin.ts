@@ -8,7 +8,7 @@ declare module "fastify" {
   }
 }
 
-// Открывает методы приложения для работы с Redis через декоратор Fastify.
+// Регистрирует обёртку после @fastify/redis для использования в маршрутах.
 export const appRedisPlugin = fastifyPlugin(
   async (server) => {
     server.decorate("appRedis", createAppRedis(server));

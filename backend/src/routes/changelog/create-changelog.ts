@@ -42,6 +42,8 @@ export const createChangelogRoute: RouteOptions<
       throw request.server.httpErrors.internalServerError("Failed to create changelog entry");
     }
 
+    void request.server.appRedis.delChangelog();
+
     return reply.code(201).send({
       ...entry,
       createdAt: entry.createdAt.toISOString(),
