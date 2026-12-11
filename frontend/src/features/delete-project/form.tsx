@@ -1,7 +1,5 @@
 "use client";
 
-import { valibotResolver } from "@hookform/resolvers/valibot";
-import { DeleteProjectRequestSchema, type DeleteProjectRequest } from "@shared/contracts";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { Button } from "@/shared/shadcn/ui/button";
@@ -10,19 +8,20 @@ import { deleteProjectAction } from "./action";
 
 /** Отправляет запрос на удаление проекта и показывает ошибку формы. */
 export function DeleteProjectForm({
+  id,
   project,
   username,
 }: {
+  id: number;
   project: string;
   username: string;
 }) {
   const router = useRouter();
-  const form = useForm<DeleteProjectRequest>({
-    resolver: valibotResolver(DeleteProjectRequestSchema),
-    defaultValues: { name: project },
+  const form = useForm<{ id: number; name: string }>({
+    defaultValues: { id, name: project },
   });
 
-  const onSubmit = async (formData: DeleteProjectRequest) => {
+  const onSubmit = async (formData: { id: number; name: string }) => {
     form.clearErrors("root.server");
     const { success, error } = await deleteProjectAction(formData);
 
@@ -41,6 +40,7 @@ export function DeleteProjectForm({
         void form.handleSubmit(onSubmit)(event);
       }}
     >
+      <input type="hidden" {...form.register("id", { valueAsNumber: true })} />
       <input type="hidden" {...form.register("name")} />
       <Button
         className="bg-destructive text-white hover:bg-destructive/80"

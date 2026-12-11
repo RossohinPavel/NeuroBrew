@@ -2,7 +2,7 @@ import { RiStarLine } from "@remixicon/react";
 import { cacheLife, cacheTag } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProject, listProjects } from "@/shared/api/generated/endpoints";
+import { listProjects, lookupProject } from "@/shared/api/generated/endpoints";
 import { Button } from "@/shared/shadcn/ui/button";
 import {
   Item,
@@ -30,7 +30,7 @@ export async function Project({
   cacheLife("minutes");
   cacheTag(`project:${username}:${name}`);
 
-  const response = await getProject({ username, name });
+  const response = await lookupProject({ username, name });
 
   if (response.status !== 200) {
     notFound();

@@ -9,7 +9,7 @@ export const instant = false;
 /** Показывает список файлов рядом с содержимым проекта. */
 export default async function Layout({ 
   params, 
-  children 
+  children, 
 }: LayoutProps<"/[username]/[project]">) {
   const [{ username, project }, cookieStore] = await Promise.all([params, cookies()]);
   const isAuthor = getPayload(cookieStore)?.username === username;

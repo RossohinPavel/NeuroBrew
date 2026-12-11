@@ -1,7 +1,8 @@
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getPayload } from "@/entities/session";
 import { DeleteProjectForm } from "@/features/delete-project";
+import { lookupProject } from "@/shared/api/generated/endpoints";
 import { Card, CardContent } from "@/shared/shadcn/ui/card";
 
 
@@ -16,6 +17,12 @@ export default async function Page({ params }: PageProps<"/[username]/[project]/
     redirect("/");
   }
 
+  const response = await lookupProject({ username, name: project });
+
+  if (response.status !== 200) {
+    notFound();
+  }
+
   return (
     <main className="mx-auto w-full max-w-3xl flex-1">
       <h1 className="mt-6 text-2xl">Основные настройки</h1>
@@ -28,7 +35,11 @@ export default async function Page({ params }: PageProps<"/[username]/[project]/
               После удаления проекта его нельзя будет восстановить.
             </p>
           </div>
-          <DeleteProjectForm project={project} username={username} />
+          <DeleteProjectForm
+            id={response.data.id}
+            project={project}
+            username={username}
+          />
         </CardContent>
       </Card>
     </main>

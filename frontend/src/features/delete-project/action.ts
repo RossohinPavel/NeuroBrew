@@ -6,12 +6,11 @@ import { redirect } from "next/navigation";
 import * as session from "@/entities/session";
 import { deleteProject } from "@/shared/api/generated/endpoints";
 import type { ActionResponse } from "@/shared/types/server-action";
-import type { DeleteProjectRequest } from "@shared/contracts";
 
 
 /** Удаляет проект текущего пользователя и обновляет связанные списки. */
 export const deleteProjectAction = async (
-  formData: DeleteProjectRequest,
+  formData: { id: number; name: string },
 ): ActionResponse<undefined> => {
   const cookieStore = await cookies();
   const payload = session.getPayload(cookieStore);
@@ -21,7 +20,7 @@ export const deleteProjectAction = async (
     redirect("/app/login");
   }
 
-  const result = await deleteProject(formData, apiOptions);
+  const result = await deleteProject(formData.id, apiOptions);
 
   if (result.status === 204) {
     revalidateTag(`project:${payload.username}:${formData.name}`, { expire: 0 });
