@@ -106,7 +106,7 @@ const eslintConfig = defineConfig([
       "@stylistic/space-before-blocks": ["error", "always"],
       "@stylistic/space-in-parens": ["error", "never"],
 
-      curly: ["error", "all"],
+      curly: ["error", "multi-line"],
       "no-console": "error",
       "no-irregular-whitespace": [
         "error",
