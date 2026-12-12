@@ -28,7 +28,7 @@ export default async function Page() {
           Username отображается в профиле и используется в ссылках на ваши проекты.
         </FieldDescription>
       </FieldSet>
-      <FieldSet className="mt-8">
+      <FieldSet className="mt-10">
         <FieldLegend>
           <h2 className="text-2xl font-normal">Изменение email</h2>
         </FieldLegend>
@@ -37,7 +37,7 @@ export default async function Page() {
           Измените email, привязанный к вашему аккаунту.
         </FieldDescription>
       </FieldSet>
-      <FieldSet className="mt-8">
+      <FieldSet className="mt-10">
         <FieldLegend>
           <h2 className="text-2xl font-normal">Изменение пароля</h2>
         </FieldLegend>
@@ -46,7 +46,7 @@ export default async function Page() {
           Обновите пароль для входа в аккаунт.
         </FieldDescription>
       </FieldSet>
-      <FieldSet className="mt-8">
+      <FieldSet className="mt-10">
         <FieldLegend>
           <h2 className="text-2xl font-normal text-destructive">Удаление аккаунта</h2>
         </FieldLegend>
