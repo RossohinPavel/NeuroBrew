@@ -5,6 +5,7 @@ import type { GetProfile200 } from "@/shared/api/generated/models";
 import { Button } from "@/shared/shadcn/ui/button";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/shared/shadcn/ui/field";
 import { Input } from "@/shared/shadcn/ui/input";
+import { Spinner } from "@/shared/shadcn/ui/spinner";
 import { Textarea } from "@/shared/shadcn/ui/textarea";
 import { updateUserProfileAction } from "./action";
 
@@ -25,11 +26,21 @@ export function UpdateUserProfileForm({
     },
   });
 
+  const onSubmit = async (formData: Omit<GetProfile200, "userId">) => {
+    const data = await updateUserProfileAction(formData);
+
+    form.reset({
+      name: data.name ?? "",
+      bio: data.bio ?? "",
+      location: data.location ?? "",
+    });
+  };
+
   return (
     <form
       className={className}
       onSubmit={(event) => {
-        void form.handleSubmit(updateUserProfileAction)(event);
+        void form.handleSubmit(onSubmit)(event);
       }}
     >
       <FieldGroup>
@@ -77,7 +88,14 @@ export function UpdateUserProfileForm({
           )}
         />
         <Field className="justify-end" orientation="horizontal">
-          <Button disabled={form.formState.isSubmitting} type="submit">
+          <Button
+            aria-busy={form.formState.isSubmitting}
+            aria-label="Обновить профиль"
+            className="w-28"
+            disabled={form.formState.isSubmitting}
+            type="submit"
+          >
+            {form.formState.isSubmitting && <Spinner aria-hidden="true" />}
             Обновить
           </Button>
         </Field>
