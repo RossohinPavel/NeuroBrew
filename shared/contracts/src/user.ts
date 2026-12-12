@@ -1,4 +1,5 @@
 import * as v from "valibot";
+import * as fields from "./fields.js";
 
 // Данные пользователя в ответах API.
 export const UserResponseSchema = v.object({
@@ -6,6 +7,10 @@ export const UserResponseSchema = v.object({
   email: v.string(),
   username: v.string(),
   createdAt: v.string(),
+});
+
+export const ChangeUsernameRequestSchema = v.object({
+  username: fields.UsernameInputSchema,
 });
 
 // Профиль текущего пользователя; незаполненные поля возвращаются со значением null.
@@ -27,5 +32,6 @@ export const PatchProfileRequestSchema = v.pipe(
 );
 
 export type UserResponse = v.InferOutput<typeof UserResponseSchema>;
+export type ChangeUsernameRequest = v.InferInput<typeof ChangeUsernameRequestSchema>;
 export type ProfileResponse = v.InferOutput<typeof ProfileResponseSchema>;
 export type PatchProfileRequest = v.InferInput<typeof PatchProfileRequestSchema>;

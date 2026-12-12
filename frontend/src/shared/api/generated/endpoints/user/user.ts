@@ -135,6 +135,42 @@ export const deleteUser = async ( options?: Parameters<typeof apiFetch>[1]): Pro
 );}
 
 
+export type changeUsernameResponse501 = {
+  data: Def0
+  status: 501
+}
+
+;
+export type changeUsernameResponseError = (changeUsernameResponse501) & {
+  headers: Headers;
+};
+
+export type changeUsernameResponse = (changeUsernameResponseError)
+
+export const getChangeUsernameUrl = () => {
+
+
+
+
+  return `/user/username`
+}
+
+/**
+ * Changes the authenticated user's username.
+ * @summary Change current user's username
+ */
+export const changeUsername = async ( options?: Parameters<typeof apiFetch>[1]): Promise<changeUsernameResponse> => {
+
+  return apiFetch<changeUsernameResponse>(getChangeUsernameUrl(),
+  {
+    ...options,
+    method: 'PUT'
+
+
+  }
+);}
+
+
 export type getProfileResponse200 = {
   data: GetProfile200
   status: 200
