@@ -4,7 +4,6 @@ import { valibotResolver } from "@hookform/resolvers/valibot";
 import { ChangeUsernameRequestSchema } from "@shared/contracts";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import type { ChangeUsernameRequest } from "@shared/contracts";
 import { Button } from "@/shared/shadcn/ui/button";
 import {
   Dialog,
@@ -18,6 +17,7 @@ import {
 import { Field, FieldError, FieldLabel } from "@/shared/shadcn/ui/field";
 import { Input } from "@/shared/shadcn/ui/input";
 import { changeUsernameAction } from "./action";
+import type { ChangeUsernameRequest } from "@shared/contracts";
 
 
 /** Отправляет новый username и обновляет данные страницы после сохранения. */
@@ -32,13 +32,13 @@ export function ChangeUsernameForm() {
   const onOpenChange = (nextOpen: boolean) => {
     setOpen(nextOpen);
 
-    !nextOpen && form.reset();
+    if (!nextOpen) form.reset();
   };
 
   const onSubmit = async (formData: ChangeUsernameRequest) => {
     const { success } = await changeUsernameAction(formData);
 
-    success && onOpenChange(false);
+    if (success) onOpenChange(false);
   };
 
   return (

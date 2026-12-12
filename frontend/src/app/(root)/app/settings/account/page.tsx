@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getPayload } from "@/entities/session";
+import { ChangeEmailForm } from "@/features/user/change-email";
 import { ChangeUsernameForm } from "@/features/user/change-username";
 import { DeleteUserForm } from "@/features/user/delete";
 import { FieldDescription, FieldLegend, FieldSet } from "@/shared/shadcn/ui/field";
@@ -38,6 +39,7 @@ export default async function Page() {
         <FieldDescription>
           Измените email, привязанный к вашему аккаунту.
         </FieldDescription>
+        <ChangeEmailForm />
       </FieldSet>
       <FieldSet className="mt-10">
         <FieldLegend>

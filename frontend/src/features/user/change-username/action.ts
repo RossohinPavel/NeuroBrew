@@ -3,10 +3,10 @@
 import { refresh } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import type { ChangeUsernameRequest } from "@shared/contracts";
 import * as session from "@/entities/session";
 import { changeUsername } from "@/shared/api/generated/endpoints";
 import type { ActionResponse } from "@/shared/types/server-action";
+import type { ChangeUsernameRequest } from "@shared/contracts";
 
 
 /** Изменяет username текущего пользователя и обновляет данные сессии. */
