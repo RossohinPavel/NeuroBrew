@@ -150,16 +150,22 @@ export const set = (
   });
 
   if ("user" in data) {
-    const payload: SessionPayload = {
+    setPayload(responseCookies, {
       id: data.user.id,
       username: data.user.username,
-    };
-
-    responseCookies.set({
-      ...COOKIE_CONFIG,
-      httpOnly: true,
-      name: USER_SESSION_COOKIE,
-      value: Buffer.from(JSON.stringify(payload), "utf8").toString("base64"),
     });
   }
+};
+
+/** Записывает данные пользователя в cookie сессии. */
+export const setPayload = (
+  responseCookies: Pick<NextResponse["cookies"], "set">,
+  payload: SessionPayload,
+) => {
+  responseCookies.set({
+    ...COOKIE_CONFIG,
+    httpOnly: true,
+    name: USER_SESSION_COOKIE,
+    value: Buffer.from(JSON.stringify(payload), "utf8").toString("base64"),
+  });
 };

@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getPayload } from "@/entities/session";
+import { ChangeUsernameForm } from "@/features/user/change-username";
 import { DeleteUserForm } from "@/features/user/delete";
 import { FieldDescription, FieldLegend, FieldSet } from "@/shared/shadcn/ui/field";
 import { Separator } from "@/shared/shadcn/ui/separator";
@@ -27,6 +28,7 @@ export default async function Page() {
         <FieldDescription>
           Username отображается в профиле и используется в ссылках на ваши проекты.
         </FieldDescription>
+        <ChangeUsernameForm />
       </FieldSet>
       <FieldSet className="mt-10">
         <FieldLegend>

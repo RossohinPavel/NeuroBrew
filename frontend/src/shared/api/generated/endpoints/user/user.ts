@@ -5,6 +5,8 @@
  * OpenAPI spec version: 1.0.0
  */
 import type {
+  ChangeUsername200,
+  ChangeUsernameBody,
   Def0,
   GetProfile200,
   GetUser200,
@@ -33,6 +35,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   }
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
+
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
 
 export type getUserResponse200 = {
   data: GetUser200
@@ -135,17 +143,39 @@ export const deleteUser = async ( options?: Parameters<typeof apiFetch>[1]): Pro
 );}
 
 
-export type changeUsernameResponse501 = {
-  data: Def0
-  status: 501
+export type changeUsernameResponse200 = {
+  data: ChangeUsername200
+  status: 200
 }
 
-;
-export type changeUsernameResponseError = (changeUsernameResponse501) & {
+export type changeUsernameResponse400 = {
+  data: Def0
+  status: 400
+}
+
+export type changeUsernameResponse401 = {
+  data: Def0
+  status: 401
+}
+
+export type changeUsernameResponse409 = {
+  data: Def0
+  status: 409
+}
+
+export type changeUsernameResponse500 = {
+  data: Def0
+  status: 500
+}
+
+export type changeUsernameResponseSuccess = (changeUsernameResponse200) & {
+  headers: Headers;
+};
+export type changeUsernameResponseError = (changeUsernameResponse400 | changeUsernameResponse401 | changeUsernameResponse409 | changeUsernameResponse500) & {
   headers: Headers;
 };
 
-export type changeUsernameResponse = (changeUsernameResponseError)
+export type changeUsernameResponse = (changeUsernameResponseSuccess | changeUsernameResponseError)
 
 export const getChangeUsernameUrl = () => {
 
@@ -159,14 +189,12 @@ export const getChangeUsernameUrl = () => {
  * Changes the authenticated user's username.
  * @summary Change current user's username
  */
-export const changeUsername = async ( options?: Parameters<typeof apiFetch>[1]): Promise<changeUsernameResponse> => {
+export const changeUsername = async (changeUsernameBody: ChangeUsernameBody, options?: Parameters<typeof apiFetch>[1]): Promise<changeUsernameResponse> => {
 
   return apiFetch<changeUsernameResponse>(getChangeUsernameUrl(),
   {
     ...options,
-    method: 'PUT'
-
-
+    ...jsonRequestOptions('PUT', changeUsernameBody, options?.headers)
   }
 );}
 
@@ -275,9 +303,7 @@ export const patchProfile = async (patchProfileBody: PatchProfileBody, options?:
   return apiFetch<patchProfileResponse>(getPatchProfileUrl(),
   {
     ...options,
-    method: 'PATCH',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(patchProfileBody)
+    ...jsonRequestOptions('PATCH', patchProfileBody, options?.headers)
   }
 );}
 
