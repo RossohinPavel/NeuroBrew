@@ -5,6 +5,8 @@
  * OpenAPI spec version: 1.0.0
  */
 
+export * from './changeEmail200';
+export * from './changeEmailBody';
 export * from './changeUsername200';
 export * from './changeUsernameBody';
 export * from './createChangelog201';

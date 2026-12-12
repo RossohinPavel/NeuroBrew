@@ -13,6 +13,10 @@ export const ChangeUsernameRequestSchema = v.object({
   username: fields.UsernameInputSchema,
 });
 
+export const ChangeEmailRequestSchema = v.object({
+  email: fields.EmailInputSchema,
+});
+
 // Профиль текущего пользователя; незаполненные поля возвращаются со значением null.
 export const ProfileResponseSchema = v.object({
   userId: v.number(),
@@ -33,5 +37,6 @@ export const PatchProfileRequestSchema = v.pipe(
 
 export type UserResponse = v.InferOutput<typeof UserResponseSchema>;
 export type ChangeUsernameRequest = v.InferInput<typeof ChangeUsernameRequestSchema>;
+export type ChangeEmailRequest = v.InferInput<typeof ChangeEmailRequestSchema>;
 export type ProfileResponse = v.InferOutput<typeof ProfileResponseSchema>;
 export type PatchProfileRequest = v.InferInput<typeof PatchProfileRequestSchema>;

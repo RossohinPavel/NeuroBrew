@@ -5,6 +5,8 @@
  * OpenAPI spec version: 1.0.0
  */
 import type {
+  ChangeEmail200,
+  ChangeEmailBody,
   ChangeUsername200,
   ChangeUsernameBody,
   Def0,
@@ -195,6 +197,62 @@ export const changeUsername = async (changeUsernameBody: ChangeUsernameBody, opt
   {
     ...options,
     ...jsonRequestOptions('PUT', changeUsernameBody, options?.headers)
+  }
+);}
+
+
+export type changeEmailResponse200 = {
+  data: ChangeEmail200
+  status: 200
+}
+
+export type changeEmailResponse400 = {
+  data: Def0
+  status: 400
+}
+
+export type changeEmailResponse401 = {
+  data: Def0
+  status: 401
+}
+
+export type changeEmailResponse409 = {
+  data: Def0
+  status: 409
+}
+
+export type changeEmailResponse500 = {
+  data: Def0
+  status: 500
+}
+
+export type changeEmailResponseSuccess = (changeEmailResponse200) & {
+  headers: Headers;
+};
+export type changeEmailResponseError = (changeEmailResponse400 | changeEmailResponse401 | changeEmailResponse409 | changeEmailResponse500) & {
+  headers: Headers;
+};
+
+export type changeEmailResponse = (changeEmailResponseSuccess | changeEmailResponseError)
+
+export const getChangeEmailUrl = () => {
+
+
+
+
+  return `/user/email`
+}
+
+/**
+ * Changes the authenticated user's email.
+ * @summary Change current user's email
+ */
+export const changeEmail = async (changeEmailBody: ChangeEmailBody, options?: Parameters<typeof apiFetch>[1]): Promise<changeEmailResponse> => {
+
+  return apiFetch<changeEmailResponse>(getChangeEmailUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', changeEmailBody, options?.headers)
   }
 );}
 
