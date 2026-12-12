@@ -45,6 +45,8 @@ export * from './lookupProject200';
 export * from './lookupProjectParams';
 export * from './lookupUser200';
 export * from './lookupUserParams';
+export * from './patchProfile200';
+export * from './patchProfileBody';
 export * from './refresh200';
 export * from './refresh200TokenType';
 export * from './register201';

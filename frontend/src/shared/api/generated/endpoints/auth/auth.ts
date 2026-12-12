@@ -35,6 +35,12 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
+
 export type registerResponse201 = {
   data: Register201
   status: 201
@@ -76,9 +82,7 @@ export const register = async (registerBody: RegisterBody, options?: Parameters<
   return apiFetch<registerResponse>(getRegisterUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(registerBody)
+    ...jsonRequestOptions('POST', registerBody, options?.headers)
   }
 );}
 
@@ -124,9 +128,7 @@ export const login = async (loginBody: LoginBody, options?: Parameters<typeof ap
   return apiFetch<loginResponse>(getLoginUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(loginBody)
+    ...jsonRequestOptions('POST', loginBody, options?.headers)
   }
 );}
 

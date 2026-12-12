@@ -16,5 +16,16 @@ export const ProfileResponseSchema = v.object({
   location: v.nullable(v.string()),
 });
 
+// При обновлении профиля требуется хотя бы одно поле; значения null допустимы.
+export const PatchProfileRequestSchema = v.pipe(
+  v.object({
+    name: v.optional(v.nullable(v.string())),
+    bio: v.optional(v.nullable(v.string())),
+    location: v.optional(v.nullable(v.string())),
+  }),
+  v.minEntries(1),
+);
+
 export type UserResponse = v.InferOutput<typeof UserResponseSchema>;
 export type ProfileResponse = v.InferOutput<typeof ProfileResponseSchema>;
+export type PatchProfileRequest = v.InferInput<typeof PatchProfileRequestSchema>;
