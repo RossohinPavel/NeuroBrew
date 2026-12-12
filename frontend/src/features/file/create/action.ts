@@ -10,7 +10,7 @@ import type { CreateFileRequest } from "@shared/contracts";
 
 
 /** Создает файл в проекте текущего пользователя и обновляет список файлов. */
-export const newFileAction = async (formData: CreateFileRequest): ActionResponse => {
+export const createFileAction = async (formData: CreateFileRequest): ActionResponse => {
   const cookieStore = await cookies();
   const payload = session.getPayload(cookieStore);
   const apiOptions = session.getApiOption(cookieStore);

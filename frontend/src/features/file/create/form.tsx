@@ -10,13 +10,13 @@ import { Input } from "@/shared/shadcn/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/shared/shadcn/ui/radio-group";
 import { Textarea } from "@/shared/shadcn/ui/textarea";
 import { buildUriPath } from "@/shared/utils";
-import { newFileAction } from "./action";
+import { createFileAction } from "./action";
 
 
 const fileTypes: CreateFileRequest["type"][] = ["skill", "rule", "agentsmd"];
 
 /** Принимает тип, имя и содержимое нового файла проекта. */
-export function NewFileForm({
+export function CreateFileForm({
   username,
   project,
   type,
@@ -39,7 +39,7 @@ export function NewFileForm({
 
   const onSubmit = async (formData: CreateFileRequest) => {
     form.clearErrors("root.server");
-    const { success, error } = await newFileAction(formData);
+    const { success, error } = await createFileAction(formData);
 
     if (!success) {
       form.setError("root.server", { message: error.message, type: "server" });

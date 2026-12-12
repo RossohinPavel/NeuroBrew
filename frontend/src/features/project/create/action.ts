@@ -10,7 +10,7 @@ import type { CreateProjectRequest } from "@shared/contracts";
 
 
 /** Создает проект для текущего пользователя и возвращает имя его профиля. */
-export const newProjectAction = async (
+export const createProjectAction = async (
   formData: CreateProjectRequest,
 ): ActionResponse<{ username: string }> => {
   const cookieStore = await cookies();

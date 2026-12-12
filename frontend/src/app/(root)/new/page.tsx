@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getPayload } from "@/entities/session";
-import { NewProjectForm } from "@/features/project/new";
+import { CreateProjectForm } from "@/features/project/create";
 import {
   FieldDescription,
   FieldLegend,
@@ -27,7 +27,7 @@ export default async function Page() {
         <FieldDescription>
           Проект позволяет организовать инструкции агенту
         </FieldDescription>
-        <NewProjectForm className="mt-6" />
+        <CreateProjectForm className="mt-6" />
       </FieldSet>
     </main>
   );

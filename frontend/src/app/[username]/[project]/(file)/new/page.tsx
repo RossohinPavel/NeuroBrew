@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { getPayload } from "@/entities/session";
-import { NewFileForm } from "@/features/file/new";
+import { CreateFileForm } from "@/features/file/create";
 
 
 export const instant = false;
@@ -28,7 +28,7 @@ export default async function Page({
 
   return (
     <main className="flex min-h-0 min-w-0 flex-1 flex-col p-4">
-      <NewFileForm
+      <CreateFileForm
         project={project}
         type={typeof type === "string" ? type : undefined}
         username={username}

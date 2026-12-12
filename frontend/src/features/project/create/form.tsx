@@ -22,11 +22,11 @@ import {
   TraceLine,
   TraceTitle,
 } from "@/shared/shadcn/ui/trace";
-import { newProjectAction } from "./action";
+import { createProjectAction } from "./action";
 
 
 /** Показывает форму создания проекта с проверкой полей и ошибками сервера. */
-export function NewProjectForm({ className }: { className?: string }) {
+export function CreateProjectForm({ className }: { className?: string }) {
   const router = useRouter();
   const form = useForm<CreateProjectRequest>({
     resolver: valibotResolver(CreateProjectRequestSchema),
@@ -35,7 +35,7 @@ export function NewProjectForm({ className }: { className?: string }) {
 
   const onSubmit = async (formData: CreateProjectRequest) => {
     form.clearErrors("root.server");
-    const { success, data, error } = await newProjectAction(formData);
+    const { success, data, error } = await createProjectAction(formData);
 
     if (!success) {
       form.setError("root.server", { message: error.message, type: "server" });
