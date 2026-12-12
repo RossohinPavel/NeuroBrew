@@ -33,7 +33,7 @@ export const refreshRoute: RouteOptions<
   },
   onRequest: requireRefreshToken,
   // Проверяет пользователя текущей сессии и обновляет токен доступа.
-  async handler(request, reply) {
+  handler: async (request, reply) => {
     // Это стандартное поле jwt плагина, поэтому используем его.
     const { userId } = request.user;
 

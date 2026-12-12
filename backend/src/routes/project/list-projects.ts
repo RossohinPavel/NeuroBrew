@@ -33,7 +33,7 @@ export const listProjectsRoute: RouteOptions<
     },
   },
   // Возвращает список проектов пользователя по его имени.
-  async handler(request, reply) {
+  handler: async (request, reply) => {
     const { username } = request.query;
 
     const projects = await request.server.drizzle

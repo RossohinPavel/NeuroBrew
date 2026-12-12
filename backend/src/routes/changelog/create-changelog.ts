@@ -32,7 +32,7 @@ export const createChangelogRoute: RouteOptions<
     },
   },
   // Сохраняет новую запись истории изменений.
-  async handler(request, reply) {
+  handler: async (request, reply) => {
     const [entry] = await request.server.drizzle
       .insert(tables.changelog)
       .values({ title: request.body.title })

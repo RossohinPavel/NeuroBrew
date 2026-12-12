@@ -33,7 +33,7 @@ export const registerRoute: RouteOptions<
     },
   },
   // Создаёт пользователя и профиль в одной транзакции и выдаёт токены сессии.
-  async handler(request, reply) {
+  handler: async (request, reply) => {
     const { email, username, password } = request.body;
 
     const passwordHash = await hash(password);

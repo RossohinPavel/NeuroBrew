@@ -33,7 +33,7 @@ export const listFilesRoute: RouteOptions<
     },
   },
   // Возвращает файлы проекта по имени владельца и названию проекта.
-  async handler(request, reply) {
+  handler: async (request, reply) => {
     const { username, projectName } = request.query;
 
     const files = await request.server.drizzle

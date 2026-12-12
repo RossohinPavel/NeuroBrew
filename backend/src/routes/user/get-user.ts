@@ -31,7 +31,7 @@ export const getUserRoute: RouteOptions<
     },
   },
   onRequest: requireAccessToken,
-  async handler(request, reply) {
+  handler: async (request, reply) => {
     const { userId } = request.user;
 
     const [user] = await request.server.drizzle

@@ -40,7 +40,7 @@ export const createFileRoute: RouteOptions<
   },
   onRequest: requireAccessToken,
   // Создает файл в проекте текущего пользователя и закрепляет имя AGENTS.md за типом agentsmd.
-  async handler(request, reply) {
+  handler: async (request, reply) => {
     const { projectName, type, content } = request.body;
     const name = type === "agentsmd" ? "AGENTS.md" : request.body.name;
 

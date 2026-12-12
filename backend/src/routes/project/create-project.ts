@@ -36,7 +36,7 @@ export const createProjectRoute: RouteOptions<
     },
   },
   onRequest: requireAccessToken,
-  async handler(request, reply) {
+  handler: async (request, reply) => {
     const project = await request.server.drizzle.transaction(async (tx) => {
       const [project] = await tx
         .insert(tables.project)

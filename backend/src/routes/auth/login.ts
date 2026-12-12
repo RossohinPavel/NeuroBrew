@@ -34,7 +34,7 @@ export const loginRoute: RouteOptions<
     },
   },
   // Проверяет учётные данные пользователя и выдаёт токены сессии.
-  async handler(request, reply) {
+  handler: async (request, reply) => {
     const { email, password } = request.body;
 
     const [user] = await request.server.drizzle

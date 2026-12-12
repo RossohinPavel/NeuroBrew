@@ -35,7 +35,7 @@ export const deleteProjectRoute: RouteOptions<
   },
   onRequest: requireAccessToken,
   // Удаляет проект текущего пользователя вместе с его файлами.
-  async handler(request, reply) {
+  handler: async (request, reply) => {
     const result = await request.server.drizzle
       .delete(tables.project)
       .where(and(

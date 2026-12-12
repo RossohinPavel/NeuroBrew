@@ -33,7 +33,7 @@ export const lookupProjectRoute: RouteOptions<
       500: { $ref: "HttpError" },
     },
   },
-  async handler(request, reply) {
+  handler: async (request, reply) => {
     const { username, name } = request.query;
 
     const [result] = await request.server.drizzle

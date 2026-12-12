@@ -34,7 +34,7 @@ export const lookupUserRoute: RouteOptions<
     },
   },
   // Находит пользователя по имени и возвращает его открытые данные.
-  async handler(request, reply) {
+  handler: async (request, reply) => {
     const { username } = request.query;
 
     const [user] = await request.server.drizzle

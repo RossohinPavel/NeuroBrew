@@ -33,7 +33,7 @@ export const getProfileRoute: RouteOptions<
   },
   onRequest: requireAccessToken,
   // Возвращает профиль пользователя, определённого токеном доступа.
-  async handler(request, reply) {
+  handler: async (request, reply) => {
     const { userId } = request.user;
 
     const [profile] = await request.server.drizzle

@@ -34,7 +34,7 @@ export const lookupFileRoute: RouteOptions<
     },
   },
   // Возвращает файл по имени владельца, названию проекта и имени файла.
-  async handler(request, reply) {
+  handler: async (request, reply) => {
     const { username, projectName, name } = request.query;
 
     const [result] = await request.server.drizzle

@@ -28,7 +28,7 @@ export const listChangelogRoute: RouteOptions<
     },
   },
   // Отвечает сохранённым списком, если он есть в Redis.
-  async preHandler(request, reply) {
+  preHandler: async (request, reply) => {
     const cachedEntries = await request.server.appRedis.getChangelog();
 
     if (cachedEntries !== null) {
@@ -36,7 +36,7 @@ export const listChangelogRoute: RouteOptions<
     }
   },
   // Возвращает записи истории изменений от новых к старым, сохраняя список в Redis.
-  async handler(request, reply) {
+  handler: async (request, reply) => {
     const entries = await request.server.drizzle
       .select()
       .from(tables.changelog)

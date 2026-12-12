@@ -42,7 +42,7 @@ export const getLiveRoute: RouteOptions<
     },
   },
   // Отвечает внешнему сервису, жив ли процесс и его зависимости.
-  async handler(request, reply) {
+  handler: async (request, reply) => {
     const [postgres, redis] = await Promise.all([
       checkDependency(request.server.drizzle.execute(sql`select 1`)),
       checkDependency(request.server.redis.ping()),
