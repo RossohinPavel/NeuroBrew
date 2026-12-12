@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getPayload } from "@/entities/session";
-import { LoginForm } from "@/features/login";
+import { LoginForm } from "@/features/auth/login";
 
 
 export const instant = false;

@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { getPayload } from "@/entities/session";
-import { NewFileForm } from "@/features/new-file";
+import { NewFileForm } from "@/features/file/new";
 
 
 export const instant = false;

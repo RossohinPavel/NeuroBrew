@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getPayload } from "@/entities/session";
-import { RegisterForm } from "@/features/register";
+import { RegisterForm } from "@/features/auth/register";
 
 
 export const instant = false;

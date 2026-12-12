@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getApiOption, getPayload } from "@/entities/session";
-import { UpdateUserProfileForm } from "@/features/update-user-profile";
+import { UpdateUserProfileForm } from "@/features/user/update-profile";
 import { getProfile } from "@/shared/api/generated/endpoints";
 import { Separator } from "@/shared/shadcn/ui/separator";
 

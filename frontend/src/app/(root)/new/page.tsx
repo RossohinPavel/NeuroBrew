@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getPayload } from "@/entities/session";
-import { NewProjectForm } from "@/features/new-project";
+import { NewProjectForm } from "@/features/project/new";
 import {
   FieldDescription,
   FieldLegend,

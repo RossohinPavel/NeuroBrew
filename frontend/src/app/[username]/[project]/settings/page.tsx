@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { getPayload } from "@/entities/session";
-import { DeleteProjectForm } from "@/features/delete-project";
+import { DeleteProjectForm } from "@/features/project/delete";
 import { lookupProject } from "@/shared/api/generated/endpoints";
 import { Card, CardContent } from "@/shared/shadcn/ui/card";
 
