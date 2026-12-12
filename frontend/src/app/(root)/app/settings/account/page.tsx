@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getPayload } from "@/entities/session";
+import { DeleteUserForm } from "@/features/user/delete";
 import { FieldDescription, FieldLegend, FieldSet } from "@/shared/shadcn/ui/field";
 import { Separator } from "@/shared/shadcn/ui/separator";
 
@@ -53,6 +54,7 @@ export default async function Page() {
         <FieldDescription>
           Удаление аккаунта приведёт к потере доступа к нему.
         </FieldDescription>
+        <DeleteUserForm />
       </FieldSet>
     </main>
   );

@@ -82,6 +82,59 @@ export const getUser = async ( options?: Parameters<typeof apiFetch>[1]): Promis
 );}
 
 
+export type deleteUserResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deleteUserResponse401 = {
+  data: Def0
+  status: 401
+}
+
+export type deleteUserResponse404 = {
+  data: Def0
+  status: 404
+}
+
+export type deleteUserResponse500 = {
+  data: Def0
+  status: 500
+}
+
+export type deleteUserResponseSuccess = (deleteUserResponse204) & {
+  headers: Headers;
+};
+export type deleteUserResponseError = (deleteUserResponse401 | deleteUserResponse404 | deleteUserResponse500) & {
+  headers: Headers;
+};
+
+export type deleteUserResponse = (deleteUserResponseSuccess | deleteUserResponseError)
+
+export const getDeleteUserUrl = () => {
+
+
+
+
+  return `/user/`
+}
+
+/**
+ * Deletes the authenticated user.
+ * @summary Delete current user
+ */
+export const deleteUser = async ( options?: Parameters<typeof apiFetch>[1]): Promise<deleteUserResponse> => {
+
+  return apiFetch<deleteUserResponse>(getDeleteUserUrl(),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
 export type getProfileResponse200 = {
   data: GetProfile200
   status: 200
