@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getPayload } from "@/entities/session";
 import { ChangeEmailForm } from "@/features/user/change-email";
+import { ChangePasswordForm } from "@/features/user/change-password";
 import { ChangeUsernameForm } from "@/features/user/change-username";
 import { DeleteUserForm } from "@/features/user/delete";
 import { FieldDescription, FieldLegend, FieldSet } from "@/shared/shadcn/ui/field";
@@ -49,6 +50,7 @@ export default async function Page() {
         <FieldDescription>
           Обновите пароль для входа в аккаунт.
         </FieldDescription>
+        <ChangePasswordForm />
       </FieldSet>
       <FieldSet className="mt-10">
         <FieldLegend>
