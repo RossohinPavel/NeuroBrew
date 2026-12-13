@@ -9,16 +9,10 @@ export const RefreshResponseSchema = v.object({
   expiresIn: v.number(),
 });
 
-// Пароль ограничен печатными ASCII-символами без пробелов и требует буквы обоих регистров и цифру.
 export const RegisterRequestSchema = v.object({
   email: fields.EmailInputSchema,
   username: fields.UsernameInputSchema,
-  password: v.pipe(
-    v.string(),
-    v.minLength(8),
-    v.maxLength(128),
-    v.regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[\x21-\x7E]+$/),
-  ),
+  password: fields.NewPasswordInputSchema,
 });
 
 export const RegisterResponseSchema = v.object({
@@ -31,11 +25,7 @@ export const RegisterResponseSchema = v.object({
 // чтобы облегчить поддержку кода в будущем. Нет смысла повторно проверять все бизнес-правила.
 export const LoginRequestSchema = v.object({
   email: fields.EmailInputSchema,
-  password: v.pipe(
-    v.string(),
-    v.minLength(1),
-    v.maxLength(128),
-  ),
+  password: fields.ExistingPasswordInputSchema,
 });
 
 export type RefreshResponse = v.InferOutput<typeof RefreshResponseSchema>;

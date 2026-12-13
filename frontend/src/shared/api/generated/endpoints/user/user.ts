@@ -7,6 +7,7 @@
 import type {
   ChangeEmail200,
   ChangeEmailBody,
+  ChangePasswordBody,
   ChangeUsername200,
   ChangeUsernameBody,
   Def0,
@@ -253,6 +254,57 @@ export const changeEmail = async (changeEmailBody: ChangeEmailBody, options?: Pa
   {
     ...options,
     ...jsonRequestOptions('PUT', changeEmailBody, options?.headers)
+  }
+);}
+
+
+export type changePasswordResponse204 = {
+  data: void
+  status: 204
+}
+
+export type changePasswordResponse400 = {
+  data: Def0
+  status: 400
+}
+
+export type changePasswordResponse401 = {
+  data: Def0
+  status: 401
+}
+
+export type changePasswordResponse500 = {
+  data: Def0
+  status: 500
+}
+
+export type changePasswordResponseSuccess = (changePasswordResponse204) & {
+  headers: Headers;
+};
+export type changePasswordResponseError = (changePasswordResponse400 | changePasswordResponse401 | changePasswordResponse500) & {
+  headers: Headers;
+};
+
+export type changePasswordResponse = (changePasswordResponseSuccess | changePasswordResponseError)
+
+export const getChangePasswordUrl = () => {
+
+
+
+
+  return `/user/password`
+}
+
+/**
+ * Changes the authenticated user's password.
+ * @summary Change current user's password
+ */
+export const changePassword = async (changePasswordBody: ChangePasswordBody, options?: Parameters<typeof apiFetch>[1]): Promise<changePasswordResponse> => {
+
+  return apiFetch<changePasswordResponse>(getChangePasswordUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', changePasswordBody, options?.headers)
   }
 );}
 

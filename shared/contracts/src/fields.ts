@@ -5,6 +5,20 @@ export const EmailInputSchema = v.pipe(
   v.email(),
 );
 
+// Пароль ограничен печатными ASCII-символами без пробелов и требует буквы обоих регистров и цифру.
+export const NewPasswordInputSchema = v.pipe(
+  v.string(),
+  v.minLength(8),
+  v.maxLength(128),
+  v.regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[\x21-\x7E]+$/),
+);
+
+export const ExistingPasswordInputSchema = v.pipe(
+  v.string(),
+  v.minLength(1),
+  v.maxLength(128),
+);
+
 // Идентификатор записи, созданный PostgreSQL в столбце integer identity.
 export const PostgresIdInputSchema = v.pipe(
   v.number(),

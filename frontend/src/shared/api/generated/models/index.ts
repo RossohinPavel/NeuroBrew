@@ -7,6 +7,7 @@
 
 export * from './changeEmail200';
 export * from './changeEmailBody';
+export * from './changePasswordBody';
 export * from './changeUsername200';
 export * from './changeUsernameBody';
 export * from './createChangelog201';
