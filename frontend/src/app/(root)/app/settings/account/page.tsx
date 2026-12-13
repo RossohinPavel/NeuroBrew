@@ -37,7 +37,7 @@ export default async function Page() {
         </FieldLegend>
         <Separator />
         <FieldDescription>
-          Измените email, привязанный к вашему аккаунту.
+          Измените email, привязанный к вашему аккаунту. Учтите, это ваш основной способ входа.
         </FieldDescription>
         <ChangeEmailForm />
       </FieldSet>
@@ -56,7 +56,7 @@ export default async function Page() {
         </FieldLegend>
         <Separator />
         <FieldDescription>
-          Удаление аккаунта приведёт к потере доступа к нему.
+          Удаление аккаунта приведёт к потере доступа к нему и удалению всех связанных данных.
         </FieldDescription>
         <DeleteUserForm />
       </FieldSet>
