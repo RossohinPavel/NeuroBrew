@@ -1,11 +1,17 @@
-import type { FastifyJWTOptions } from "@fastify/jwt";
 import { ENV } from "../config/index.js";
+import type { FastifyJWTOptions } from "@fastify/jwt";
 
+
+interface SessionPayload {
+  userId: number;
+  iat?: number;
+  exp?: number;
+}
 
 declare module "@fastify/jwt" {
   interface FastifyJWT {
     namespaces: "access" | "refresh";
-    payload: { userId: number; iat?: number; exp?: number };
+    payload: SessionPayload;
   }
 }
 
