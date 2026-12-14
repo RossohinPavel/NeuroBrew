@@ -49,9 +49,11 @@ export const loginRoute: RouteOptions<
       throw request.server.httpErrors.unauthorized("Invalid email or password");
     }
 
-    const accessToken = request.server.jwt.access.sign({ userId: user.id });
-
     const sessionId = randomUUID();
+    const accessToken = request.server.jwt.access.sign(
+      { userId: user.id },
+      { jti: sessionId },
+    );
     const refreshTokenPayload: SignPayloadType = { userId: user.id };
     const refreshToken = request.server.jwt.refresh.sign(refreshTokenPayload, {
       jti: sessionId,
