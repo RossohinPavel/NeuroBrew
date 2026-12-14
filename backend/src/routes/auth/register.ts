@@ -32,7 +32,7 @@ export const registerRoute: RouteOptions<
       500: { $ref: "HttpError" },
     },
   },
-  // Создаёт пользователя и профиль в одной транзакции и выдаёт токены сессии.
+  // Создаёт пользователя и профиль в одной транзакции.
   handler: async (request, reply) => {
     const { email, username, password } = request.body;
 
@@ -41,7 +41,7 @@ export const registerRoute: RouteOptions<
     // onConflictDoNothing пропускает вставку при конфликте уникальности email или username.
     // В этом случае returning возвращает пустой массив, и мы выбрасываем ошибку 409,
     // чтобы откатить всю транзакцию. Остальные ошибки БД не подавляются.
-    const user = await request.server.drizzle.transaction(async (tx) => {
+    await request.server.drizzle.transaction(async (tx) => {
       const [user] = await tx
         .insert(tables.user)
         .values({ email, username, passwordHash })
@@ -55,19 +55,11 @@ export const registerRoute: RouteOptions<
       await tx
         .insert(tables.profile)
         .values({ userId: user.id });
-
-      return user;
     });
 
     return reply.code(201).send({
-      accessToken: request.server.jwt.access.sign({ userId: user.id }),
-      refreshToken: request.server.jwt.refresh.sign({ userId: user.id }),
-      tokenType: "Bearer",
-      expiresIn: 900,
-      user: {
-        ...user,
-        createdAt: user.createdAt.toISOString(),
-      },
+      status: "success",
+      message: "Registration complete. Please log in.",
     });
   },
 };

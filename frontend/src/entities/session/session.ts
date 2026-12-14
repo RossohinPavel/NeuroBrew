@@ -2,7 +2,7 @@ import "server-only";
 
 import type { ApiRequestInit } from "@/shared/api/fetcher";
 import { refresh as refreshRequest } from "@/shared/api/generated/endpoints";
-import type { Login200, Refresh200, Register201 } from "@/shared/api/generated/models";
+import type { Login200, Refresh200 } from "@/shared/api/generated/models";
 import { ENV } from "@/shared/env";
 import type { SessionPayload } from "./types";
 import type { ResponseCookie } from "next/dist/compiled/@edge-runtime/cookies";
@@ -132,7 +132,7 @@ export const refresh = async (
 /** Записывает токены сессии и данные пользователя, если они есть в ответе. */
 export const set = (
   responseCookies: Pick<NextResponse["cookies"], "set">,
-  data: Login200 | Register201 | Refresh200,
+  data: Login200 | Refresh200,
 ) => {
   responseCookies.set({
     ...COOKIE_CONFIG,

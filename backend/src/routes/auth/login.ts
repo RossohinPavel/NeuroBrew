@@ -11,7 +11,7 @@ export const loginRoute: RouteOptions<
   Server,
   IncomingMessage,
   ServerResponse,
-  { Body: contracts.LoginRequest; Reply: contracts.RegisterResponse }
+  { Body: contracts.LoginRequest; Reply: contracts.LoginResponse }
 > = {
   method: "POST",
   url: "/login",
@@ -25,7 +25,7 @@ export const loginRoute: RouteOptions<
       errorMode: "throw",
     }),
     response: {
-      200: toJsonSchema(contracts.RegisterResponseSchema, {
+      200: toJsonSchema(contracts.LoginResponseSchema, {
         typeMode: "output",
         errorMode: "throw",
       }),

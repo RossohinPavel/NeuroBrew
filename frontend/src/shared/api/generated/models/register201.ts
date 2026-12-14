@@ -4,13 +4,9 @@
  * NeuroBrew API
  * OpenAPI spec version: 1.0.0
  */
-import type { Register201TokenType } from './register201TokenType';
-import type { Register201User } from './register201User';
+import type { Register201Status } from './register201Status';
 
 export type Register201 = {
-  accessToken: string;
-  refreshToken: string;
-  tokenType: Register201TokenType;
-  expiresIn: number;
-  user: Register201User;
+  status: Register201Status;
+  message: string;
 };

@@ -2,13 +2,6 @@ import * as v from "valibot";
 import * as fields from "./fields.js";
 import { UserResponseSchema } from "./user.js";
 
-export const RefreshResponseSchema = v.object({
-  accessToken: v.string(),
-  refreshToken: v.string(),
-  tokenType: v.literal("Bearer"),
-  expiresIn: v.number(),
-});
-
 export const RegisterRequestSchema = v.object({
   email: fields.EmailInputSchema,
   username: fields.UsernameInputSchema,
@@ -16,8 +9,8 @@ export const RegisterRequestSchema = v.object({
 });
 
 export const RegisterResponseSchema = v.object({
-  ...RefreshResponseSchema.entries,
-  user: UserResponseSchema,
+  status: v.literal("success"),
+  message: v.string(),
 });
 
 // Добавлять дополнительные проверки для пароля в схеме логина не имеет большого смысла. 
@@ -28,7 +21,23 @@ export const LoginRequestSchema = v.object({
   password: fields.ExistingPasswordInputSchema,
 });
 
-export type RefreshResponse = v.InferOutput<typeof RefreshResponseSchema>;
+export const LoginResponseSchema = v.object({
+  accessToken: v.string(),
+  refreshToken: v.string(),
+  tokenType: v.literal("Bearer"),
+  expiresIn: v.number(),
+  user: UserResponseSchema,
+});
+
+export const RefreshResponseSchema = v.object({
+  accessToken: v.string(),
+  refreshToken: v.string(),
+  tokenType: v.literal("Bearer"),
+  expiresIn: v.number(),
+});
+
 export type RegisterRequest = v.InferInput<typeof RegisterRequestSchema>;
 export type RegisterResponse = v.InferOutput<typeof RegisterResponseSchema>;
 export type LoginRequest = v.InferInput<typeof LoginRequestSchema>;
+export type LoginResponse = v.InferOutput<typeof LoginResponseSchema>;
+export type RefreshResponse = v.InferOutput<typeof RefreshResponseSchema>;

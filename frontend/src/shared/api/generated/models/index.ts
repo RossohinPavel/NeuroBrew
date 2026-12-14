@@ -55,6 +55,5 @@ export * from './patchProfileBody';
 export * from './refresh200';
 export * from './refresh200TokenType';
 export * from './register201';
-export * from './register201TokenType';
-export * from './register201User';
+export * from './register201Status';
 export * from './registerBody';
