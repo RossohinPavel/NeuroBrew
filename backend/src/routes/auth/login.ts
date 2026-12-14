@@ -2,7 +2,9 @@ import * as contracts from "@shared/contracts";
 import * as tables from "../../database/index.js";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { eq } from "drizzle-orm";
+import { randomUUID } from "node:crypto";
 import type { RouteOptions } from "fastify";
+import type { SignPayloadType } from "@fastify/jwt";
 import { toJsonSchema } from "@valibot/to-json-schema";
 import { verify } from "argon2";
 
@@ -47,9 +49,31 @@ export const loginRoute: RouteOptions<
       throw request.server.httpErrors.unauthorized("Invalid email or password");
     }
 
+    const accessToken = request.server.jwt.access.sign({ userId: user.id });
+
+    const sessionId = randomUUID();
+    const refreshTokenPayload: SignPayloadType = { userId: user.id };
+    const refreshToken = request.server.jwt.refresh.sign(refreshTokenPayload, {
+      jti: sessionId,
+      mutatePayload: true,
+    });
+
+    if (refreshTokenPayload.iat === undefined || refreshTokenPayload.exp === undefined) {
+      throw new Error("Refresh token timestamps are missing");
+    }
+
+    await request.server.drizzle
+      .insert(tables.authSession)
+      .values({
+        id: sessionId,
+        userId: user.id,
+        createdAt: new Date(refreshTokenPayload.iat * 1000),
+        expiresAt: new Date(refreshTokenPayload.exp * 1000),
+      });
+
     return reply.code(200).send({
-      accessToken: request.server.jwt.access.sign({ userId: user.id }),
-      refreshToken: request.server.jwt.refresh.sign({ userId: user.id }),
+      accessToken,
+      refreshToken,
       tokenType: "Bearer",
       expiresIn: 900,
       user: {

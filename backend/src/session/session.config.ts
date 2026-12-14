@@ -5,7 +5,7 @@ import { ENV } from "../config/index.js";
 declare module "@fastify/jwt" {
   interface FastifyJWT {
     namespaces: "access" | "refresh";
-    payload: Record<"userId", number>;
+    payload: { userId: number; iat?: number; exp?: number };
   }
 }
 
