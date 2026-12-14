@@ -1,13 +1,13 @@
 import { type InferInsertModel, type InferSelectModel } from "drizzle-orm";
 import { integer, varchar } from "drizzle-orm/pg-core";
-import { user } from "./user.js";
-import { userSchema } from "./schema.js";
+import { profileSchema } from "./schema.js";
+import { user } from "../user/user.js";
 
 
 /*
  * Первичный ключ userId ограничивает аккаунт одним профилем.
  */
-export const profile = userSchema.table("profile", {
+export const profile = profileSchema.table("profile", {
   userId: integer()
     .primaryKey()
     .references(() => user.id, { onDelete: "cascade" }),
