@@ -4,6 +4,7 @@ import type { FastifyJWTOptions } from "@fastify/jwt";
 
 interface SessionPayload {
   userId: number;
+  jti?: string;
   iat?: number;
   exp?: number;
 }
