@@ -20,6 +20,7 @@ import {
   FieldSeparator,
 } from "@/shared/shadcn/ui/field";
 import { Input } from "@/shared/shadcn/ui/input";
+import { Spinner } from "@/shared/shadcn/ui/spinner";
 import { registerAction } from "./action";
 import { RegisterFormSchema, type RegisterFormData } from "./schema";
 
@@ -169,13 +170,16 @@ export function RegisterForm() {
       </CardContent>
       <CardFooter className="justify-end">
         <Button
+          aria-busy={form.formState.isSubmitting}
+          aria-label="Создать аккаунт"
           className="w-full"
           disabled={form.formState.isSubmitting}
           form="form-register"
           size="lg"
           type="submit"
         >
-          {form.formState.isSubmitting ? "Создание аккаунта..." : "Создать аккаунт"}
+          {form.formState.isSubmitting && <Spinner aria-hidden="true" />}
+          Создать аккаунт
         </Button>
       </CardFooter>
     </Card>

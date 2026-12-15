@@ -2,6 +2,7 @@
 
 import { RiArrowLeftLine } from "@remixicon/react";
 import { useRouter } from "next/navigation";
+import { useFormStatus } from "react-dom";
 import { Button } from "@/shared/shadcn/ui/button";
 import {
   Card,
@@ -11,6 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/shared/shadcn/ui/card";
+import { Spinner } from "@/shared/shadcn/ui/spinner";
 import { logoutAction } from "./action";
 
 
@@ -34,11 +36,29 @@ export function LogoutForm() {
       </CardHeader>
       <CardFooter className="justify-end">
         <form action={logoutAction} className="w-full">
-          <Button className="w-full" size="lg" type="submit" variant="destructive">
-            Выйти
-          </Button>
+          <LogoutButton />
         </form>
       </CardFooter>
     </Card>
+  );
+}
+
+/** Показывает состояние отправки формы выхода. */
+function LogoutButton() {
+  const { pending } = useFormStatus();
+
+  return (
+    <Button
+      aria-busy={pending}
+      aria-label="Выйти"
+      className="w-full"
+      disabled={pending}
+      size="lg"
+      type="submit"
+      variant="destructive"
+    >
+      {pending && <Spinner aria-hidden="true" />}
+      Выйти
+    </Button>
   );
 }

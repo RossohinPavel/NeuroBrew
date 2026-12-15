@@ -22,6 +22,7 @@ import {
   FieldLabel, 
 } from "@/shared/shadcn/ui/field";
 import { Input } from "@/shared/shadcn/ui/input";
+import { Spinner } from "@/shared/shadcn/ui/spinner";
 import { loginAction } from "./action";
 
 
@@ -115,12 +116,16 @@ export function LoginForm() {
       </CardContent>
       <CardFooter className="flex-col gap-4">
         <Button 
+          aria-busy={form.formState.isSubmitting}
+          aria-label="Войти"
+          disabled={form.formState.isSubmitting}
           type="submit" 
           form="form-login" 
           size='lg'
           className="w-full"
         >
-          { form.formState.isSubmitting ? "Кушаем печеньки..." : "Войти"}
+          {form.formState.isSubmitting && <Spinner aria-hidden="true" />}
+          Войти
         </Button>
         <FieldDescription>
           Нет аккаунта? <Link href="/app/register">Зарегистрироваться</Link>
