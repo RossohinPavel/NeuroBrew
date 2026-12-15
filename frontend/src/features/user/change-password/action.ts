@@ -8,7 +8,7 @@ import type { ActionResponse } from "@/shared/types/server-action";
 import type { ChangePasswordRequest } from "@shared/contracts";
 
 
-/** Изменяет пароль текущего пользователя после проверки старого пароля. */
+/** Изменяет пароль текущего пользователя и завершает его сессию. */
 export const changePasswordAction = async (
   formData: ChangePasswordRequest,
 ): ActionResponse => {
@@ -22,7 +22,8 @@ export const changePasswordAction = async (
   const result = await changePassword(formData, apiOptions);
 
   if (result.status === 204) {
-    return { success: true, data: true };
+    session.clear(cookieStore);
+    redirect("/app/login");
   }
 
   throw new Error(`Failed to change password: ${result.status}`);

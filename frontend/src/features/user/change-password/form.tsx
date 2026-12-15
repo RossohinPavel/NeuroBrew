@@ -13,7 +13,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/shared/shadcn/ui/dialog";
-import { Field, FieldError, FieldLabel } from "@/shared/shadcn/ui/field";
+import { Field, FieldDescription, FieldError, FieldLabel } from "@/shared/shadcn/ui/field";
 import { Input } from "@/shared/shadcn/ui/input";
 import { changePasswordAction } from "./action";
 import { ChangePasswordFormSchema, type ChangePasswordFormData } from "./schema";
@@ -127,6 +127,10 @@ export function ChangePasswordForm() {
               </Field>
             )}
           />
+          <FieldDescription>
+            После успешной смены пароля ваша сессия завершится. Чтобы продолжить работу,
+            войдите в приложение снова.
+          </FieldDescription>
           <DialogFooter>
             <Button
               className="w-full"

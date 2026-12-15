@@ -1,6 +1,6 @@
 import * as contracts from "@shared/contracts";
 import * as tables from "../../database/index.js";
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { hash, verify } from "argon2";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { requireAccessToken } from "../../session/session.guard.js";
@@ -49,18 +49,28 @@ export const changePasswordRoute: RouteOptions<
 
     const passwordHash = await hash(newPassword);
 
-    const [updatedUser] = await request.server.drizzle
-      .update(tables.user)
-      .set({ passwordHash })
-      .where(and(
-        eq(tables.user.id, request.user.userId),
-        eq(tables.user.passwordHash, user.passwordHash),
-      ))
-      .returning({ id: tables.user.id });
+    await request.server.drizzle.transaction(async (tx) => {
+      const [updatedUser] = await tx
+        .update(tables.user)
+        .set({ passwordHash })
+        .where(and(
+          eq(tables.user.id, request.user.userId),
+          eq(tables.user.passwordHash, user.passwordHash),
+        ))
+        .returning({ id: tables.user.id });
 
-    if (!updatedUser) {
-      throw request.server.httpErrors.unauthorized("Invalid old password");
-    }
+      if (!updatedUser) {
+        throw request.server.httpErrors.unauthorized("Invalid old password");
+      }
+
+      await tx
+        .update(tables.authSession)
+        .set({ revokedAt: new Date() })
+        .where(and(
+          eq(tables.authSession.userId, request.user.userId),
+          isNull(tables.authSession.revokedAt),
+        ));
+    });
 
     return reply.code(204).send();
   },
