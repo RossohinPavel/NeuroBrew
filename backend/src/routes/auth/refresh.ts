@@ -1,9 +1,10 @@
 import * as contracts from "@shared/contracts";
 import * as tables from "../../database/index.js";
+import { and, eq, gt, isNull } from "drizzle-orm";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
-import { eq } from "drizzle-orm";
 import { requireRefreshToken } from "../../session/session.guard.js";
 import type { RouteOptions } from "fastify";
+import type { SignPayloadType } from "@fastify/jwt";
 import { toJsonSchema } from "@valibot/to-json-schema";
 
 
@@ -32,24 +33,47 @@ export const refreshRoute: RouteOptions<
     },
   },
   onRequest: requireRefreshToken,
-  // Проверяет пользователя текущей сессии и обновляет токен доступа.
+  // Продлевает действующую сессию и перевыпускает её токены.
   handler: async (request, reply) => {
-    // Это стандартное поле jwt плагина, поэтому используем его.
-    const { userId } = request.user;
+    const { userId, jti } = request.user;
 
-    const [user] = await request.server.drizzle
-      .select({ id: tables.user.id })
-      .from(tables.user)
-      .where(eq(tables.user.id, userId))
-      .limit(1);
-
-    if (!user) {
+    if (!jti) {
       throw request.server.httpErrors.unauthorized("Invalid refresh token");
     }
 
+    const refreshTokenPayload: SignPayloadType = { userId };
+    const refreshToken = request.server.jwt.refresh.sign(refreshTokenPayload, {
+      jti,
+      mutatePayload: true,
+    });
+
+    if (refreshTokenPayload.iat === undefined || refreshTokenPayload.exp === undefined) {
+      throw new Error("Refresh token timestamps are missing");
+    }
+
+    const [session] = await request.server.drizzle
+      .update(tables.authSession)
+      .set({ expiresAt: new Date(refreshTokenPayload.exp * 1000) })
+      .where(and(
+        eq(tables.authSession.id, jti),
+        eq(tables.authSession.userId, userId),
+        isNull(tables.authSession.revokedAt),
+        gt(tables.authSession.expiresAt, new Date()),
+      ))
+      .returning({ userId: tables.authSession.userId });
+
+    if (!session) {
+      throw request.server.httpErrors.unauthorized("Invalid refresh token");
+    }
+
+    const accessToken = request.server.jwt.access.sign(
+      { userId: session.userId },
+      { jti },
+    );
+
     return reply.code(200).send({
-      accessToken: request.server.jwt.access.sign({ userId: user.id }),
-      refreshToken: request.server.jwt.refresh.lookupToken(request),
+      accessToken,
+      refreshToken,
       tokenType: "Bearer",
       expiresIn: 900,
     });
