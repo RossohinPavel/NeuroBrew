@@ -1,0 +1,1 @@
+ALTER TABLE "profile"."profile" ADD COLUMN "avatar" bytea;

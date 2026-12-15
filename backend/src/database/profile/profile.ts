@@ -1,5 +1,5 @@
+import { bytea, integer, varchar } from "drizzle-orm/pg-core";
 import { type InferInsertModel, type InferSelectModel } from "drizzle-orm";
-import { integer, varchar } from "drizzle-orm/pg-core";
 import { profileSchema } from "./schema.js";
 import { user } from "../user/user.js";
 
@@ -14,6 +14,7 @@ export const profile = profileSchema.table("profile", {
   name: varchar({ length: 64 }),
   bio: varchar({ length: 1024 }),
   location: varchar({ length: 255 }),
+  avatar: bytea(),
 });
 
 export type ProfileInsert = InferInsertModel<typeof profile>;
