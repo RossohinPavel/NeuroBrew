@@ -11,7 +11,7 @@ import type { RegisterRequest } from "@shared/contracts";
 export const registerAction = async (formData: RegisterRequest): ActionResponse => {
   const registration = await register(formData);
 
-  if (registration.status === 201) {
+  if (registration.status === 204) {
     const result = await login({ email: formData.email, password: formData.password });
 
     if (result.status === 200) {

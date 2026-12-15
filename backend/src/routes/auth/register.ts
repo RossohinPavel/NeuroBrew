@@ -10,7 +10,7 @@ export const registerRoute: RouteOptions<
   Server,
   IncomingMessage,
   ServerResponse,
-  { Body: contracts.RegisterRequest; Reply: contracts.RegisterResponse }
+  { Body: contracts.RegisterRequest }
 > = {
   method: "POST",
   url: "/register",
@@ -24,10 +24,7 @@ export const registerRoute: RouteOptions<
       errorMode: "throw",
     }),
     response: {
-      201: toJsonSchema(contracts.RegisterResponseSchema, {
-        typeMode: "output",
-        errorMode: "throw",
-      }),
+      204: { type: "null" },
       409: { $ref: "HttpError" },
       500: { $ref: "HttpError" },
     },
@@ -57,9 +54,6 @@ export const registerRoute: RouteOptions<
         .values({ userId: user.id });
     });
 
-    return reply.code(201).send({
-      status: "success",
-      message: "Registration complete. Please log in.",
-    });
+    return reply.code(204).send();
   },
 };

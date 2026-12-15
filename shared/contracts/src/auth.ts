@@ -8,11 +8,6 @@ export const RegisterRequestSchema = v.object({
   password: fields.NewPasswordInputSchema,
 });
 
-export const RegisterResponseSchema = v.object({
-  status: v.literal("success"),
-  message: v.string(),
-});
-
 // Добавлять дополнительные проверки для пароля в схеме логина не имеет большого смысла. 
 // Нам достаточно того, чтобы пользователь ввел какую-то строку. Сделано это именно для того, 
 // чтобы облегчить поддержку кода в будущем. Нет смысла повторно проверять все бизнес-правила.
@@ -37,7 +32,6 @@ export const RefreshResponseSchema = v.object({
 });
 
 export type RegisterRequest = v.InferInput<typeof RegisterRequestSchema>;
-export type RegisterResponse = v.InferOutput<typeof RegisterResponseSchema>;
 export type LoginRequest = v.InferInput<typeof LoginRequestSchema>;
 export type LoginResponse = v.InferOutput<typeof LoginResponseSchema>;
 export type RefreshResponse = v.InferOutput<typeof RefreshResponseSchema>;

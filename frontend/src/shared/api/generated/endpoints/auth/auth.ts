@@ -9,7 +9,6 @@ import type {
   Login200,
   LoginBody,
   Refresh200,
-  Register201,
   RegisterBody
 } from '../../models';
 
@@ -41,9 +40,9 @@ const jsonRequestOptions = <Method extends string>(method: Method, body: unknown
   body: JSON.stringify(body),
 });
 
-export type registerResponse201 = {
-  data: Register201
-  status: 201
+export type registerResponse204 = {
+  data: void
+  status: 204
 }
 
 export type registerResponse409 = {
@@ -56,7 +55,7 @@ export type registerResponse500 = {
   status: 500
 }
 
-export type registerResponseSuccess = (registerResponse201) & {
+export type registerResponseSuccess = (registerResponse204) & {
   headers: Headers;
 };
 export type registerResponseError = (registerResponse409 | registerResponse500) & {
@@ -129,6 +128,54 @@ export const login = async (loginBody: LoginBody, options?: Parameters<typeof ap
   {
     ...options,
     ...jsonRequestOptions('POST', loginBody, options?.headers)
+  }
+);}
+
+
+export type logoutResponse204 = {
+  data: void
+  status: 204
+}
+
+export type logoutResponse401 = {
+  data: Def0
+  status: 401
+}
+
+export type logoutResponse500 = {
+  data: Def0
+  status: 500
+}
+
+export type logoutResponseSuccess = (logoutResponse204) & {
+  headers: Headers;
+};
+export type logoutResponseError = (logoutResponse401 | logoutResponse500) & {
+  headers: Headers;
+};
+
+export type logoutResponse = (logoutResponseSuccess | logoutResponseError)
+
+export const getLogoutUrl = () => {
+
+
+
+
+  return `/auth/logout`
+}
+
+/**
+ * Revokes the current authentication session.
+ * @summary Log out current session
+ */
+export const logout = async ( options?: Parameters<typeof apiFetch>[1]): Promise<logoutResponse> => {
+
+  return apiFetch<logoutResponse>(getLogoutUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
   }
 );}
 
