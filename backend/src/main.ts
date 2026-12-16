@@ -5,6 +5,7 @@ import { drizzlePlugin } from "./database/drizzle.plugin.js";
 import { ENV } from "./config/index.js";
 import fastify from "fastify";
 import fastifyJwt from "@fastify/jwt";
+import fastifyMultipart from "@fastify/multipart";
 import fastifyRedis from "@fastify/redis";
 import sensible from "@fastify/sensible";
 
@@ -27,6 +28,14 @@ app.register(drizzlePlugin, { url: ENV.DATABASE_URL });
 app.register(fastifyJwt, accessTokenConfig);
 app.register(fastifyJwt, refreshTokenConfig);
 app.register(sensible, { sharedSchemaId: "HttpError" });
+app.register(fastifyMultipart, {
+  limits: {
+    files: 1,
+    fields: 0,
+    fileSize: 1024 * 1024,
+    parts: 1,
+  },
+});
 app.register(apiRoutes);
 
 
