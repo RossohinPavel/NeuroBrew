@@ -5,7 +5,7 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type PutAvatarBody = {
-  /** PNG, JPEG or WebP file (image/png, image/jpeg or image/webp), up to 1 MB. */
-  avatar: Blob | File;
-};
+/**
+ * @nullable
+ */
+export type PutAvatarBody = {[key: string]: Blob} | null;

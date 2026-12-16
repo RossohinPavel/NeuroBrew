@@ -5,6 +5,7 @@ import { ENV } from "./config/index.js";
 import fastify from "fastify";
 import fastifyJwt from "@fastify/jwt";
 import fastifyRedis from "@fastify/redis";
+import multipart from "@fastify/multipart";
 import sensible from "@fastify/sensible";
 
 
@@ -29,6 +30,14 @@ app.register(fastifyJwt, {
   sign: { expiresIn: "30d" },
 });
 app.register(sensible, { sharedSchemaId: "HttpError" });
+app.register(multipart, {
+  limits: {
+    fileSize: 1024 * 1024,
+    files: 1,
+    fields: 0,
+    parts: 1,
+  },
+});
 
 // Внешние сервисы
 app.register(fastifyRedis, {

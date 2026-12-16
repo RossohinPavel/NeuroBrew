@@ -310,22 +310,54 @@ export const changePassword = async (changePasswordBody: ChangePasswordBody, opt
 );}
 
 
+export type putAvatarResponse204 = {
+  data: void
+  status: 204
+}
+
+export type putAvatarResponse400 = {
+  data: Def0
+  status: 400
+}
+
 export type putAvatarResponse401 = {
   data: Def0
   status: 401
 }
 
-export type putAvatarResponse501 = {
+export type putAvatarResponse404 = {
   data: Def0
-  status: 501
+  status: 404
 }
 
-;
-export type putAvatarResponseError = (putAvatarResponse401 | putAvatarResponse501) & {
+export type putAvatarResponse406 = {
+  data: Def0
+  status: 406
+}
+
+export type putAvatarResponse413 = {
+  data: Def0
+  status: 413
+}
+
+export type putAvatarResponse415 = {
+  data: Def0
+  status: 415
+}
+
+export type putAvatarResponse500 = {
+  data: Def0
+  status: 500
+}
+
+export type putAvatarResponseSuccess = (putAvatarResponse204) & {
+  headers: Headers;
+};
+export type putAvatarResponseError = (putAvatarResponse400 | putAvatarResponse401 | putAvatarResponse404 | putAvatarResponse406 | putAvatarResponse413 | putAvatarResponse415 | putAvatarResponse500) & {
   headers: Headers;
 };
 
-export type putAvatarResponse = (putAvatarResponseError)
+export type putAvatarResponse = (putAvatarResponseSuccess | putAvatarResponseError)
 
 export const getPutAvatarUrl = () => {
 
@@ -336,12 +368,12 @@ export const getPutAvatarUrl = () => {
 }
 
 /**
- * Accepts an avatar file in multipart/form-data. Supported formats: PNG, JPEG and WebP.
+ * Uploads one PNG, JPEG or WebP avatar via multipart (up to 1 MiB).
  * @summary Update current user's avatar
  */
 export const putAvatar = async (putAvatarBody: PutAvatarBody, options?: Parameters<typeof apiFetch>[1]): Promise<putAvatarResponse> => {
     const formData = new FormData();
-formData.append(`avatar`, putAvatarBody.avatar);
+formData.append('data', putAvatarBody)
 
   return apiFetch<putAvatarResponse>(getPutAvatarUrl(),
   {
