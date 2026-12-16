@@ -9,7 +9,7 @@ import fastifyRedis from "@fastify/redis";
 import sensible from "@fastify/sensible";
 
 
-const app = fastify({
+export const app = fastify({
   logger: ENV.NODE_ENV !== "development" ? true : {
     transport: {
       target: "@fastify/one-line-logger",
@@ -49,15 +49,3 @@ app.register(drizzlePlugin, { url: ENV.DATABASE_URL });
 
 // Роуты
 app.register(apiRoutes);
-
-
-try {
-  await app.listen({
-    host: "0.0.0.0",
-    port: 8080,
-  });
-} catch (error) {
-  app.log.error(error);
-
-  process.exit(1);
-}
