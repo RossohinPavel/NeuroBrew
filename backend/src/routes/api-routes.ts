@@ -1,4 +1,5 @@
 import { authRoutes } from "./auth/index.js";
+import { avatarRoutes } from "./user/avatar/index.js";
 import { changelogRoutes } from "./changelog/index.js";
 import type { FastifyPluginAsync } from "fastify";
 import { fileRoutes } from "./file/index.js";
@@ -17,6 +18,7 @@ export const apiRoutes: FastifyPluginAsync = async (server) => {
   // Роуты бизнес-части приложения
   server.register(authRoutes, { prefix: "/auth" });
   server.register(userRoutes, { prefix: "/user" });
+  server.register(avatarRoutes, { prefix: "/user/avatar" });
   server.register(profileRoutes, { prefix: "/user/profile" });
   server.register(usersRoutes, { prefix: "/users" });
   server.register(projectRoutes, { prefix: "/project" });

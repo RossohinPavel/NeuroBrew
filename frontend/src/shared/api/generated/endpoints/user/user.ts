@@ -14,7 +14,8 @@ import type {
   GetProfile200,
   GetUser200,
   PatchProfile200,
-  PatchProfileBody
+  PatchProfileBody,
+  PutAvatarBody
 } from '../../models';
 
 import { apiFetch } from '../../../fetcher';
@@ -305,6 +306,49 @@ export const changePassword = async (changePasswordBody: ChangePasswordBody, opt
   {
     ...options,
     ...jsonRequestOptions('PUT', changePasswordBody, options?.headers)
+  }
+);}
+
+
+export type putAvatarResponse401 = {
+  data: Def0
+  status: 401
+}
+
+export type putAvatarResponse501 = {
+  data: Def0
+  status: 501
+}
+
+;
+export type putAvatarResponseError = (putAvatarResponse401 | putAvatarResponse501) & {
+  headers: Headers;
+};
+
+export type putAvatarResponse = (putAvatarResponseError)
+
+export const getPutAvatarUrl = () => {
+
+
+
+
+  return `/user/avatar/`
+}
+
+/**
+ * Accepts an avatar file in multipart/form-data. Supported formats: PNG, JPEG and WebP.
+ * @summary Update current user's avatar
+ */
+export const putAvatar = async (putAvatarBody: PutAvatarBody, options?: Parameters<typeof apiFetch>[1]): Promise<putAvatarResponse> => {
+    const formData = new FormData();
+formData.append(`avatar`, putAvatarBody.avatar);
+
+  return apiFetch<putAvatarResponse>(getPutAvatarUrl(),
+  {
+    ...options,
+    method: 'PUT'
+    ,
+    body: formData
   }
 );}
 
