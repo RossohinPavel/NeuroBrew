@@ -4,7 +4,7 @@ import fastify from "fastify";
 import { loadEnvFile } from "node:process";
 import sensible from "@fastify/sensible";
 import swagger from "@fastify/swagger";
-import { apiRoutes } from "../src/routes/api.routes.js";
+import { apiRoutes } from "../src/routes/api-routes.js";
 
 
 loadEnvFile(".env");

@@ -1,6 +1,6 @@
-import { apiRoutes } from "./routes/api.routes.js";
+import { apiRoutes } from "./routes/api-routes.js";
 import { appRedisPlugin } from "./redis/index.js";
-import { drizzlePlugin } from "./database/drizzle.plugin.js";
+import { drizzlePlugin } from "./database/drizzle-plugin.js";
 import { ENV } from "./config/index.js";
 import fastify from "fastify";
 import fastifyJwt from "@fastify/jwt";

@@ -1,6 +1,6 @@
 import fastify from "fastify";
 import sensible from "@fastify/sensible";
-import { apiRoutes } from "../src/routes/api.routes.js";
+import { apiRoutes } from "../src/routes/api-routes.js";
 
 
 const app = fastify();
