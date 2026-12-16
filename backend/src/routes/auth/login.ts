@@ -13,7 +13,7 @@ export const loginRoute: RouteOptions<
   Server,
   IncomingMessage,
   ServerResponse,
-  { Body: contracts.LoginRequest; Reply: contracts.LoginResponse }
+  { Body: contracts.LoginRequest; Reply: contracts.TokenResponse }
 > = {
   method: "POST",
   url: "/login",
@@ -27,7 +27,7 @@ export const loginRoute: RouteOptions<
       errorMode: "throw",
     }),
     response: {
-      200: toJsonSchema(contracts.LoginResponseSchema, {
+      200: toJsonSchema(contracts.TokenResponseSchema, {
         typeMode: "output",
         errorMode: "throw",
       }),
@@ -78,11 +78,6 @@ export const loginRoute: RouteOptions<
       refreshToken,
       tokenType: "Bearer",
       expiresIn: 900,
-      user: {
-        // passwordHash отсутствует в схеме ответа и отсекается при сериализации Fastify.
-        ...user,
-        createdAt: user.createdAt.toISOString(),
-      },
     });
   },
 };

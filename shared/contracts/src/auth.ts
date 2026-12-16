@@ -1,6 +1,5 @@
 import * as v from "valibot";
 import * as fields from "./fields.js";
-import { UserResponseSchema } from "./user.js";
 
 export const RegisterRequestSchema = v.object({
   email: fields.EmailInputSchema,
@@ -16,22 +15,13 @@ export const LoginRequestSchema = v.object({
   password: fields.ExistingPasswordInputSchema,
 });
 
-export const LoginResponseSchema = v.object({
-  accessToken: v.string(),
-  refreshToken: v.string(),
-  tokenType: v.literal("Bearer"),
-  expiresIn: v.number(),
-  user: UserResponseSchema,
-});
-
-export const RefreshResponseSchema = v.object({
+export const TokenResponseSchema = v.object({
   accessToken: v.string(),
   refreshToken: v.string(),
   tokenType: v.literal("Bearer"),
   expiresIn: v.number(),
 });
 
+export type TokenResponse = v.InferOutput<typeof TokenResponseSchema>;
 export type RegisterRequest = v.InferInput<typeof RegisterRequestSchema>;
 export type LoginRequest = v.InferInput<typeof LoginRequestSchema>;
-export type LoginResponse = v.InferOutput<typeof LoginResponseSchema>;
-export type RefreshResponse = v.InferOutput<typeof RefreshResponseSchema>;

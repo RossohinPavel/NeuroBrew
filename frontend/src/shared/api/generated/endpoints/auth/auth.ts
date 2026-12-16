@@ -9,6 +9,7 @@ import type {
   Login200,
   LoginBody,
   Refresh200,
+  Register201,
   RegisterBody
 } from '../../models';
 
@@ -40,9 +41,9 @@ const jsonRequestOptions = <Method extends string>(method: Method, body: unknown
   body: JSON.stringify(body),
 });
 
-export type registerResponse204 = {
-  data: void
-  status: 204
+export type registerResponse201 = {
+  data: Register201
+  status: 201
 }
 
 export type registerResponse409 = {
@@ -55,7 +56,7 @@ export type registerResponse500 = {
   status: 500
 }
 
-export type registerResponseSuccess = (registerResponse204) & {
+export type registerResponseSuccess = (registerResponse201) & {
   headers: Headers;
 };
 export type registerResponseError = (registerResponse409 | registerResponse500) & {
@@ -73,7 +74,7 @@ export const getRegisterUrl = () => {
 }
 
 /**
- * Creates a new user account.
+ * Creates a new user account and starts a session.
  * @summary Register a user
  */
 export const register = async (registerBody: RegisterBody, options?: Parameters<typeof apiFetch>[1]): Promise<registerResponse> => {

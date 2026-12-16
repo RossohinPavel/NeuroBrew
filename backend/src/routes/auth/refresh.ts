@@ -12,7 +12,7 @@ export const refreshRoute: RouteOptions<
   Server,
   IncomingMessage,
   ServerResponse,
-  { Reply: contracts.RefreshResponse }
+  { Reply: contracts.TokenResponse }
 > = {
   method: "POST",
   url: "/refresh",
@@ -23,7 +23,7 @@ export const refreshRoute: RouteOptions<
     tags: ["auth"],
     security: [{ bearerAuth: [] }],
     response: {
-      200: toJsonSchema(contracts.RefreshResponseSchema, {
+      200: toJsonSchema(contracts.TokenResponseSchema, {
         typeMode: "output",
         errorMode: "throw",
       }),

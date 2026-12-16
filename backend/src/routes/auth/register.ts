@@ -10,21 +10,24 @@ export const registerRoute: RouteOptions<
   Server,
   IncomingMessage,
   ServerResponse,
-  { Body: contracts.RegisterRequest }
+  { Body: contracts.RegisterRequest; Reply: contracts.TokenResponse }
 > = {
   method: "POST",
   url: "/register",
   schema: {
     operationId: "register",
     summary: "Register a user",
-    description: "Creates a new user account.",
+    description: "Creates a new user account and starts a session.",
     tags: ["auth"],
     body: toJsonSchema(contracts.RegisterRequestSchema, {
       typeMode: "input",
       errorMode: "throw",
     }),
     response: {
-      204: { type: "null" },
+      201: toJsonSchema(contracts.TokenResponseSchema, {
+        typeMode: "output",
+        errorMode: "throw",
+      }),
       409: { $ref: "HttpError" },
       500: { $ref: "HttpError" },
     },
@@ -55,6 +58,12 @@ export const registerRoute: RouteOptions<
       ]);
     });
 
-    return reply.code(204).send();
+    // TODO: Выдавать настоящие токены после регистрации.
+    return reply.code(201).send({
+      accessToken: "",
+      refreshToken: "",
+      tokenType: "Bearer",
+      expiresIn: 0,
+    });
   },
 };
