@@ -3,7 +3,7 @@ import * as tables from "../../database/index.js";
 import { and, eq, isNull } from "drizzle-orm";
 import { hash, verify } from "argon2";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
-import { requireAccessToken } from "../../session/session.guard.js";
+import { requireAccessToken } from "../../plugins/jwt.js";
 import type { RouteOptions } from "fastify";
 import { toJsonSchema } from "@valibot/to-json-schema";
 

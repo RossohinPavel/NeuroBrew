@@ -2,7 +2,7 @@ import * as contracts from "@shared/contracts";
 import * as tables from "../../database/index.js";
 import { and, eq, gt, isNull } from "drizzle-orm";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
-import { requireRefreshToken } from "../../session/session.guard.js";
+import { requireRefreshToken } from "../../plugins/jwt.js";
 import type { RouteOptions } from "fastify";
 import type { SignPayloadType } from "@fastify/jwt";
 import { toJsonSchema } from "@valibot/to-json-schema";

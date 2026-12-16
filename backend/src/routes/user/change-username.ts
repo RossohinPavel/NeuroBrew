@@ -3,7 +3,7 @@ import * as tables from "../../database/index.js";
 import { DrizzleQueryError, eq } from "drizzle-orm";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import postgres from "postgres";
-import { requireAccessToken } from "../../session/session.guard.js";
+import { requireAccessToken } from "../../plugins/jwt.js";
 import type { RouteOptions } from "fastify";
 import { toJsonSchema } from "@valibot/to-json-schema";
 
