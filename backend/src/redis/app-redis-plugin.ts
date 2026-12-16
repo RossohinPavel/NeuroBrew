@@ -1,4 +1,4 @@
-import { createAppRedis } from "./main.js";
+import { createAppRedis } from "./app-redis.js";
 import fastifyPlugin from "fastify-plugin";
 
 

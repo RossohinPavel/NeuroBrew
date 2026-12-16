@@ -1,1 +1,1 @@
-export { appRedisPlugin } from "./plugin.js";
+export { appRedisPlugin } from "./app-redis-plugin.js";
