@@ -1,9 +1,9 @@
 import * as tables from "../../../database/index.js";
+import { avatarToDataUrl, prepareAvatar } from "../../../services/avatar.js";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { eq } from "drizzle-orm";
 import { requireAccessToken } from "../../../plugins/jwt.js";
 import type { RouteOptions } from "fastify";
-import sharp from "sharp";
 
 
 export const putAvatarRoute: RouteOptions<
@@ -16,26 +16,31 @@ export const putAvatarRoute: RouteOptions<
   schema: {
     operationId: "putAvatar",
     summary: "Update current user's avatar",
-    description: "Uploads one PNG, JPEG or WebP avatar via multipart (up to 1 MiB).",
+    // oxlint-disable-next-line @stylistic/max-len -- Keep the API description in one line.
+    description: "Uploads one PNG, JPEG or WebP avatar via multipart (up to 1 MiB) and returns the stored WebP image as a Data URL.",
     tags: ["user"],
     security: [{ bearerAuth: [] }],
     body: {
       content: {
         "multipart/form-data": {
           schema: {
-            type: ["object", "null"],
+            type: "object",
             additionalProperties: { type: "string", format: "binary" },
+            minProperties: 1,
             maxProperties: 1,
           },
         },
       },
     },
     response: {
-      204: { type: "null" },
+      200: {
+        type: "string",
+        format: "uri",
+        description: "Stored avatar as a WebP Data URL, ready for an image src.",
+      },
       400: { $ref: "HttpError" },
       401: { $ref: "HttpError" },
       404: { $ref: "HttpError" },
-      406: { $ref: "HttpError" },
       413: { $ref: "HttpError" },
       415: { $ref: "HttpError" },
       500: { $ref: "HttpError" },
@@ -54,15 +59,9 @@ export const putAvatarRoute: RouteOptions<
     }
 
     const input = await file.toBuffer();
-    let data: Buffer;
+    const data = await prepareAvatar(input);
 
-    try {
-      data = await sharp(input)
-        .autoOrient()
-        .resize(256, 256, { fit: "cover" })
-        .webp({ quality: 80 })
-        .toBuffer();
-    } catch {
+    if (!data) {
       throw request.server.httpErrors.badRequest("Invalid avatar image");
     }
 
@@ -70,12 +69,12 @@ export const putAvatarRoute: RouteOptions<
       .update(tables.avatar)
       .set({ data })
       .where(eq(tables.avatar.userId, request.user.userId))
-      .returning({ userId: tables.avatar.userId });
+      .returning({ data: tables.avatar.data });
 
-    if (!avatar) {
+    if (!avatar?.data) {
       throw request.server.httpErrors.notFound("Avatar not found");
     }
 
-    return reply.code(204).send();
+    return reply.code(200).send(avatarToDataUrl(avatar.data));
   },
 };
