@@ -1,4 +1,3 @@
-import { accessTokenConfig, refreshTokenConfig } from "./session/session.config.js";
 import { apiRoutes } from "./routes/api.routes.js";
 import { appRedisPlugin } from "./redis/index.js";
 import { drizzlePlugin } from "./database/drizzle.plugin.js";
@@ -19,14 +18,17 @@ const app = fastify({
   },
 });
 
-app.register(fastifyRedis, {
-  url: ENV.REDIS_URL,
-  keyPrefix: "backend:",
+// Плагины
+app.register(fastifyJwt, {
+  secret: ENV.JWT_ACCESS_SECRET,
+  namespace: "access",
+  sign: { expiresIn: "15m" },
 });
-app.register(appRedisPlugin);
-app.register(drizzlePlugin, { url: ENV.DATABASE_URL });
-app.register(fastifyJwt, accessTokenConfig);
-app.register(fastifyJwt, refreshTokenConfig);
+app.register(fastifyJwt, {
+  secret: ENV.JWT_REFRESH_SECRET,
+  namespace: "refresh",
+  sign: { expiresIn: "30d" },
+});
 app.register(sensible, { sharedSchemaId: "HttpError" });
 app.register(fastifyMultipart, {
   limits: {
@@ -36,6 +38,16 @@ app.register(fastifyMultipart, {
     parts: 1,
   },
 });
+
+// Внешние сервисы
+app.register(fastifyRedis, {
+  url: ENV.REDIS_URL,
+  keyPrefix: "backend:",
+});
+app.register(appRedisPlugin);
+app.register(drizzlePlugin, { url: ENV.DATABASE_URL });
+
+// Роуты
 app.register(apiRoutes);
 
 
