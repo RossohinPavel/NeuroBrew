@@ -29,7 +29,7 @@ export const registerRoute: RouteOptions<
       500: { $ref: "HttpError" },
     },
   },
-  // Создаёт пользователя и профиль в одной транзакции.
+  // Создаёт пользователя, профиль и аватар в одной транзакции.
   handler: async (request, reply) => {
     const { email, username, password } = request.body;
 
@@ -49,9 +49,10 @@ export const registerRoute: RouteOptions<
         throw request.server.httpErrors.conflict("Email or username is already registered");
       }
 
-      await tx
-        .insert(tables.profile)
-        .values({ userId: user.id });
+      await Promise.all([
+        tx.insert(tables.profile).values({ userId: user.id }),
+        tx.insert(tables.avatar).values({ userId: user.id }),
+      ]);
     });
 
     return reply.code(204).send();

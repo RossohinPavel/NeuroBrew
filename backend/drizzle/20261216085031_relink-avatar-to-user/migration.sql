@@ -1,0 +1,2 @@
+ALTER TABLE "profile"."avatar" DROP CONSTRAINT "avatar_user_id_profile_user_id_fkey";--> statement-breakpoint
+ALTER TABLE "profile"."avatar" ADD CONSTRAINT "avatar_user_id_users_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"."users"("id") ON DELETE CASCADE;
