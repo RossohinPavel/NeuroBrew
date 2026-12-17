@@ -4,14 +4,12 @@ import type { ApiRequestInit } from "@/shared/api/fetcher";
 import { refresh as refreshRequest } from "@/shared/api/generated/endpoints";
 import type { Login200, Refresh200 } from "@/shared/api/generated/models";
 import { ENV } from "@/shared/env";
-import type { SessionPayload } from "./types";
 import type { ResponseCookie } from "next/dist/compiled/@edge-runtime/cookies";
 import type { NextRequest, NextResponse } from "next/server";
 
 
 export const ACCESS_TOKEN_COOKIE = "access-token";
 export const REFRESH_TOKEN_COOKIE = "refresh-token";
-export const USER_SESSION_COOKIE = "user-session";
 
 const COOKIE_CONFIG: Partial<ResponseCookie> = {
   secure: ENV.NODE_ENV === "production",
@@ -23,31 +21,11 @@ const COOKIE_CONFIG: Partial<ResponseCookie> = {
 export const clear = (responseCookies: Pick<NextResponse["cookies"], "delete">) => {
   responseCookies
     .delete(ACCESS_TOKEN_COOKIE)
-    .delete(REFRESH_TOKEN_COOKIE)
-    .delete(USER_SESSION_COOKIE);
-};
-
-/** Возвращает данные пользователя из cookie, если закодированный JSON удалось прочитать. */
-export const getPayload = (
-  cookieStore: Pick<NextRequest["cookies"], "get">,
-): SessionPayload | undefined => {
-  const value = cookieStore.get(USER_SESSION_COOKIE)?.value;
-
-  if (value === undefined) {
-    return;
-  }
-
-  try {
-    const json = Buffer.from(value, "base64").toString("utf8");
-
-    return JSON.parse(json) as SessionPayload;
-  } catch {
-    return;
-  }
+    .delete(REFRESH_TOKEN_COOKIE);
 };
 
 /** Возвращает настройки запросов к API при наличии access token в cookie. */
-export const getApiOption = (
+export const getApiOptions = (
   cookieStore: Pick<NextRequest["cookies"], "get">,
 ): ApiRequestInit | undefined => {
   const accessToken = cookieStore.get(ACCESS_TOKEN_COOKIE)?.value;
@@ -93,17 +71,13 @@ export const getApiOption = (
   };
 };
 
-/** Проверяет наличие cookie с данными пользователя в запросе. */
-export const hasPayload = (requestCookies: Pick<NextRequest["cookies"], "get">) =>
-  requestCookies.get(USER_SESSION_COOKIE) !== undefined;
-
 /** Проверяет наличие обоих токенов сессии в cookie запроса. */
-export const hasTokens = (requestCookies: Pick<NextRequest["cookies"], "get">) =>
+export const has = (requestCookies: Pick<NextRequest["cookies"], "get">) =>
   requestCookies.get(ACCESS_TOKEN_COOKIE) !== undefined &&
   requestCookies.get(REFRESH_TOKEN_COOKIE) !== undefined;
 
 /** Проверяет, что access token отсутствует, а refresh token есть. */
-export const isExpired = (requestCookies: Pick<NextRequest["cookies"], "get">) =>
+export const needsRefresh = (requestCookies: Pick<NextRequest["cookies"], "get">) =>
   requestCookies.get(ACCESS_TOKEN_COOKIE) === undefined &&
   requestCookies.get(REFRESH_TOKEN_COOKIE) !== undefined;
 
@@ -129,7 +103,7 @@ export const refresh = async (
   clear(responseCookies);
 };
 
-/** Записывает токены сессии и данные пользователя, если они есть в ответе. */
+/** Записывает токены сессии в cookie. */
 export const set = (
   responseCookies: Pick<NextResponse["cookies"], "set">,
   data: Login200 | Refresh200,
@@ -147,25 +121,5 @@ export const set = (
     httpOnly: true,
     name: REFRESH_TOKEN_COOKIE,
     value: data.refreshToken,
-  });
-
-  if ("user" in data) {
-    setPayload(responseCookies, {
-      id: data.user.id,
-      username: data.user.username,
-    });
-  }
-};
-
-/** Записывает данные пользователя в cookie сессии. */
-export const setPayload = (
-  responseCookies: Pick<NextResponse["cookies"], "set">,
-  payload: SessionPayload,
-) => {
-  responseCookies.set({
-    ...COOKIE_CONFIG,
-    httpOnly: true,
-    name: USER_SESSION_COOKIE,
-    value: Buffer.from(JSON.stringify(payload), "utf8").toString("base64"),
   });
 };
