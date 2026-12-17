@@ -41,7 +41,7 @@ export const registerRoute: RouteOptions<
     // onConflictDoNothing пропускает вставку при конфликте уникальности email или username.
     // В этом случае returning возвращает пустой массив, и мы выбрасываем ошибку 409,
     // чтобы откатить всю транзакцию. Остальные ошибки БД не подавляются.
-    await request.server.drizzle.transaction(async (tx) => {
+    const userId = await request.server.drizzle.transaction(async (tx) => {
       const [user] = await tx
         .insert(tables.user)
         .values({ email, username, passwordHash })
@@ -56,14 +56,12 @@ export const registerRoute: RouteOptions<
         tx.insert(tables.profile).values({ userId: user.id }),
         tx.insert(tables.avatar).values({ userId: user.id }),
       ]);
+
+      return user.id;
     });
 
-    // TODO: Выдавать настоящие токены после регистрации.
-    return reply.code(201).send({
-      accessToken: "",
-      refreshToken: "",
-      tokenType: "Bearer",
-      expiresIn: 0,
-    });
+    const tokens = await request.server.service.user.createSession(userId);
+
+    return reply.code(201).send(tokens);
   },
 };
