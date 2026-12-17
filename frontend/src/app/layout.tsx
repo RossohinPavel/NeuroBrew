@@ -1,8 +1,6 @@
 import { Inter } from "next/font/google";
-import { cookies } from "next/headers";
 import { TopBar } from "@/components/top-bar";
-import { getPayload } from "@/entities/session";
-import { AuthProvider } from "@/entities/session/provider";
+import { CurrentUserProvider, getCurrentUser } from "@/entities/current-user";
 import { cn } from "@/shared/shadcn/utils";
 import type { Metadata } from "next";
 import "./globals.css";
@@ -24,10 +22,10 @@ export default function Layout({ children }: LayoutProps<"/">) {
       className={cn("dark font-sans", "font-sans", inter.variable)}
     >
       <body className="flex min-h-dvh flex-col">
-        <AuthProvider userPromise={cookies().then(getPayload)}>
+        <CurrentUserProvider userPromise={getCurrentUser()}>
           <TopBar />
           {children}
-        </AuthProvider>
+        </CurrentUserProvider>
       </body>
     </html>
   );
