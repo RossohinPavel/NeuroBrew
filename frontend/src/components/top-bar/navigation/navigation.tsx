@@ -1,16 +1,16 @@
 "use client";
 
-import { useAuth } from "@/entities/session/provider";
+import { useCurrentUser } from "@/entities/current-user/provider";
 import { AuthenticatedNavigation } from "./auth";
 import { UnauthenticatedNavigation } from "./unauth";
 
 
-/** Выбирает навигацию по данным пользователя из контекста авторизации. */
+/** Выбирает навигацию по данным текущего пользователя. */
 export function Navigation() {
-  const payload = useAuth();
+  const user = useCurrentUser();
 
-  if (payload !== undefined) {
-    return <AuthenticatedNavigation username={payload.username} />;
+  if (user !== undefined) {
+    return <AuthenticatedNavigation username={user.username} />;
   }
 
   return <UnauthenticatedNavigation />;

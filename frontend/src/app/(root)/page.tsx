@@ -1,8 +1,9 @@
 import { cookies } from "next/headers";
 import { Suspense } from "react";
 import { ChangelogList } from "@/entities/changelog";
+import { getCurrentUser } from "@/entities/current-user";
 import { MyProjectsList } from "@/entities/my-projects";
-import { getPayload } from "@/entities/session";
+import * as session from "@/entities/session";
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/shadcn/ui/card";
 
 
@@ -11,12 +12,17 @@ export const instant = false;
 /** Показывает лендинг гостям и дашборд пользователям с сессией. */
 export default async function Page() {
   const cookieStore = await cookies();
-  const payload = getPayload(cookieStore);
 
-  if (payload === undefined) {
+  if (!session.has(cookieStore)) {
     return (
       <main className="min-h-0 flex-1">Лендинг</main>
     );
+  }
+
+  const user = await getCurrentUser();
+
+  if (user === undefined) {
+    throw new Error("Failed to load the current user for an existing session.");
   }
 
   return (
@@ -30,7 +36,7 @@ export default async function Page() {
             <CardContent>
               {/* Этот компонент обязателен на основной странице. */}
               {/* Его результат нужно дождаться перед рендером. */}
-              <MyProjectsList username={payload.username} />
+              <MyProjectsList username={user.username} />
             </CardContent>
           </Card>
         </section>
