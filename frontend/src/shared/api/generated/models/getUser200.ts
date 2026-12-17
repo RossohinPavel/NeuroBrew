@@ -7,7 +7,6 @@
 
 export type GetUser200 = {
   id: number;
-  email: string;
   username: string;
-  createdAt: string;
+  avatar: string;
 };

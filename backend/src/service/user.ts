@@ -1,8 +1,8 @@
 import * as tables from "../database/index.js";
 import { FastifyClassPlugin } from "./class-plugin.js";
 import type { FastifyInstance } from "fastify";
-import type { SignPayloadType } from "@fastify/jwt";
 import { randomUUID } from "node:crypto";
+import type { SignPayloadType } from "@fastify/jwt";
 
 
 export class User extends FastifyClassPlugin<Pick<FastifyInstance, "drizzle" | "jwt">> {

@@ -5,10 +5,8 @@
  * OpenAPI spec version: 1.0.0
  */
 import type {
-  ChangeEmail200,
   ChangeEmailBody,
   ChangePasswordBody,
-  ChangeUsername200,
   ChangeUsernameBody,
   Def0,
   GetProfile200,
@@ -147,9 +145,9 @@ export const deleteUser = async ( options?: Parameters<typeof apiFetch>[1]): Pro
 );}
 
 
-export type changeUsernameResponse200 = {
-  data: ChangeUsername200
-  status: 200
+export type changeUsernameResponse204 = {
+  data: void
+  status: 204
 }
 
 export type changeUsernameResponse400 = {
@@ -172,7 +170,7 @@ export type changeUsernameResponse500 = {
   status: 500
 }
 
-export type changeUsernameResponseSuccess = (changeUsernameResponse200) & {
+export type changeUsernameResponseSuccess = (changeUsernameResponse204) & {
   headers: Headers;
 };
 export type changeUsernameResponseError = (changeUsernameResponse400 | changeUsernameResponse401 | changeUsernameResponse409 | changeUsernameResponse500) & {
@@ -203,9 +201,9 @@ export const changeUsername = async (changeUsernameBody: ChangeUsernameBody, opt
 );}
 
 
-export type changeEmailResponse200 = {
-  data: ChangeEmail200
-  status: 200
+export type changeEmailResponse204 = {
+  data: void
+  status: 204
 }
 
 export type changeEmailResponse400 = {
@@ -228,7 +226,7 @@ export type changeEmailResponse500 = {
   status: 500
 }
 
-export type changeEmailResponseSuccess = (changeEmailResponse200) & {
+export type changeEmailResponseSuccess = (changeEmailResponse204) & {
   headers: Headers;
 };
 export type changeEmailResponseError = (changeEmailResponse400 | changeEmailResponse401 | changeEmailResponse409 | changeEmailResponse500) & {

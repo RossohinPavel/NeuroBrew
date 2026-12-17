@@ -1,6 +1,6 @@
 import { Avatar } from "./avatar.js";
-import { User } from "./user.js";
 import fastifyPlugin from "fastify-plugin";
+import { User } from "./user.js";
 
 
 export type ServiceRegistry = {

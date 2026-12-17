@@ -12,7 +12,7 @@ export const changeUsernameRoute: RouteOptions<
   Server,
   IncomingMessage,
   ServerResponse,
-  { Body: contracts.ChangeUsernameRequest; Reply: contracts.UserResponse }
+  { Body: contracts.ChangeUsernameRequest }
 > = {
   method: "PUT",
   url: "/username",
@@ -27,10 +27,7 @@ export const changeUsernameRoute: RouteOptions<
       errorMode: "throw",
     }),
     response: {
-      200: toJsonSchema(contracts.UserResponseSchema, {
-        typeMode: "output",
-        errorMode: "throw",
-      }),
+      204: { type: "null" },
       400: { $ref: "HttpError" },
       401: { $ref: "HttpError" },
       409: { $ref: "HttpError" },
@@ -44,16 +41,13 @@ export const changeUsernameRoute: RouteOptions<
         .update(tables.user)
         .set(request.body)
         .where(eq(tables.user.id, request.user.userId))
-        .returning();
+        .returning({ id: tables.user.id });
 
       if (!user) {
         throw request.server.httpErrors.unauthorized("Invalid access token");
       }
 
-      return reply.code(200).send({
-        ...user,
-        createdAt: user.createdAt.toISOString(),
-      });
+      return reply.code(204).send();
     } catch (error) {
       if (
         error instanceof DrizzleQueryError
