@@ -25,12 +25,10 @@ declare module "fastify" {
  * При закрытии Fastify хук завершает соединения с PostgreSQL.
  */
 export const drizzlePlugin = fastifyPlugin<DrizzlePluginOptions>(
-  async (server, options) => {
+  (server, options) => {
     const drizzle = createDrizzle(options.url);
     server.decorate("drizzle", drizzle);
-    server.addHook("onClose", async () => {
-      await drizzle.$client.end();
-    });
+    server.addHook("onClose", () => drizzle.$client.end());
   },
   { name: "drizzle" },
 );
