@@ -7,6 +7,7 @@ import fastifyJwt from "@fastify/jwt";
 import fastifyRedis from "@fastify/redis";
 import multipart from "@fastify/multipart";
 import sensible from "@fastify/sensible";
+import { servicePlugin } from "./service/index.js";
 
 
 export const app = fastify({
@@ -46,6 +47,7 @@ app.register(fastifyRedis, {
 });
 app.register(appRedisPlugin);
 app.register(drizzlePlugin, { url: ENV.DATABASE_URL });
+app.register(servicePlugin);
 
 // Роуты
 app.register(apiRoutes);

@@ -1,4 +1,4 @@
-import { FastifyClassPlugin } from "../plugins/fastify-class-plugin.js";
+import { FastifyClassPlugin } from "../service/class-plugin.js";
 import type { FastifyInstance } from "fastify";
 import type { ListChangelogResponse } from "@shared/contracts";
 
@@ -9,14 +9,11 @@ import type { ListChangelogResponse } from "@shared/contracts";
  */
 export class AppRedis extends FastifyClassPlugin<Pick<FastifyInstance, "redis">> {
   // Преобразует строку из кеша в объект; null сохраняет, некорректный JSON выбрасывает ошибку.
-  private parseJson<T>(value: string | null): T | null {
-    return value === null ? null : (JSON.parse(value) as T);
-  }
+  private parseJson = <T>(value: string | null): T | null =>
+    value === null ? null : (JSON.parse(value) as T);
 
   // Возвращает значение для неуспешной операции с Redis.
-  private onUnavailable() {
-    return null;
-  }
+  private onUnavailable = () => null;
 
   // Читает строку по ключу; если ключа нет, возвращает null.
   get(...args: Parameters<FastifyInstance["redis"]["get"]>) {

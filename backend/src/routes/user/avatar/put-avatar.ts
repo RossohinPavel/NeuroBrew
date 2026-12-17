@@ -1,8 +1,7 @@
 import * as tables from "../../../database/index.js";
-import { avatarToDataUrl, prepareAvatar } from "../../../services/avatar.js";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { eq } from "drizzle-orm";
-import { requireAccessToken } from "../../../plugins/jwt.js";
+import { requireAccessToken } from "../../../service/jwt.js";
 import type { RouteOptions } from "fastify";
 
 
@@ -59,7 +58,7 @@ export const putAvatarRoute: RouteOptions<
     }
 
     const input = await file.toBuffer();
-    const data = await prepareAvatar(input);
+    const data = await request.server.service.avatar.prepare(input);
 
     if (!data) {
       throw request.server.httpErrors.badRequest("Invalid avatar image");
@@ -75,6 +74,6 @@ export const putAvatarRoute: RouteOptions<
       throw request.server.httpErrors.notFound("Avatar not found");
     }
 
-    return reply.code(200).send(avatarToDataUrl(avatar.data));
+    return reply.code(200).send(request.server.service.avatar.toDataUrl(avatar.data));
   },
 };
