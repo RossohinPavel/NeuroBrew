@@ -35,8 +35,13 @@ export const getUserRoute: RouteOptions<
     const { userId } = request.user;
 
     const [user] = await request.server.drizzle
-      .select()
+      .select({
+        id: tables.user.id,
+        username: tables.user.username,
+        avatar: tables.avatar.data,
+      })
       .from(tables.user)
+      .leftJoin(tables.avatar, eq(tables.avatar.userId, tables.user.id))
       .where(eq(tables.user.id, userId))
       .limit(1);
 
@@ -45,8 +50,9 @@ export const getUserRoute: RouteOptions<
     }
 
     return reply.code(200).send({
-      ...user,
-      createdAt: user.createdAt.toISOString(),
+      id: user.id,
+      username: user.username,
+      avatar: user.avatar ? request.server.service.avatar.toDataUrl(user.avatar) : "",
     });
   },
 };
