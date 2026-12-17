@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Avatar, AvatarFallback } from "@/shared/shadcn/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/shared/shadcn/ui/avatar";
 import { Button } from "@/shared/shadcn/ui/button";
 import {
   NavigationMenu,
@@ -14,11 +14,13 @@ import {
 } from "@/shared/shadcn/ui/navigation-menu";
 import { Separator } from "@/shared/shadcn/ui/separator";
 import { buildUriPath } from "@/shared/utils";
+import type { GetUser200 } from "@/shared/api/generated/models";
 
 
 /** Отображает навигацию для авторизованного пользователя. */
-export function AuthenticatedNavigation({ username }: { username: string }) {
+export function AuthenticatedNavigation({ user }: { user: GetUser200 }) {
   const [value, setValue] = useState<string | null>(null);
+  const { avatar, username } = user;
   const profileHref = buildUriPath(username);
 
   return (
@@ -48,6 +50,12 @@ export function AuthenticatedNavigation({ username }: { username: string }) {
             }
           >
             <Avatar>
+              {avatar && (
+                <AvatarImage
+                  src={avatar}
+                  alt=""
+                />
+              )}
               <AvatarFallback>{username.charAt(0).toUpperCase()}</AvatarFallback>
             </Avatar>
           </NavigationMenuTrigger>

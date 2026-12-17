@@ -52,7 +52,7 @@ export const getUserRoute: RouteOptions<
     return reply.code(200).send({
       id: user.id,
       username: user.username,
-      avatar: user.avatar ? request.server.service.avatar.toDataUrl(user.avatar) : "",
+      avatar: user.avatar ? request.server.service.avatar.toDataUrl(user.avatar) : null,
     });
   },
 };

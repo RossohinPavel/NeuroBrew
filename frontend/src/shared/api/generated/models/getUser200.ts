@@ -8,5 +8,5 @@
 export type GetUser200 = {
   id: number;
   username: string;
-  avatar: string;
+  avatar: string | null;
 };

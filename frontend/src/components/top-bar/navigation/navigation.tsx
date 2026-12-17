@@ -10,7 +10,7 @@ export function Navigation() {
   const user = useCurrentUser();
 
   if (user !== undefined) {
-    return <AuthenticatedNavigation username={user.username} />;
+    return <AuthenticatedNavigation user={user} />;
   }
 
   return <UnauthenticatedNavigation />;
