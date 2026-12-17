@@ -10,7 +10,7 @@ declare module "fastify" {
 
 // Регистрирует обёртку после @fastify/redis для использования в маршрутах.
 export const appRedisPlugin = fastifyPlugin(
-  async (server) => {
+  (server) => {
     server.decorate("appRedis", createAppRedis(server));
   },
   { name: "appRedis", dependencies: ["@fastify/redis"] },
