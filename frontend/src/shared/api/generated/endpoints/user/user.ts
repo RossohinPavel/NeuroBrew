@@ -377,6 +377,59 @@ export const putAvatar = async (putAvatarBody: PutAvatarBody, options?: Paramete
 );}
 
 
+export type deleteAvatarResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deleteAvatarResponse401 = {
+  data: Def0
+  status: 401
+}
+
+export type deleteAvatarResponse404 = {
+  data: Def0
+  status: 404
+}
+
+export type deleteAvatarResponse500 = {
+  data: Def0
+  status: 500
+}
+
+export type deleteAvatarResponseSuccess = (deleteAvatarResponse204) & {
+  headers: Headers;
+};
+export type deleteAvatarResponseError = (deleteAvatarResponse401 | deleteAvatarResponse404 | deleteAvatarResponse500) & {
+  headers: Headers;
+};
+
+export type deleteAvatarResponse = (deleteAvatarResponseSuccess | deleteAvatarResponseError)
+
+export const getDeleteAvatarUrl = () => {
+
+
+
+
+  return `/user/avatar/`
+}
+
+/**
+ * Clears the avatar image for the authenticated user.
+ * @summary Delete current user's avatar
+ */
+export const deleteAvatar = async ( options?: Parameters<typeof apiFetch>[1]): Promise<deleteAvatarResponse> => {
+
+  return apiFetch<deleteAvatarResponse>(getDeleteAvatarUrl(),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
 export type getProfileResponse200 = {
   data: GetProfile200
   status: 200

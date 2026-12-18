@@ -1,0 +1,1 @@
+export { UpdateAvatarForm } from "./form";

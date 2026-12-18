@@ -87,7 +87,7 @@ export function UpdateUserProfileForm({
             </Field>
           )}
         />
-        <Field className="justify-end" orientation="horizontal">
+        <Field orientation="horizontal">
           <Button
             aria-busy={form.formState.isSubmitting}
             aria-label="Обновить профиль"

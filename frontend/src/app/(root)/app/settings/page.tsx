@@ -1,6 +1,8 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 import { getApiOptions } from "@/entities/session";
+import { UpdateAvatarForm } from "@/features/user/update-avatar";
 import { UpdateUserProfileForm } from "@/features/user/update-profile";
 import { getProfile } from "@/shared/api/generated/endpoints";
 import { Separator } from "@/shared/shadcn/ui/separator";
@@ -27,7 +29,15 @@ export default async function Page() {
     <main className="flex-1">
       <h1 className="mt-6 text-2xl">Профиль</h1>
       <Separator className="mt-4" />
-      <UpdateUserProfileForm className="mt-6" publicProfile={result.data} />
+      <div className="mt-6 grid grid-cols-3 items-start gap-6">
+        <UpdateUserProfileForm
+          className="col-span-2"
+          publicProfile={result.data}
+        />
+        <Suspense fallback={null}>
+          <UpdateAvatarForm className="justify-self-center" />
+        </Suspense>
+      </div>
     </main>
   );
 }
