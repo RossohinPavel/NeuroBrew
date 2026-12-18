@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import type { GetUser200 } from "@/shared/api/generated/models";
 import { Avatar, AvatarFallback, AvatarImage } from "@/shared/shadcn/ui/avatar";
 import { Button } from "@/shared/shadcn/ui/button";
 import {
@@ -14,7 +15,6 @@ import {
 } from "@/shared/shadcn/ui/navigation-menu";
 import { Separator } from "@/shared/shadcn/ui/separator";
 import { buildUriPath } from "@/shared/utils";
-import type { GetUser200 } from "@/shared/api/generated/models";
 
 
 /** Отображает навигацию для авторизованного пользователя. */

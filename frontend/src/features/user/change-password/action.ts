@@ -13,7 +13,7 @@ export const changePasswordAction = async (
   formData: ChangePasswordRequest,
 ): ActionResponse => {
   const cookieStore = await cookies();
-  const apiOptions = session.getApiOption(cookieStore);
+  const apiOptions = session.getApiOptions(cookieStore);
 
   if (apiOptions === undefined) {
     redirect("/app/login");

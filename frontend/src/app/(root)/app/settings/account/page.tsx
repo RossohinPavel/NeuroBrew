@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { getPayload } from "@/entities/session";
+import * as session from "@/entities/session";
 import { ChangeEmailForm } from "@/features/user/change-email";
 import { ChangePasswordForm } from "@/features/user/change-password";
 import { ChangeUsernameForm } from "@/features/user/change-username";
@@ -14,9 +14,8 @@ export const instant = false;
 /** Показывает настройки аккаунта пользователю с сессией. */
 export default async function Page() {
   const cookieStore = await cookies();
-  const payload = getPayload(cookieStore);
 
-  if (payload === undefined) {
+  if (!session.has(cookieStore)) {
     redirect("/app/login");
   }
 

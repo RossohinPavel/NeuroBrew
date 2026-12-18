@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { getApiOption, getPayload } from "@/entities/session";
+import { getApiOptions } from "@/entities/session";
 import { UpdateUserProfileForm } from "@/features/user/update-profile";
 import { getProfile } from "@/shared/api/generated/endpoints";
 import { Separator } from "@/shared/shadcn/ui/separator";
@@ -11,10 +11,9 @@ export const instant = false;
 /** Показывает публичный профиль текущего пользователя в настройках. */
 export default async function Page() {
   const cookieStore = await cookies();
-  const payload = getPayload(cookieStore);
-  const apiOptions = getApiOption(cookieStore);
+  const apiOptions = getApiOptions(cookieStore);
 
-  if (payload === undefined || apiOptions === undefined) {
+  if (apiOptions === undefined) {
     redirect("/app/login");
   }
 

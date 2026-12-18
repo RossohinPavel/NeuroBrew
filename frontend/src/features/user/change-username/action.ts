@@ -9,28 +9,23 @@ import type { ActionResponse } from "@/shared/types/server-action";
 import type { ChangeUsernameRequest } from "@shared/contracts";
 
 
-/** Изменяет username текущего пользователя и обновляет данные сессии. */
+/** Изменяет username текущего пользователя и обновляет данные в интерфейсе. */
 export const changeUsernameAction = async (
   formData: ChangeUsernameRequest,
 ): ActionResponse<{ username: string }> => {
   const cookieStore = await cookies();
-  const payload = session.getPayload(cookieStore);
-  const apiOptions = session.getApiOption(cookieStore);
+  const apiOptions = session.getApiOptions(cookieStore);
 
-  if (payload === undefined || apiOptions === undefined) {
+  if (apiOptions === undefined) {
     redirect("/app/login");
   }
 
   const result = await changeUsername(formData, apiOptions);
 
-  if (result.status === 200) {
-    session.setPayload(cookieStore, {
-      id: result.data.id,
-      username: result.data.username,
-    });
+  if (result.status === 204) {
     refresh();
 
-    return { success: true, data: { username: result.data.username } };
+    return { success: true, data: { username: formData.username } };
   }
 
   throw new Error(`Failed to change username: ${result.status}`);

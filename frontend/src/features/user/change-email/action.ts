@@ -13,17 +13,16 @@ export const changeEmailAction = async (
   formData: ChangeEmailRequest,
 ): ActionResponse<{ email: string }> => {
   const cookieStore = await cookies();
-  const payload = session.getPayload(cookieStore);
-  const apiOptions = session.getApiOption(cookieStore);
+  const apiOptions = session.getApiOptions(cookieStore);
 
-  if (payload === undefined || apiOptions === undefined) {
+  if (apiOptions === undefined) {
     redirect("/app/login");
   }
 
   const result = await changeEmail(formData, apiOptions);
 
-  if (result.status === 200) {
-    return { success: true, data: { email: result.data.email } };
+  if (result.status === 204) {
+    return { success: true, data: { email: formData.email } };
   }
 
   throw new Error(`Failed to change email: ${result.status}`);
