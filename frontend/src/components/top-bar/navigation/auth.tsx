@@ -52,11 +52,14 @@ export function AuthenticatedNavigation({ user }: { user: GetUser200 }) {
             <Avatar>
               {avatar && (
                 <AvatarImage
+                  className="absolute inset-0"
                   src={avatar}
                   alt=""
                 />
               )}
-              <AvatarFallback>{username.charAt(0).toUpperCase()}</AvatarFallback>
+              <AvatarFallback className="absolute inset-0">
+                {username.charAt(0).toUpperCase()}
+              </AvatarFallback>
             </Avatar>
           </NavigationMenuTrigger>
           <NavigationMenuContent className="min-w-40">
