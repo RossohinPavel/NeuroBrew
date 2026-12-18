@@ -1,15 +1,9 @@
-import { cacheLife, cacheTag } from "next/cache";
 import { listChangelog } from "@/shared/api/generated/endpoints";
 import type { ComponentProps } from "react";
 
 
-/** Загружает и показывает кешируемый список записей журнала изменений. */
+/** Загружает и показывает список записей журнала изменений. */
 export async function ChangelogList(props: ComponentProps<"ul">) {
-  "use cache: remote";
-
-  cacheLife("weeks");
-  cacheTag("changelog");
-
   const response = await listChangelog();
 
   if (response.status !== 200) {
