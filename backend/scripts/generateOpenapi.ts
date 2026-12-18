@@ -1,5 +1,6 @@
 import { join, resolve } from "node:path";
 import { mkdir, writeFile } from "node:fs/promises";
+import { ajvFilePlugin } from "@fastify/multipart";
 import fastify from "fastify";
 import { loadEnvFile } from "node:process";
 import sensible from "@fastify/sensible";
@@ -9,7 +10,11 @@ import { apiRoutes } from "../src/routes/api-routes.js";
 
 loadEnvFile(".env");
 
-const app = fastify();
+const app = fastify({
+  ajv: {
+    plugins: [ajvFilePlugin],
+  },
+});
 
 try {
   await app.register(swagger, {

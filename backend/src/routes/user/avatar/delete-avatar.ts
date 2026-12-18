@@ -1,6 +1,6 @@
 import * as tables from "../../../database/index.js";
-import { eq } from "drizzle-orm";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
+import { eq } from "drizzle-orm";
 import { requireAccessToken } from "../../../service/jwt.js";
 import type { RouteOptions } from "fastify";
 

@@ -1,6 +1,7 @@
 import * as tables from "../../../database/index.js";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { eq } from "drizzle-orm";
+import type { MultipartFile } from "@fastify/multipart";
 import { requireAccessToken } from "../../../service/jwt.js";
 import type { RouteOptions } from "fastify";
 
@@ -8,15 +9,15 @@ import type { RouteOptions } from "fastify";
 export const putAvatarRoute: RouteOptions<
   Server,
   IncomingMessage,
-  ServerResponse
+  ServerResponse,
+  { Body: { file: MultipartFile } }
 > = {
   method: "PUT",
   url: "/",
   schema: {
     operationId: "putAvatar",
     summary: "Update current user's avatar",
-    // oxlint-disable-next-line @stylistic/max-len -- Keep the API description in one line.
-    description: "Uploads one PNG, JPEG or WebP avatar via multipart (up to 1 MiB) and returns the stored WebP image as a Data URL.",
+    description: "Uploads one PNG, JPEG or WebP avatar via multipart (up to 1 MiB).",
     tags: ["user"],
     security: [{ bearerAuth: [] }],
     body: {
@@ -24,19 +25,17 @@ export const putAvatarRoute: RouteOptions<
         "multipart/form-data": {
           schema: {
             type: "object",
-            additionalProperties: { type: "string", format: "binary" },
-            minProperties: 1,
-            maxProperties: 1,
+            properties: {
+              file: { isFile: true },
+            },
+            required: ["file"],
+            additionalProperties: false,
           },
         },
       },
     },
     response: {
-      200: {
-        type: "string",
-        format: "uri",
-        description: "Stored avatar as a WebP Data URL, ready for an image src.",
-      },
+      204: { type: "null" },
       400: { $ref: "HttpError" },
       401: { $ref: "HttpError" },
       404: { $ref: "HttpError" },
@@ -47,9 +46,13 @@ export const putAvatarRoute: RouteOptions<
   },
   onRequest: requireAccessToken,
   handler: async (request, reply) => {
-    const file = await request.file();
+    if (!request.isMultipart()) {
+      throw request.server.httpErrors.unsupportedMediaType("Expected multipart/form-data");
+    }
 
-    if (!file) {
+    const file = request.body?.file;
+
+    if (file?.type !== "file") {
       throw request.server.httpErrors.badRequest("Avatar file is required");
     }
 
@@ -64,16 +67,15 @@ export const putAvatarRoute: RouteOptions<
       throw request.server.httpErrors.badRequest("Invalid avatar image");
     }
 
-    const [avatar] = await request.server.drizzle
+    const result = await request.server.drizzle
       .update(tables.avatar)
       .set({ data })
-      .where(eq(tables.avatar.userId, request.user.userId))
-      .returning({ data: tables.avatar.data });
+      .where(eq(tables.avatar.userId, request.user.userId));
 
-    if (!avatar?.data) {
+    if (result.count === 0) {
       throw request.server.httpErrors.notFound("Avatar not found");
     }
 
-    return reply.code(200).send(request.server.service.avatar.toDataUrl(avatar.data));
+    return reply.code(204).send();
   },
 };

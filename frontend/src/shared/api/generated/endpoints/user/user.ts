@@ -308,9 +308,9 @@ export const changePassword = async (changePasswordBody: ChangePasswordBody, opt
 );}
 
 
-export type putAvatarResponse200 = {
-  data: string
-  status: 200
+export type putAvatarResponse204 = {
+  data: void
+  status: 204
 }
 
 export type putAvatarResponse400 = {
@@ -343,7 +343,7 @@ export type putAvatarResponse500 = {
   status: 500
 }
 
-export type putAvatarResponseSuccess = (putAvatarResponse200) & {
+export type putAvatarResponseSuccess = (putAvatarResponse204) & {
   headers: Headers;
 };
 export type putAvatarResponseError = (putAvatarResponse400 | putAvatarResponse401 | putAvatarResponse404 | putAvatarResponse413 | putAvatarResponse415 | putAvatarResponse500) & {
@@ -361,11 +361,12 @@ export const getPutAvatarUrl = () => {
 }
 
 /**
- * Uploads one PNG, JPEG or WebP avatar via multipart (up to 1 MiB) and returns the stored WebP image as a Data URL.
+ * Uploads one PNG, JPEG or WebP avatar via multipart (up to 1 MiB).
  * @summary Update current user's avatar
  */
 export const putAvatar = async (putAvatarBody: PutAvatarBody, options?: Parameters<typeof apiFetch>[1]): Promise<putAvatarResponse> => {
     const formData = new FormData();
+formData.append(`file`, putAvatarBody.file);
 
   return apiFetch<putAvatarResponse>(getPutAvatarUrl(),
   {

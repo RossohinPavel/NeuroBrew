@@ -11,6 +11,9 @@ import { servicePlugin } from "./service/index.js";
 
 
 export const app = fastify({
+  ajv: {
+    plugins: [multipart.ajvFilePlugin],
+  },
   logger: ENV.NODE_ENV !== "development" ? true : {
     transport: {
       target: "@fastify/one-line-logger",
@@ -32,6 +35,7 @@ app.register(fastifyJwt, {
 });
 app.register(sensible, { sharedSchemaId: "HttpError" });
 app.register(multipart, {
+  attachFieldsToBody: true,
   limits: {
     fileSize: 1024 * 1024,
     files: 1,

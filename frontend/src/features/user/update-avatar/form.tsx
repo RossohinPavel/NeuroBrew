@@ -1,13 +1,13 @@
 "use client";
 
 import { RiDeleteBinLine, RiPencilLine, RiUserLine } from "@remixicon/react";
-import { useTransition } from "react";
+import { useRef, useTransition } from "react";
 import { useCurrentUser } from "@/entities/current-user/provider";
 import { Avatar, AvatarFallback, AvatarImage } from "@/shared/shadcn/ui/avatar";
 import { Button } from "@/shared/shadcn/ui/button";
 import { ButtonGroup } from "@/shared/shadcn/ui/button-group";
 import { cn } from "@/shared/shadcn/utils";
-import { deleteAvatarAction } from "./action";
+import { deleteAvatarAction, uploadAvatarAction } from "./action";
 
 
 export function UpdateAvatarForm({ className }: { className?: string }) {
@@ -36,24 +36,48 @@ export function UpdateAvatarForm({ className }: { className?: string }) {
         aria-label="Действия с аватаром"
         className="absolute bottom-2 left-2"
       >
-        <EditAvatarButton />
+        <UploadAvatarForm />
         <DeleteAvatarButton />
       </ButtonGroup>
     </div>
   );
 }
 
-function EditAvatarButton() {
+function UploadAvatarForm() {
+  const fileInput = useRef<HTMLInputElement>(null);
+
   return (
-    <Button
-      aria-label="Редактировать аватар"
-      className="dark:bg-background dark:hover:bg-muted"
-      size="icon"
-      type="button"
-      variant="outline"
-    >
-      <RiPencilLine aria-hidden="true" />
-    </Button>
+    <>
+      <form
+        action={uploadAvatarAction}
+        hidden
+      >
+        <input
+          accept="image/png,image/jpeg,image/webp"
+          name="file"
+          onChange={(event) => {
+            const input = event.currentTarget;
+
+            if (input.files?.length) {
+              input.form?.requestSubmit();
+            }
+          }}
+          ref={fileInput}
+          required
+          type="file"
+        />
+      </form>
+      <Button
+        aria-label="Редактировать аватар"
+        className="dark:bg-background dark:hover:bg-muted"
+        onClick={() => fileInput.current?.click()}
+        size="icon"
+        type="button"
+        variant="outline"
+      >
+        <RiPencilLine aria-hidden="true" />
+      </Button>
+    </>
   );
 }
 

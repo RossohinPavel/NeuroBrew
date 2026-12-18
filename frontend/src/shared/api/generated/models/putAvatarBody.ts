@@ -5,4 +5,6 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type PutAvatarBody = {[key: string]: Blob};
+export type PutAvatarBody = {
+  file: Blob | File;
+};
