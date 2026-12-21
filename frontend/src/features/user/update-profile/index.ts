@@ -1,1 +1,0 @@
-export { UpdateUserProfileForm } from "./form";

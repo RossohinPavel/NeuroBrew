@@ -1,1 +1,0 @@
-export { UpdateAvatarForm } from "./form";

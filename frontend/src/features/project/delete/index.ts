@@ -1,1 +1,0 @@
-export { DeleteProjectForm } from "./form";
