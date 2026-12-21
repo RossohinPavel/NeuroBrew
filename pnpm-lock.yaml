@@ -281,6 +281,9 @@ importers:
       '@shared/contracts':
         specifier: workspace:*
         version: link:../shared/contracts
+      '@tanstack/react-query':
+        specifier: ^5.108.9
+        version: 5.108.9(@types/react@19.3.3)(react@19.3.1)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -344,7 +347,7 @@ importers:
         version: 4.4.1(@typescript-eslint/eslint-plugin@8.70.0(@typescript-eslint/parser@8.70.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))
       orval:
         specifier: ^8.54.0
-        version: 8.54.0(@modelcontextprotocol/server@2.6.0)(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7)
+        version: 8.54.0(@modelcontextprotocol/server@2.6.0)(@tanstack/react-query@5.108.9(@types/react@19.3.3)(react@19.3.1))(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -2464,6 +2467,18 @@ packages:
 
   '@tailwindcss/postcss@4.3.5':
     resolution: {integrity: sha512-FAV37Tlx9wBiT/hkfgVD0Q6CWsP2oUX3lf28nrfjW8+ksILjnpuFulUqWDfNR4/ZiEHHDRBX8DUTzD1Rys687A==}
+
+  '@tanstack/query-core@5.108.9':
+    resolution: {integrity: sha512-ymbA7PTXmWQPAxCnw6FyOzsQuUQih6RbA0SE3hUIVitjIbgR0uni2RBg/hmCs5TiPJlQTidtDfwK6DRUrb7zRw==}
+
+  '@tanstack/react-query@5.108.9':
+    resolution: {integrity: sha512-YXyY8FDAJhBCoHvvHjbNCHsjIOgUMNMMmzrV+SMGzkMrLtxFOgPP7C0bvtEOQhYFmNqWVQa07xf93IbaX8aiww==}
+    peerDependencies:
+      '@types/react': ^18 || ^19
+      react: ^18 || ^19
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
 
   '@ts-morph/common@0.29.1':
     resolution: {integrity: sha512-P6hGYQ+taPsxmoY4svs0uFNiaLdOPDE+F5FqTBwoA76x8HmEggQXbEhSo78ZsyrGzUxbQfdr/5P7lHYUHF0r2Q==}
@@ -6873,10 +6888,12 @@ snapshots:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
 
-  '@orval/query@8.54.0(@modelcontextprotocol/server@2.6.0)':
+  '@orval/query@8.54.0(@modelcontextprotocol/server@2.6.0)(@tanstack/react-query@5.108.9(@types/react@19.3.3)(react@19.3.1))':
     dependencies:
       '@orval/core': 8.54.0(@modelcontextprotocol/server@2.6.0)
       '@orval/fetch': 8.54.0(@modelcontextprotocol/server@2.6.0)
+    optionalDependencies:
+      '@tanstack/react-query': 5.108.9(@types/react@19.3.3)(react@19.3.1)
     transitivePeerDependencies:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
@@ -7320,6 +7337,15 @@ snapshots:
       '@tailwindcss/oxide': 4.3.5
       postcss: 8.5.35
       tailwindcss: 4.3.5
+
+  '@tanstack/query-core@5.108.9': {}
+
+  '@tanstack/react-query@5.108.9(@types/react@19.3.3)(react@19.3.1)':
+    dependencies:
+      '@tanstack/query-core': 5.108.9
+      react: 19.3.1
+    optionalDependencies:
+      '@types/react': 19.3.3
 
   '@ts-morph/common@0.29.1':
     dependencies:
@@ -9407,7 +9433,7 @@ snapshots:
       string-width: 7.2.0
       strip-ansi: 7.2.0
 
-  orval@8.54.0(@modelcontextprotocol/server@2.6.0)(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7):
+  orval@8.54.0(@modelcontextprotocol/server@2.6.0)(@tanstack/react-query@5.108.9(@types/react@19.3.3)(react@19.3.1))(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7):
     dependencies:
       '@commander-js/extra-typings': 15.1.0(commander@15.1.0)
       '@orval/angular': 8.54.0(@modelcontextprotocol/server@2.6.0)
@@ -9419,7 +9445,7 @@ snapshots:
       '@orval/mcp': 8.54.0(@modelcontextprotocol/server@2.6.0)(zod@4.6.7)
       '@orval/mock': 8.54.0(@modelcontextprotocol/server@2.6.0)
       '@orval/pinia-colada': 8.54.0(@modelcontextprotocol/server@2.6.0)
-      '@orval/query': 8.54.0(@modelcontextprotocol/server@2.6.0)
+      '@orval/query': 8.54.0(@modelcontextprotocol/server@2.6.0)(@tanstack/react-query@5.108.9(@types/react@19.3.3)(react@19.3.1))
       '@orval/solid-start': 8.54.0(@modelcontextprotocol/server@2.6.0)
       '@orval/swr': 8.54.0(@modelcontextprotocol/server@2.6.0)
       '@orval/valibot': 8.54.0(@modelcontextprotocol/server@2.6.0)(valibot@1.6.0(typescript@5.9.3))

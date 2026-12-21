@@ -8,15 +8,15 @@ export default defineConfig({
       mode: "tags-split",
       target: "src/shared/api/generated/endpoints",
       schemas: "src/shared/api/generated/models",
-      client: "fetch",
+      client: "react-query",
+      httpClient: "fetch",
+      baseUrl: {
+        runtime: "process.env.NEXT_PUBLIC_BACKEND_URL",
+      },
       clean: true,
       tagsSplitDeduplication: true,
       override: {
-        mutator: {
-          path: "src/shared/api/fetcher.ts",
-          name: "apiFetch",
-        },
-        fetch: { includeHttpResponseReturnType: true },
+        fetch: { forceSuccessResponse: true },
       },
     },
   },

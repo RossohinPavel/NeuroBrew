@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import "./src/shared/env";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,

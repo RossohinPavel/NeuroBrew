@@ -18,6 +18,7 @@
     "@hookform/resolvers": "^5.9.2",
     "@remixicon/react": "^4.9.0",
     "@shared/contracts": "workspace:*",
+    "@tanstack/react-query": "^5.108.9",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.4.0",
     "next": "16.5.1",
