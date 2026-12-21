@@ -26,9 +26,9 @@
     "@fastify/sensible": "^6.0.8",
     "@shared/contracts": "workspace:*",
     "@valibot/to-json-schema": "^1.8.1",
-    "argon2": "^0.45.2",
+    "argon2": "^0.45.3",
     "drizzle-orm": "1.0.0-rc.4",
-    "fastify": "^5.12.8",
+    "fastify": "^5.12.10",
     "fastify-plugin": "^6.0.1",
     "postgres": "^3.4.11",
     "sharp": "^0.35.6",
@@ -36,14 +36,14 @@
   },
   "devDependencies": {
     "@fastify/one-line-logger": "^2.2.1",
-    "@fastify/swagger": "^9.9.6",
+    "@fastify/swagger": "^9.10.0",
     "@stylistic/eslint-plugin": "^5.10.0",
     "@types/node": "^26.6.12",
     "drizzle-kit": "1.0.0-rc.4",
-    "oxlint": "^1.97.0",
-    "oxlint-tsgolint": "^7.0.2009",
-    "rimraf": "^6.1.4",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "rimraf": "^6.1.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }
