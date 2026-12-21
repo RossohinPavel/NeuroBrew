@@ -1,5 +1,5 @@
 import * as contracts from "@shared/contracts";
-import * as tables from "../../database/index.js";
+import * as tables from "../../../database/index.js";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { hash } from "argon2";
 import type { RouteOptions } from "fastify";
@@ -10,12 +10,12 @@ export const registerRoute: RouteOptions<
   Server,
   IncomingMessage,
   ServerResponse,
-  { Body: contracts.RegisterRequest; Reply: contracts.TokenResponse }
+  { Body: contracts.RegisterRequest; Reply: contracts.WebTokenResponse }
 > = {
   method: "POST",
   url: "/register",
   schema: {
-    operationId: "register",
+    operationId: "webRegister",
     summary: "Register a user",
     description: "Creates a new user account and starts a session.",
     tags: ["auth"],
@@ -24,7 +24,7 @@ export const registerRoute: RouteOptions<
       errorMode: "throw",
     }),
     response: {
-      201: toJsonSchema(contracts.TokenResponseSchema, {
+      201: toJsonSchema(contracts.WebTokenResponseSchema, {
         typeMode: "output",
         errorMode: "throw",
       }),
@@ -60,8 +60,8 @@ export const registerRoute: RouteOptions<
       return user.id;
     });
 
-    const tokens = await request.server.service.user.createSession(userId);
+    const { webToken, refreshCookie } = await request.server.service.auth.createWebSession(userId);
 
-    return reply.code(201).send(tokens);
+    return reply.code(201).setCookie(...refreshCookie).send(webToken);
   },
 };

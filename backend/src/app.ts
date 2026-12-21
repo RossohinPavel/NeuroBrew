@@ -1,8 +1,10 @@
+import { accessTokenOption, refreshTokenOption } from "./service/auth/jwt.js";
 import { apiRoutes } from "./routes/api-routes.js";
 import { appRedisPlugin } from "./redis/index.js";
 import { drizzlePlugin } from "./database/drizzle-plugin.js";
 import { ENV } from "./config/index.js";
 import fastify from "fastify";
+import fastifyCookie from "@fastify/cookie";
 import fastifyJwt from "@fastify/jwt";
 import fastifyRedis from "@fastify/redis";
 import multipart from "@fastify/multipart";
@@ -23,16 +25,9 @@ export const app = fastify({
 });
 
 // Плагины
-app.register(fastifyJwt, {
-  secret: ENV.JWT_ACCESS_SECRET,
-  namespace: "access",
-  sign: { expiresIn: "15m" },
-});
-app.register(fastifyJwt, {
-  secret: ENV.JWT_REFRESH_SECRET,
-  namespace: "refresh",
-  sign: { expiresIn: "30d" },
-});
+app.register(fastifyCookie);
+app.register(fastifyJwt, accessTokenOption);
+app.register(fastifyJwt, refreshTokenOption);
 app.register(sensible, { sharedSchemaId: "HttpError" });
 app.register(multipart, {
   attachFieldsToBody: true,

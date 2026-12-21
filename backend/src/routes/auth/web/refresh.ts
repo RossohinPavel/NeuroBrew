@@ -1,8 +1,8 @@
 import * as contracts from "@shared/contracts";
-import * as tables from "../../database/index.js";
+import * as tables from "../../../database/index.js";
 import { and, eq, gt, isNull } from "drizzle-orm";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
-import { requireRefreshToken } from "../../service/jwt.js";
+import { refreshTokenCookieName, refreshTokenCookieOption } from "../../../service/auth/cookie.js";
 import type { RouteOptions } from "fastify";
 import type { SignPayloadType } from "@fastify/jwt";
 import { toJsonSchema } from "@valibot/to-json-schema";
@@ -12,18 +12,18 @@ export const refreshRoute: RouteOptions<
   Server,
   IncomingMessage,
   ServerResponse,
-  { Reply: contracts.TokenResponse }
+  { Reply: contracts.WebTokenResponse }
 > = {
   method: "POST",
   url: "/refresh",
   schema: {
-    operationId: "refresh",
+    operationId: "webRefresh",
     summary: "Refresh authentication",
     description: "Renews authentication for the current session.",
     tags: ["auth"],
-    security: [{ bearerAuth: [] }],
+    security: [{ refreshCookieAuth: [] }],
     response: {
-      200: toJsonSchema(contracts.TokenResponseSchema, {
+      200: toJsonSchema(contracts.WebTokenResponseSchema, {
         typeMode: "output",
         errorMode: "throw",
       }),
@@ -32,7 +32,7 @@ export const refreshRoute: RouteOptions<
       500: { $ref: "HttpError" },
     },
   },
-  onRequest: requireRefreshToken,
+  onRequest: (request) => request.refreshJwtVerify({ onlyCookie: true }),
   // Продлевает действующую сессию и перевыпускает её токены.
   handler: async (request, reply) => {
     const { userId, jti } = request.user;
@@ -71,11 +71,13 @@ export const refreshRoute: RouteOptions<
       { jti },
     );
 
-    return reply.code(200).send({
-      accessToken,
-      refreshToken,
-      tokenType: "Bearer",
-      expiresIn: 900,
-    });
+    return reply
+      .code(200)
+      .setCookie(refreshTokenCookieName, refreshToken, refreshTokenCookieOption)
+      .send({
+        accessToken,
+        tokenType: "Bearer",
+        expiresIn: 900,
+      });
   },
 };

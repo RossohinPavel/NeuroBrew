@@ -1,5 +1,7 @@
+import type { FastifyJWTOptions, JwtVerifyFunction } from "@fastify/jwt";
+import { ENV } from "../../config/index.js";
 import type { FastifyRequest } from "fastify";
-import type { JwtVerifyFunction } from "@fastify/jwt";
+import { refreshTokenCookieName } from "./cookie.js";
 
 
 interface SessionPayload {
@@ -29,4 +31,15 @@ type SessionGuard = (
 
 export const requireAccessToken: SessionGuard = (request) => request.accessJwtVerify();
 
-export const requireRefreshToken: SessionGuard = (request) => request.refreshJwtVerify();
+export const accessTokenOption = {
+  secret: ENV.JWT_ACCESS_SECRET,
+  namespace: "access",
+  sign: { expiresIn: "15m" },
+} satisfies FastifyJWTOptions;
+
+export const refreshTokenOption = {
+  secret: ENV.JWT_REFRESH_SECRET,
+  namespace: "refresh",
+  sign: { expiresIn: "30d" },
+  cookie: { cookieName: refreshTokenCookieName, signed: false },
+} satisfies FastifyJWTOptions;

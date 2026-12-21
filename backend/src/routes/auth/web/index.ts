@@ -5,7 +5,7 @@ import { refreshRoute } from "./refresh.js";
 import { registerRoute } from "./register.js";
 
 
-export async function authRoutes(app: FastifyInstance) {
+export async function webAuthRoutes(app: FastifyInstance) {
   app.route(registerRoute);
   app.route(loginRoute);
   app.route(logoutRoute);

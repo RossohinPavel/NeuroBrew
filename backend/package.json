@@ -20,6 +20,7 @@
     "lint": "pnpm typecheck && oxlint src --fix"
   },
   "dependencies": {
+    "@fastify/cookie": "^11.1.6",
     "@fastify/jwt": "^10.2.9",
     "@fastify/multipart": "^10.1.10",
     "@fastify/redis": "^9.0.1",

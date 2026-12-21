@@ -1,5 +1,5 @@
 import * as contracts from "@shared/contracts";
-import * as tables from "../../database/index.js";
+import * as tables from "../../../database/index.js";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { eq } from "drizzle-orm";
 import type { RouteOptions } from "fastify";
@@ -11,12 +11,12 @@ export const loginRoute: RouteOptions<
   Server,
   IncomingMessage,
   ServerResponse,
-  { Body: contracts.LoginRequest; Reply: contracts.TokenResponse }
+  { Body: contracts.LoginRequest; Reply: contracts.WebTokenResponse }
 > = {
   method: "POST",
   url: "/login",
   schema: {
-    operationId: "login",
+    operationId: "webLogin",
     summary: "Log in a user",
     description: "Authenticates a user and starts a new session.",
     tags: ["auth"],
@@ -25,7 +25,7 @@ export const loginRoute: RouteOptions<
       errorMode: "throw",
     }),
     response: {
-      200: toJsonSchema(contracts.TokenResponseSchema, {
+      200: toJsonSchema(contracts.WebTokenResponseSchema, {
         typeMode: "output",
         errorMode: "throw",
       }),
@@ -33,7 +33,7 @@ export const loginRoute: RouteOptions<
       500: { $ref: "HttpError" },
     },
   },
-  // Проверяет учётные данные пользователя и выдаёт токены сессии.
+  // Проверяет учётные данные и выдаёт refresh-токен в HttpOnly cookie.
   handler: async (request, reply) => {
     const { email, password } = request.body;
 
@@ -47,8 +47,8 @@ export const loginRoute: RouteOptions<
       throw request.server.httpErrors.unauthorized("Invalid email or password");
     }
 
-    const tokens = await request.server.service.user.createSession(user.id);
+    const { webToken, refreshCookie } = await request.server.service.auth.createWebSession(user.id);
 
-    return reply.code(200).send(tokens);
+    return reply.code(200).setCookie(...refreshCookie).send(webToken);
   },
 };

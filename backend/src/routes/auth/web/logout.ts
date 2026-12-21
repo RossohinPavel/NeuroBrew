@@ -1,7 +1,8 @@
-import * as tables from "../../database/index.js";
+import * as tables from "../../../database/index.js";
 import { and, eq } from "drizzle-orm";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
-import { requireAccessToken } from "../../service/jwt.js";
+import { refreshTokenCookieName, refreshTokenCookieOption } from "../../../service/auth/cookie.js";
+import { requireAccessToken } from "../../../service/auth/index.js";
 import type { RouteOptions } from "fastify";
 
 
@@ -13,9 +14,9 @@ export const logoutRoute: RouteOptions<
   method: "POST",
   url: "/logout",
   schema: {
-    operationId: "logout",
+    operationId: "webLogout",
     summary: "Log out current session",
-    description: "Revokes the current authentication session.",
+    description: "Revokes the current authentication session and clears the refresh token cookie.",
     tags: ["auth"],
     security: [{ bearerAuth: [] }],
     response: {
@@ -40,6 +41,6 @@ export const logoutRoute: RouteOptions<
         eq(tables.authSession.userId, userId),
       ));
 
-    return reply.code(204).send();
+    return reply.code(204).clearCookie(refreshTokenCookieName, refreshTokenCookieOption).send();
   },
 };

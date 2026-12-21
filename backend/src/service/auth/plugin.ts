@@ -1,12 +1,15 @@
-import * as tables from "../database/index.js";
-import { FastifyClassPlugin } from "./class-plugin.js";
+import * as tables from "../../database/index.js";
+import { refreshTokenCookieName, refreshTokenCookieOption } from "./cookie.js";
+import type { TokenResponse, WebTokenResponse } from "@shared/contracts";
+import type { CookieSerializeOptions } from "@fastify/cookie";
+import { FastifyClassPlugin } from "../class-plugin.js";
 import type { FastifyInstance } from "fastify";
 import { randomUUID } from "node:crypto";
 import type { SignPayloadType } from "@fastify/jwt";
 
 
-export class User extends FastifyClassPlugin<Pick<FastifyInstance, "drizzle" | "jwt">> {
-  async createSession(userId: number) {
+export class Auth extends FastifyClassPlugin<Pick<FastifyInstance, "drizzle" | "jwt">> {
+  async createSession(userId: number): Promise<TokenResponse> {
     const sessionId = randomUUID();
     const accessToken = this.server.jwt.access.sign(
       { userId },
@@ -34,8 +37,20 @@ export class User extends FastifyClassPlugin<Pick<FastifyInstance, "drizzle" | "
     return {
       accessToken,
       refreshToken,
-      tokenType: "Bearer" as const,
+      tokenType: "Bearer",
       expiresIn: 900,
+    };
+  }
+
+  async createWebSession(userId: number): Promise<{
+    webToken: WebTokenResponse;
+    refreshCookie: [name: string, value: string, options: CookieSerializeOptions];
+  }> {
+    const { refreshToken, ...webToken } = await this.createSession(userId);
+
+    return {
+      webToken,
+      refreshCookie: [refreshTokenCookieName, refreshToken, refreshTokenCookieOption],
     };
   }
 }

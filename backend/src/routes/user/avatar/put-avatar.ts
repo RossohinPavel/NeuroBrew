@@ -2,7 +2,7 @@ import * as tables from "../../../database/index.js";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { eq } from "drizzle-orm";
 import type { MultipartFile } from "@fastify/multipart";
-import { requireAccessToken } from "../../../service/jwt.js";
+import { requireAccessToken } from "../../../service/auth/index.js";
 import type { RouteOptions } from "fastify";
 
 

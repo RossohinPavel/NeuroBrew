@@ -1,11 +1,11 @@
+import { Auth } from "./auth/index.js";
 import { Avatar } from "./avatar.js";
 import fastifyPlugin from "fastify-plugin";
-import { User } from "./user.js";
 
 
 export type ServiceRegistry = {
+  auth: Auth;
   avatar: Avatar;
-  user: User;
 };
 
 declare module "fastify" {
@@ -17,8 +17,8 @@ declare module "fastify" {
 export const servicePlugin = fastifyPlugin(
   (server) => {
     server.decorate("service", {
+      auth: new Auth(server),
       avatar: new Avatar(server),
-      user: new User(server),
     });
   },
   { name: "service" },
