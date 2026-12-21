@@ -6,6 +6,10 @@ import * as v from "valibot";
 // `env/server.ts` с обазательным флагом `server only` содержит приватные значения.
 const EnvSchema = v.object({
   NODE_ENV: v.picklist(["development", "production", "test"]),
+  BACKEND_URL: v.optional(v.pipe(
+    v.string(),
+    v.url(),
+  )),
   NEXT_PUBLIC_BACKEND_URL: v.pipe(
     v.string(),
     v.url(),

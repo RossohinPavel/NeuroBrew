@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import "./src/shared/env";
+import { ENV } from "./src/shared/env";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -23,6 +23,16 @@ const nextConfig: NextConfig = {
         as: "*.js",
       },
     },
+  },
+  rewrites() {
+    if (ENV.NODE_ENV !== "development" || !ENV.BACKEND_URL) return [];
+
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${ENV.BACKEND_URL}/:path*`,
+      },
+    ];
   },
 };
 
