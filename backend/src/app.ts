@@ -5,6 +5,7 @@ import { drizzlePlugin } from "./database/drizzle-plugin.js";
 import { ENV } from "./config/index.js";
 import fastify from "fastify";
 import fastifyCookie from "@fastify/cookie";
+import fastifyCors from "@fastify/cors";
 import fastifyJwt from "@fastify/jwt";
 import fastifyRedis from "@fastify/redis";
 import multipart from "@fastify/multipart";
@@ -25,6 +26,14 @@ export const app = fastify({
 });
 
 // Плагины
+if (ENV.NODE_ENV === "development") {
+  app.register(fastifyCors, {
+    origin: ENV.CORS_ALLOWED_ORIGIN,
+    methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"],
+    credentials: true,
+  });
+}
+
 app.register(fastifyCookie);
 app.register(fastifyJwt, accessTokenOption);
 app.register(fastifyJwt, refreshTokenOption);

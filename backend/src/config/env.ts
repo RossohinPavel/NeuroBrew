@@ -20,6 +20,10 @@ const EnvSchema = v.object({
     v.string(),
     v.url(),
   ),
+  CORS_ALLOWED_ORIGIN: v.pipe(
+    v.string(),
+    v.url(),
+  ),
 });
 
 // Loads environment variables from the local file during local development.
