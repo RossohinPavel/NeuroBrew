@@ -72,9 +72,9 @@ export const getHealthUrl = () => {
  * Returns the current health status of the backend service.
  * @summary Check service health
  */
-export const health = async ( options?: RequestInit): Promise<healthResponseSuccess> => {
+export const health = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<healthResponseSuccess> => {
 
-  const res = await fetch(getHealthUrl(),
+  const res = await (fetchFn ?? fetch)(getHealthUrl(),
   {
     ...options,
     method: 'GET'
@@ -112,16 +112,16 @@ export const getHealthQueryKey = () => {
     }
 
 
-export const getHealthQueryOptions = <TData = Awaited<ReturnType<typeof health>>, TError = globalThis.Error & { info?: Health503; status?: number }>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof health>>, TError, TData>>, fetch?: RequestInit}
+export const getHealthQueryOptions = <TData = Awaited<ReturnType<typeof health>>, TError = globalThis.Error & { info?: Health503; status?: number }>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof health>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getHealthQueryKey();
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof health>>> = ({ signal }) => health({ signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof health>>> = ({ signal }) => health({ signal, ...fetchOptions }, fetcherFn);
 
 
 
@@ -145,7 +145,7 @@ export function useHealth<TData = Awaited<ReturnType<typeof health>>, TError = g
           TError,
           Awaited<ReturnType<typeof health>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof health>>, TError> }
 /**
@@ -159,7 +159,7 @@ export function useHealth<TData = Awaited<ReturnType<typeof health>>, TError = g
           TError,
           Awaited<ReturnType<typeof health>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof health>>, TError> }
 /**
@@ -167,7 +167,7 @@ export function useHealth<TData = Awaited<ReturnType<typeof health>>, TError = g
  * @summary Check service health
  */
 export function useHealth<TData = Awaited<ReturnType<typeof health>>, TError = globalThis.Error & { info?: Health503; status?: number }>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof health>>, TError, TData>>, fetch?: RequestInit}
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof health>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof health>>, TError> }
 /**
@@ -175,7 +175,7 @@ export function useHealth<TData = Awaited<ReturnType<typeof health>>, TError = g
  * @summary Check service health
  */
 export function useHealth<TData = Awaited<ReturnType<typeof health>>, TError = globalThis.Error & { info?: Health503; status?: number }>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof health>>, TError, TData>>, fetch?: RequestInit}
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof health>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof health>>, TError> } {
 

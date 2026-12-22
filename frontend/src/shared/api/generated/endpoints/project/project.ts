@@ -118,9 +118,9 @@ export const getLookupProjectUrl = (params: LookupProjectParams,) => {
  * Looks up a project by the username and project name query parameters.
  * @summary Look up a project
  */
-export const lookupProject = async (params: LookupProjectParams, options?: RequestInit): Promise<lookupProjectResponseSuccess> => {
+export const lookupProject = async (params: LookupProjectParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<lookupProjectResponseSuccess> => {
 
-  const res = await fetch(getLookupProjectUrl(params),
+  const res = await (fetchFn ?? fetch)(getLookupProjectUrl(params),
   {
     ...options,
     method: 'GET'
@@ -158,16 +158,16 @@ export const getLookupProjectQueryKey = (params?: LookupProjectParams,) => {
     }
 
 
-export const getLookupProjectQueryOptions = <TData = Awaited<ReturnType<typeof lookupProject>>, TError = globalThis.Error & { info?: Def0; status?: number }>(params: LookupProjectParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupProject>>, TError, TData>>, fetch?: RequestInit}
+export const getLookupProjectQueryOptions = <TData = Awaited<ReturnType<typeof lookupProject>>, TError = globalThis.Error & { info?: Def0; status?: number }>(params: LookupProjectParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupProject>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getLookupProjectQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof lookupProject>>> = ({ signal }) => lookupProject(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof lookupProject>>> = ({ signal }) => lookupProject(params, { signal, ...fetchOptions }, fetcherFn);
 
 
 
@@ -191,7 +191,7 @@ export function useLookupProject<TData = Awaited<ReturnType<typeof lookupProject
           TError,
           Awaited<ReturnType<typeof lookupProject>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof lookupProject>>, TError> }
 /**
@@ -205,7 +205,7 @@ export function useLookupProject<TData = Awaited<ReturnType<typeof lookupProject
           TError,
           Awaited<ReturnType<typeof lookupProject>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof lookupProject>>, TError> }
 /**
@@ -213,7 +213,7 @@ export function useLookupProject<TData = Awaited<ReturnType<typeof lookupProject
  * @summary Look up a project
  */
 export function useLookupProject<TData = Awaited<ReturnType<typeof lookupProject>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
- params: LookupProjectParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupProject>>, TError, TData>>, fetch?: RequestInit}
+ params: LookupProjectParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupProject>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof lookupProject>>, TError> }
 /**
@@ -221,7 +221,7 @@ export function useLookupProject<TData = Awaited<ReturnType<typeof lookupProject
  * @summary Look up a project
  */
 export function useLookupProject<TData = Awaited<ReturnType<typeof lookupProject>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
- params: LookupProjectParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupProject>>, TError, TData>>, fetch?: RequestInit}
+ params: LookupProjectParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupProject>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof lookupProject>>, TError> } {
 
@@ -278,9 +278,9 @@ export const getListProjectsUrl = (params: ListProjectsParams,) => {
  * Lists projects by the username query parameter.
  * @summary List projects
  */
-export const listProjects = async (params: ListProjectsParams, options?: RequestInit): Promise<listProjectsResponseSuccess> => {
+export const listProjects = async (params: ListProjectsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<listProjectsResponseSuccess> => {
 
-  const res = await fetch(getListProjectsUrl(params),
+  const res = await (fetchFn ?? fetch)(getListProjectsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -318,16 +318,16 @@ export const getListProjectsQueryKey = (params?: ListProjectsParams,) => {
     }
 
 
-export const getListProjectsQueryOptions = <TData = Awaited<ReturnType<typeof listProjects>>, TError = globalThis.Error & { info?: Def0; status?: number }>(params: ListProjectsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProjects>>, TError, TData>>, fetch?: RequestInit}
+export const getListProjectsQueryOptions = <TData = Awaited<ReturnType<typeof listProjects>>, TError = globalThis.Error & { info?: Def0; status?: number }>(params: ListProjectsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProjects>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getListProjectsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof listProjects>>> = ({ signal }) => listProjects(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listProjects>>> = ({ signal }) => listProjects(params, { signal, ...fetchOptions }, fetcherFn);
 
 
 
@@ -351,7 +351,7 @@ export function useListProjects<TData = Awaited<ReturnType<typeof listProjects>>
           TError,
           Awaited<ReturnType<typeof listProjects>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listProjects>>, TError> }
 /**
@@ -365,7 +365,7 @@ export function useListProjects<TData = Awaited<ReturnType<typeof listProjects>>
           TError,
           Awaited<ReturnType<typeof listProjects>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listProjects>>, TError> }
 /**
@@ -373,7 +373,7 @@ export function useListProjects<TData = Awaited<ReturnType<typeof listProjects>>
  * @summary List projects
  */
 export function useListProjects<TData = Awaited<ReturnType<typeof listProjects>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
- params: ListProjectsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProjects>>, TError, TData>>, fetch?: RequestInit}
+ params: ListProjectsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProjects>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listProjects>>, TError> }
 /**
@@ -381,7 +381,7 @@ export function useListProjects<TData = Awaited<ReturnType<typeof listProjects>>
  * @summary List projects
  */
 export function useListProjects<TData = Awaited<ReturnType<typeof listProjects>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
- params: ListProjectsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProjects>>, TError, TData>>, fetch?: RequestInit}
+ params: ListProjectsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProjects>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listProjects>>, TError> } {
 
@@ -441,9 +441,9 @@ export const getCreateProjectUrl = () => {
  * Creates a project for the authenticated user.
  * @summary Create a project
  */
-export const createProject = async (createProjectBody: CreateProjectBody, options?: RequestInit): Promise<createProjectResponseSuccess> => {
+export const createProject = async (createProjectBody: CreateProjectBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<createProjectResponseSuccess> => {
 
-  const res = await fetch(getCreateProjectUrl(),
+  const res = await (fetchFn ?? fetch)(getCreateProjectUrl(),
   {
     ...options,
     method: 'POST',
@@ -476,11 +476,11 @@ export const createProject = async (createProjectBody: CreateProjectBody, option
 export const getCreateProjectMutationKey = () => ['createProject'] as const;
 
 export const getCreateProjectMutationOptions = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createProject>>, TError,CreateProjectMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createProject>>, TError,CreateProjectMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ): UseMutationOptions<Awaited<ReturnType<typeof createProject>>, TError,CreateProjectMutationVariables, TContext> => {
 
 const mutationKey = getCreateProjectMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
@@ -492,7 +492,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof createProject>>, CreateProjectMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  createProject(data,fetchOptions)
+          return  createProject(data,fetchOptions, fetcherFn)
         }
 
 
@@ -512,7 +512,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
  * @summary Create a project
  */
 export const useCreateProject = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createProject>>, TError,CreateProjectMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createProject>>, TError,CreateProjectMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof createProject>>,
         TError,
@@ -565,9 +565,9 @@ export const getDeleteProjectUrl = (id: number,) => {
  * Deletes a project owned by the authenticated user.
  * @summary Delete a project
  */
-export const deleteProject = async (id: number, options?: RequestInit): Promise<deleteProjectResponseSuccess> => {
+export const deleteProject = async (id: number, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<deleteProjectResponseSuccess> => {
 
-  const res = await fetch(getDeleteProjectUrl(id),
+  const res = await (fetchFn ?? fetch)(getDeleteProjectUrl(id),
   {
     ...options,
     method: 'DELETE'
@@ -600,11 +600,11 @@ export const deleteProject = async (id: number, options?: RequestInit): Promise<
 export const getDeleteProjectMutationKey = () => ['deleteProject'] as const;
 
 export const getDeleteProjectMutationOptions = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteProject>>, TError,DeleteProjectMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteProject>>, TError,DeleteProjectMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ): UseMutationOptions<Awaited<ReturnType<typeof deleteProject>>, TError,DeleteProjectMutationVariables, TContext> => {
 
 const mutationKey = getDeleteProjectMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
@@ -616,7 +616,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteProject>>, DeleteProjectMutationVariables> = (props) => {
           const {id} = props ?? {};
 
-          return  deleteProject(id,fetchOptions)
+          return  deleteProject(id,fetchOptions, fetcherFn)
         }
 
 
@@ -636,7 +636,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
  * @summary Delete a project
  */
 export const useDeleteProject = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteProject>>, TError,DeleteProjectMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteProject>>, TError,DeleteProjectMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof deleteProject>>,
         TError,

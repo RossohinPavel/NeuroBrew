@@ -118,9 +118,9 @@ export const getLookupFileUrl = (params: LookupFileParams,) => {
  * Looks up a file by username, project name and file name query parameters.
  * @summary Look up a file
  */
-export const lookupFile = async (params: LookupFileParams, options?: RequestInit): Promise<lookupFileResponseSuccess> => {
+export const lookupFile = async (params: LookupFileParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<lookupFileResponseSuccess> => {
 
-  const res = await fetch(getLookupFileUrl(params),
+  const res = await (fetchFn ?? fetch)(getLookupFileUrl(params),
   {
     ...options,
     method: 'GET'
@@ -158,16 +158,16 @@ export const getLookupFileQueryKey = (params?: LookupFileParams,) => {
     }
 
 
-export const getLookupFileQueryOptions = <TData = Awaited<ReturnType<typeof lookupFile>>, TError = globalThis.Error & { info?: Def0; status?: number }>(params: LookupFileParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupFile>>, TError, TData>>, fetch?: RequestInit}
+export const getLookupFileQueryOptions = <TData = Awaited<ReturnType<typeof lookupFile>>, TError = globalThis.Error & { info?: Def0; status?: number }>(params: LookupFileParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupFile>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getLookupFileQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof lookupFile>>> = ({ signal }) => lookupFile(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof lookupFile>>> = ({ signal }) => lookupFile(params, { signal, ...fetchOptions }, fetcherFn);
 
 
 
@@ -191,7 +191,7 @@ export function useLookupFile<TData = Awaited<ReturnType<typeof lookupFile>>, TE
           TError,
           Awaited<ReturnType<typeof lookupFile>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof lookupFile>>, TError> }
 /**
@@ -205,7 +205,7 @@ export function useLookupFile<TData = Awaited<ReturnType<typeof lookupFile>>, TE
           TError,
           Awaited<ReturnType<typeof lookupFile>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof lookupFile>>, TError> }
 /**
@@ -213,7 +213,7 @@ export function useLookupFile<TData = Awaited<ReturnType<typeof lookupFile>>, TE
  * @summary Look up a file
  */
 export function useLookupFile<TData = Awaited<ReturnType<typeof lookupFile>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
- params: LookupFileParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupFile>>, TError, TData>>, fetch?: RequestInit}
+ params: LookupFileParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupFile>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof lookupFile>>, TError> }
 /**
@@ -221,7 +221,7 @@ export function useLookupFile<TData = Awaited<ReturnType<typeof lookupFile>>, TE
  * @summary Look up a file
  */
 export function useLookupFile<TData = Awaited<ReturnType<typeof lookupFile>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
- params: LookupFileParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupFile>>, TError, TData>>, fetch?: RequestInit}
+ params: LookupFileParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupFile>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof lookupFile>>, TError> } {
 
@@ -278,9 +278,9 @@ export const getListFilesUrl = (params: ListFilesParams,) => {
  * Lists files in a project by username and project name query parameters.
  * @summary List files
  */
-export const listFiles = async (params: ListFilesParams, options?: RequestInit): Promise<listFilesResponseSuccess> => {
+export const listFiles = async (params: ListFilesParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<listFilesResponseSuccess> => {
 
-  const res = await fetch(getListFilesUrl(params),
+  const res = await (fetchFn ?? fetch)(getListFilesUrl(params),
   {
     ...options,
     method: 'GET'
@@ -318,16 +318,16 @@ export const getListFilesQueryKey = (params?: ListFilesParams,) => {
     }
 
 
-export const getListFilesQueryOptions = <TData = Awaited<ReturnType<typeof listFiles>>, TError = globalThis.Error & { info?: Def0; status?: number }>(params: ListFilesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFiles>>, TError, TData>>, fetch?: RequestInit}
+export const getListFilesQueryOptions = <TData = Awaited<ReturnType<typeof listFiles>>, TError = globalThis.Error & { info?: Def0; status?: number }>(params: ListFilesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFiles>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getListFilesQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof listFiles>>> = ({ signal }) => listFiles(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listFiles>>> = ({ signal }) => listFiles(params, { signal, ...fetchOptions }, fetcherFn);
 
 
 
@@ -351,7 +351,7 @@ export function useListFiles<TData = Awaited<ReturnType<typeof listFiles>>, TErr
           TError,
           Awaited<ReturnType<typeof listFiles>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listFiles>>, TError> }
 /**
@@ -365,7 +365,7 @@ export function useListFiles<TData = Awaited<ReturnType<typeof listFiles>>, TErr
           TError,
           Awaited<ReturnType<typeof listFiles>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listFiles>>, TError> }
 /**
@@ -373,7 +373,7 @@ export function useListFiles<TData = Awaited<ReturnType<typeof listFiles>>, TErr
  * @summary List files
  */
 export function useListFiles<TData = Awaited<ReturnType<typeof listFiles>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
- params: ListFilesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFiles>>, TError, TData>>, fetch?: RequestInit}
+ params: ListFilesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFiles>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listFiles>>, TError> }
 /**
@@ -381,7 +381,7 @@ export function useListFiles<TData = Awaited<ReturnType<typeof listFiles>>, TErr
  * @summary List files
  */
 export function useListFiles<TData = Awaited<ReturnType<typeof listFiles>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
- params: ListFilesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFiles>>, TError, TData>>, fetch?: RequestInit}
+ params: ListFilesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFiles>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listFiles>>, TError> } {
 
@@ -446,9 +446,9 @@ export const getCreateFileUrl = () => {
  * Creates a file in a project owned by the authenticated user.
  * @summary Create a file
  */
-export const createFile = async (createFileBody: CreateFileBody, options?: RequestInit): Promise<createFileResponseSuccess> => {
+export const createFile = async (createFileBody: CreateFileBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<createFileResponseSuccess> => {
 
-  const res = await fetch(getCreateFileUrl(),
+  const res = await (fetchFn ?? fetch)(getCreateFileUrl(),
   {
     ...options,
     method: 'POST',
@@ -481,11 +481,11 @@ export const createFile = async (createFileBody: CreateFileBody, options?: Reque
 export const getCreateFileMutationKey = () => ['createFile'] as const;
 
 export const getCreateFileMutationOptions = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createFile>>, TError,CreateFileMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createFile>>, TError,CreateFileMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ): UseMutationOptions<Awaited<ReturnType<typeof createFile>>, TError,CreateFileMutationVariables, TContext> => {
 
 const mutationKey = getCreateFileMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
@@ -497,7 +497,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof createFile>>, CreateFileMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  createFile(data,fetchOptions)
+          return  createFile(data,fetchOptions, fetcherFn)
         }
 
 
@@ -517,7 +517,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
  * @summary Create a file
  */
 export const useCreateFile = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createFile>>, TError,CreateFileMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createFile>>, TError,CreateFileMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof createFile>>,
         TError,

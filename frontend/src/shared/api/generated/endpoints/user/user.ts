@@ -108,9 +108,9 @@ export const getGetUserUrl = () => {
  * Returns the authenticated user.
  * @summary Get current user
  */
-export const getUser = async ( options?: RequestInit): Promise<getUserResponseSuccess> => {
+export const getUser = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<getUserResponseSuccess> => {
 
-  const res = await fetch(getGetUserUrl(),
+  const res = await (fetchFn ?? fetch)(getGetUserUrl(),
   {
     ...options,
     method: 'GET'
@@ -148,16 +148,16 @@ export const getGetUserQueryKey = () => {
     }
 
 
-export const getGetUserQueryOptions = <TData = Awaited<ReturnType<typeof getUser>>, TError = globalThis.Error & { info?: Def0; status?: number }>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>>, fetch?: RequestInit}
+export const getGetUserQueryOptions = <TData = Awaited<ReturnType<typeof getUser>>, TError = globalThis.Error & { info?: Def0; status?: number }>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getGetUserQueryKey();
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getUser>>> = ({ signal }) => getUser({ signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getUser>>> = ({ signal }) => getUser({ signal, ...fetchOptions }, fetcherFn);
 
 
 
@@ -181,7 +181,7 @@ export function useGetUser<TData = Awaited<ReturnType<typeof getUser>>, TError =
           TError,
           Awaited<ReturnType<typeof getUser>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getUser>>, TError> }
 /**
@@ -195,7 +195,7 @@ export function useGetUser<TData = Awaited<ReturnType<typeof getUser>>, TError =
           TError,
           Awaited<ReturnType<typeof getUser>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getUser>>, TError> }
 /**
@@ -203,7 +203,7 @@ export function useGetUser<TData = Awaited<ReturnType<typeof getUser>>, TError =
  * @summary Get current user
  */
 export function useGetUser<TData = Awaited<ReturnType<typeof getUser>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>>, fetch?: RequestInit}
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getUser>>, TError> }
 /**
@@ -211,7 +211,7 @@ export function useGetUser<TData = Awaited<ReturnType<typeof getUser>>, TError =
  * @summary Get current user
  */
 export function useGetUser<TData = Awaited<ReturnType<typeof getUser>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>>, fetch?: RequestInit}
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getUser>>, TError> } {
 
@@ -266,9 +266,9 @@ export const getDeleteUserUrl = () => {
  * Deletes the authenticated user.
  * @summary Delete current user
  */
-export const deleteUser = async ( options?: RequestInit): Promise<deleteUserResponseSuccess> => {
+export const deleteUser = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<deleteUserResponseSuccess> => {
 
-  const res = await fetch(getDeleteUserUrl(),
+  const res = await (fetchFn ?? fetch)(getDeleteUserUrl(),
   {
     ...options,
     method: 'DELETE'
@@ -301,11 +301,11 @@ export const deleteUser = async ( options?: RequestInit): Promise<deleteUserResp
 export const getDeleteUserMutationKey = () => ['deleteUser'] as const;
 
 export const getDeleteUserMutationOptions = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteUser>>, TError,void, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteUser>>, TError,void, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ): UseMutationOptions<Awaited<ReturnType<typeof deleteUser>>, TError,void, TContext> => {
 
 const mutationKey = getDeleteUserMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
@@ -317,7 +317,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteUser>>, void> = () => {
 
 
-          return  deleteUser(fetchOptions)
+          return  deleteUser(fetchOptions, fetcherFn)
         }
 
 
@@ -337,7 +337,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
  * @summary Delete current user
  */
 export const useDeleteUser = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteUser>>, TError,void, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteUser>>, TError,void, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof deleteUser>>,
         TError,
@@ -390,9 +390,9 @@ export const getChangeUsernameUrl = () => {
  * Changes the authenticated user's username.
  * @summary Change current user's username
  */
-export const changeUsername = async (changeUsernameBody: ChangeUsernameBody, options?: RequestInit): Promise<changeUsernameResponseSuccess> => {
+export const changeUsername = async (changeUsernameBody: ChangeUsernameBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<changeUsernameResponseSuccess> => {
 
-  const res = await fetch(getChangeUsernameUrl(),
+  const res = await (fetchFn ?? fetch)(getChangeUsernameUrl(),
   {
     ...options,
     method: 'PUT',
@@ -425,11 +425,11 @@ export const changeUsername = async (changeUsernameBody: ChangeUsernameBody, opt
 export const getChangeUsernameMutationKey = () => ['changeUsername'] as const;
 
 export const getChangeUsernameMutationOptions = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changeUsername>>, TError,ChangeUsernameMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changeUsername>>, TError,ChangeUsernameMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ): UseMutationOptions<Awaited<ReturnType<typeof changeUsername>>, TError,ChangeUsernameMutationVariables, TContext> => {
 
 const mutationKey = getChangeUsernameMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
@@ -441,7 +441,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof changeUsername>>, ChangeUsernameMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  changeUsername(data,fetchOptions)
+          return  changeUsername(data,fetchOptions, fetcherFn)
         }
 
 
@@ -461,7 +461,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
  * @summary Change current user's username
  */
 export const useChangeUsername = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changeUsername>>, TError,ChangeUsernameMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changeUsername>>, TError,ChangeUsernameMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof changeUsername>>,
         TError,
@@ -514,9 +514,9 @@ export const getChangeEmailUrl = () => {
  * Changes the authenticated user's email.
  * @summary Change current user's email
  */
-export const changeEmail = async (changeEmailBody: ChangeEmailBody, options?: RequestInit): Promise<changeEmailResponseSuccess> => {
+export const changeEmail = async (changeEmailBody: ChangeEmailBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<changeEmailResponseSuccess> => {
 
-  const res = await fetch(getChangeEmailUrl(),
+  const res = await (fetchFn ?? fetch)(getChangeEmailUrl(),
   {
     ...options,
     method: 'PUT',
@@ -549,11 +549,11 @@ export const changeEmail = async (changeEmailBody: ChangeEmailBody, options?: Re
 export const getChangeEmailMutationKey = () => ['changeEmail'] as const;
 
 export const getChangeEmailMutationOptions = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changeEmail>>, TError,ChangeEmailMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changeEmail>>, TError,ChangeEmailMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ): UseMutationOptions<Awaited<ReturnType<typeof changeEmail>>, TError,ChangeEmailMutationVariables, TContext> => {
 
 const mutationKey = getChangeEmailMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
@@ -565,7 +565,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof changeEmail>>, ChangeEmailMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  changeEmail(data,fetchOptions)
+          return  changeEmail(data,fetchOptions, fetcherFn)
         }
 
 
@@ -585,7 +585,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
  * @summary Change current user's email
  */
 export const useChangeEmail = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changeEmail>>, TError,ChangeEmailMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changeEmail>>, TError,ChangeEmailMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof changeEmail>>,
         TError,
@@ -633,9 +633,9 @@ export const getChangePasswordUrl = () => {
  * Changes the authenticated user's password.
  * @summary Change current user's password
  */
-export const changePassword = async (changePasswordBody: ChangePasswordBody, options?: RequestInit): Promise<changePasswordResponseSuccess> => {
+export const changePassword = async (changePasswordBody: ChangePasswordBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<changePasswordResponseSuccess> => {
 
-  const res = await fetch(getChangePasswordUrl(),
+  const res = await (fetchFn ?? fetch)(getChangePasswordUrl(),
   {
     ...options,
     method: 'PUT',
@@ -668,11 +668,11 @@ export const changePassword = async (changePasswordBody: ChangePasswordBody, opt
 export const getChangePasswordMutationKey = () => ['changePassword'] as const;
 
 export const getChangePasswordMutationOptions = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changePassword>>, TError,ChangePasswordMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changePassword>>, TError,ChangePasswordMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ): UseMutationOptions<Awaited<ReturnType<typeof changePassword>>, TError,ChangePasswordMutationVariables, TContext> => {
 
 const mutationKey = getChangePasswordMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
@@ -684,7 +684,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof changePassword>>, ChangePasswordMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  changePassword(data,fetchOptions)
+          return  changePassword(data,fetchOptions, fetcherFn)
         }
 
 
@@ -704,7 +704,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
  * @summary Change current user's password
  */
 export const useChangePassword = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changePassword>>, TError,ChangePasswordMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changePassword>>, TError,ChangePasswordMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof changePassword>>,
         TError,
@@ -767,11 +767,11 @@ export const getPutAvatarUrl = () => {
  * Uploads one PNG, JPEG or WebP avatar via multipart (up to 1 MiB).
  * @summary Update current user's avatar
  */
-export const putAvatar = async (putAvatarBody: PutAvatarBody, options?: RequestInit): Promise<putAvatarResponseSuccess> => {
+export const putAvatar = async (putAvatarBody: PutAvatarBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<putAvatarResponseSuccess> => {
     const formData = new FormData();
 formData.append(`file`, putAvatarBody.file);
 
-  const res = await fetch(getPutAvatarUrl(),
+  const res = await (fetchFn ?? fetch)(getPutAvatarUrl(),
   {
     ...options,
     method: 'PUT'
@@ -804,11 +804,11 @@ formData.append(`file`, putAvatarBody.file);
 export const getPutAvatarMutationKey = () => ['putAvatar'] as const;
 
 export const getPutAvatarMutationOptions = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putAvatar>>, TError,PutAvatarMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putAvatar>>, TError,PutAvatarMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ): UseMutationOptions<Awaited<ReturnType<typeof putAvatar>>, TError,PutAvatarMutationVariables, TContext> => {
 
 const mutationKey = getPutAvatarMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
@@ -820,7 +820,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof putAvatar>>, PutAvatarMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  putAvatar(data,fetchOptions)
+          return  putAvatar(data,fetchOptions, fetcherFn)
         }
 
 
@@ -840,7 +840,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
  * @summary Update current user's avatar
  */
 export const usePutAvatar = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putAvatar>>, TError,PutAvatarMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putAvatar>>, TError,PutAvatarMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof putAvatar>>,
         TError,
@@ -888,9 +888,9 @@ export const getDeleteAvatarUrl = () => {
  * Clears the avatar image for the authenticated user.
  * @summary Delete current user's avatar
  */
-export const deleteAvatar = async ( options?: RequestInit): Promise<deleteAvatarResponseSuccess> => {
+export const deleteAvatar = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<deleteAvatarResponseSuccess> => {
 
-  const res = await fetch(getDeleteAvatarUrl(),
+  const res = await (fetchFn ?? fetch)(getDeleteAvatarUrl(),
   {
     ...options,
     method: 'DELETE'
@@ -923,11 +923,11 @@ export const deleteAvatar = async ( options?: RequestInit): Promise<deleteAvatar
 export const getDeleteAvatarMutationKey = () => ['deleteAvatar'] as const;
 
 export const getDeleteAvatarMutationOptions = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteAvatar>>, TError,void, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteAvatar>>, TError,void, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ): UseMutationOptions<Awaited<ReturnType<typeof deleteAvatar>>, TError,void, TContext> => {
 
 const mutationKey = getDeleteAvatarMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
@@ -939,7 +939,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteAvatar>>, void> = () => {
 
 
-          return  deleteAvatar(fetchOptions)
+          return  deleteAvatar(fetchOptions, fetcherFn)
         }
 
 
@@ -959,7 +959,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
  * @summary Delete current user's avatar
  */
 export const useDeleteAvatar = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteAvatar>>, TError,void, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteAvatar>>, TError,void, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof deleteAvatar>>,
         TError,
@@ -1007,9 +1007,9 @@ export const getGetProfileUrl = () => {
  * Returns the profile of the authenticated user.
  * @summary Get current user's profile
  */
-export const getProfile = async ( options?: RequestInit): Promise<getProfileResponseSuccess> => {
+export const getProfile = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<getProfileResponseSuccess> => {
 
-  const res = await fetch(getGetProfileUrl(),
+  const res = await (fetchFn ?? fetch)(getGetProfileUrl(),
   {
     ...options,
     method: 'GET'
@@ -1047,16 +1047,16 @@ export const getGetProfileQueryKey = () => {
     }
 
 
-export const getGetProfileQueryOptions = <TData = Awaited<ReturnType<typeof getProfile>>, TError = globalThis.Error & { info?: Def0; status?: number }>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProfile>>, TError, TData>>, fetch?: RequestInit}
+export const getGetProfileQueryOptions = <TData = Awaited<ReturnType<typeof getProfile>>, TError = globalThis.Error & { info?: Def0; status?: number }>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProfile>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getGetProfileQueryKey();
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getProfile>>> = ({ signal }) => getProfile({ signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getProfile>>> = ({ signal }) => getProfile({ signal, ...fetchOptions }, fetcherFn);
 
 
 
@@ -1080,7 +1080,7 @@ export function useGetProfile<TData = Awaited<ReturnType<typeof getProfile>>, TE
           TError,
           Awaited<ReturnType<typeof getProfile>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getProfile>>, TError> }
 /**
@@ -1094,7 +1094,7 @@ export function useGetProfile<TData = Awaited<ReturnType<typeof getProfile>>, TE
           TError,
           Awaited<ReturnType<typeof getProfile>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getProfile>>, TError> }
 /**
@@ -1102,7 +1102,7 @@ export function useGetProfile<TData = Awaited<ReturnType<typeof getProfile>>, TE
  * @summary Get current user's profile
  */
 export function useGetProfile<TData = Awaited<ReturnType<typeof getProfile>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProfile>>, TError, TData>>, fetch?: RequestInit}
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProfile>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getProfile>>, TError> }
 /**
@@ -1110,7 +1110,7 @@ export function useGetProfile<TData = Awaited<ReturnType<typeof getProfile>>, TE
  * @summary Get current user's profile
  */
 export function useGetProfile<TData = Awaited<ReturnType<typeof getProfile>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProfile>>, TError, TData>>, fetch?: RequestInit}
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProfile>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getProfile>>, TError> } {
 
@@ -1170,9 +1170,9 @@ export const getPatchProfileUrl = () => {
  * Updates the profile of the authenticated user.
  * @summary Update current user's profile
  */
-export const patchProfile = async (patchProfileBody: PatchProfileBody, options?: RequestInit): Promise<patchProfileResponseSuccess> => {
+export const patchProfile = async (patchProfileBody: PatchProfileBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<patchProfileResponseSuccess> => {
 
-  const res = await fetch(getPatchProfileUrl(),
+  const res = await (fetchFn ?? fetch)(getPatchProfileUrl(),
   {
     ...options,
     method: 'PATCH',
@@ -1205,11 +1205,11 @@ export const patchProfile = async (patchProfileBody: PatchProfileBody, options?:
 export const getPatchProfileMutationKey = () => ['patchProfile'] as const;
 
 export const getPatchProfileMutationOptions = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchProfile>>, TError,PatchProfileMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchProfile>>, TError,PatchProfileMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ): UseMutationOptions<Awaited<ReturnType<typeof patchProfile>>, TError,PatchProfileMutationVariables, TContext> => {
 
 const mutationKey = getPatchProfileMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
@@ -1221,7 +1221,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof patchProfile>>, PatchProfileMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  patchProfile(data,fetchOptions)
+          return  patchProfile(data,fetchOptions, fetcherFn)
         }
 
 
@@ -1241,7 +1241,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
  * @summary Update current user's profile
  */
 export const usePatchProfile = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchProfile>>, TError,PatchProfileMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchProfile>>, TError,PatchProfileMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof patchProfile>>,
         TError,

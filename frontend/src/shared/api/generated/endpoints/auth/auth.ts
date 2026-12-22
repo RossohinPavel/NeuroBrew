@@ -81,9 +81,9 @@ export const getWebRegisterUrl = () => {
  * Creates a new user account and starts a session.
  * @summary Register a user
  */
-export const webRegister = async (webRegisterBody: WebRegisterBody, options?: RequestInit): Promise<webRegisterResponseSuccess> => {
+export const webRegister = async (webRegisterBody: WebRegisterBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<webRegisterResponseSuccess> => {
 
-  const res = await fetch(getWebRegisterUrl(),
+  const res = await (fetchFn ?? fetch)(getWebRegisterUrl(),
   {
     ...options,
     method: 'POST',
@@ -116,11 +116,11 @@ export const webRegister = async (webRegisterBody: WebRegisterBody, options?: Re
 export const getWebRegisterMutationKey = () => ['webRegister'] as const;
 
 export const getWebRegisterMutationOptions = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webRegister>>, TError,WebRegisterMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webRegister>>, TError,WebRegisterMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ): UseMutationOptions<Awaited<ReturnType<typeof webRegister>>, TError,WebRegisterMutationVariables, TContext> => {
 
 const mutationKey = getWebRegisterMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
@@ -132,7 +132,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof webRegister>>, WebRegisterMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  webRegister(data,fetchOptions)
+          return  webRegister(data,fetchOptions, fetcherFn)
         }
 
 
@@ -152,7 +152,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
  * @summary Register a user
  */
 export const useWebRegister = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webRegister>>, TError,WebRegisterMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webRegister>>, TError,WebRegisterMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof webRegister>>,
         TError,
@@ -195,9 +195,9 @@ export const getWebLoginUrl = () => {
  * Authenticates a user and starts a new session.
  * @summary Log in a user
  */
-export const webLogin = async (webLoginBody: WebLoginBody, options?: RequestInit): Promise<webLoginResponseSuccess> => {
+export const webLogin = async (webLoginBody: WebLoginBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<webLoginResponseSuccess> => {
 
-  const res = await fetch(getWebLoginUrl(),
+  const res = await (fetchFn ?? fetch)(getWebLoginUrl(),
   {
     ...options,
     method: 'POST',
@@ -230,11 +230,11 @@ export const webLogin = async (webLoginBody: WebLoginBody, options?: RequestInit
 export const getWebLoginMutationKey = () => ['webLogin'] as const;
 
 export const getWebLoginMutationOptions = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webLogin>>, TError,WebLoginMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webLogin>>, TError,WebLoginMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ): UseMutationOptions<Awaited<ReturnType<typeof webLogin>>, TError,WebLoginMutationVariables, TContext> => {
 
 const mutationKey = getWebLoginMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
@@ -246,7 +246,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof webLogin>>, WebLoginMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  webLogin(data,fetchOptions)
+          return  webLogin(data,fetchOptions, fetcherFn)
         }
 
 
@@ -266,7 +266,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
  * @summary Log in a user
  */
 export const useWebLogin = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webLogin>>, TError,WebLoginMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webLogin>>, TError,WebLoginMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof webLogin>>,
         TError,
@@ -309,9 +309,9 @@ export const getWebLogoutUrl = () => {
  * Revokes the current authentication session and clears the refresh token cookie.
  * @summary Log out current session
  */
-export const webLogout = async ( options?: RequestInit): Promise<webLogoutResponseSuccess> => {
+export const webLogout = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<webLogoutResponseSuccess> => {
 
-  const res = await fetch(getWebLogoutUrl(),
+  const res = await (fetchFn ?? fetch)(getWebLogoutUrl(),
   {
     ...options,
     method: 'POST'
@@ -344,11 +344,11 @@ export const webLogout = async ( options?: RequestInit): Promise<webLogoutRespon
 export const getWebLogoutMutationKey = () => ['webLogout'] as const;
 
 export const getWebLogoutMutationOptions = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webLogout>>, TError,void, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webLogout>>, TError,void, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ): UseMutationOptions<Awaited<ReturnType<typeof webLogout>>, TError,void, TContext> => {
 
 const mutationKey = getWebLogoutMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
@@ -360,7 +360,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof webLogout>>, void> = () => {
 
 
-          return  webLogout(fetchOptions)
+          return  webLogout(fetchOptions, fetcherFn)
         }
 
 
@@ -380,7 +380,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
  * @summary Log out current session
  */
 export const useWebLogout = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webLogout>>, TError,void, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webLogout>>, TError,void, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof webLogout>>,
         TError,
@@ -428,9 +428,9 @@ export const getWebRefreshUrl = () => {
  * Renews authentication for the current session.
  * @summary Refresh authentication
  */
-export const webRefresh = async ( options?: RequestInit): Promise<webRefreshResponseSuccess> => {
+export const webRefresh = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<webRefreshResponseSuccess> => {
 
-  const res = await fetch(getWebRefreshUrl(),
+  const res = await (fetchFn ?? fetch)(getWebRefreshUrl(),
   {
     ...options,
     method: 'POST'
@@ -463,11 +463,11 @@ export const webRefresh = async ( options?: RequestInit): Promise<webRefreshResp
 export const getWebRefreshMutationKey = () => ['webRefresh'] as const;
 
 export const getWebRefreshMutationOptions = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webRefresh>>, TError,void, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webRefresh>>, TError,void, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ): UseMutationOptions<Awaited<ReturnType<typeof webRefresh>>, TError,void, TContext> => {
 
 const mutationKey = getWebRefreshMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
@@ -479,7 +479,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof webRefresh>>, void> = () => {
 
 
-          return  webRefresh(fetchOptions)
+          return  webRefresh(fetchOptions, fetcherFn)
         }
 
 
@@ -499,7 +499,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
  * @summary Refresh authentication
  */
 export const useWebRefresh = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webRefresh>>, TError,void, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webRefresh>>, TError,void, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof webRefresh>>,
         TError,

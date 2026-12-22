@@ -16,7 +16,10 @@ export default defineConfig({
       clean: true,
       tagsSplitDeduplication: true,
       override: {
-        fetch: { forceSuccessResponse: true },
+        fetch: {
+          forceSuccessResponse: true,
+          useRuntimeFetcher: true,
+        },
       },
     },
   },

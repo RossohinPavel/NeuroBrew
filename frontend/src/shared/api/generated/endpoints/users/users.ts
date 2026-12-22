@@ -90,9 +90,9 @@ export const getLookupUserUrl = (params: LookupUserParams,) => {
  * Looks up a public user by the username query parameter.
  * @summary Look up a public user
  */
-export const lookupUser = async (params: LookupUserParams, options?: RequestInit): Promise<lookupUserResponseSuccess> => {
+export const lookupUser = async (params: LookupUserParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<lookupUserResponseSuccess> => {
 
-  const res = await fetch(getLookupUserUrl(params),
+  const res = await (fetchFn ?? fetch)(getLookupUserUrl(params),
   {
     ...options,
     method: 'GET'
@@ -130,16 +130,16 @@ export const getLookupUserQueryKey = (params?: LookupUserParams,) => {
     }
 
 
-export const getLookupUserQueryOptions = <TData = Awaited<ReturnType<typeof lookupUser>>, TError = globalThis.Error & { info?: Def0; status?: number }>(params: LookupUserParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupUser>>, TError, TData>>, fetch?: RequestInit}
+export const getLookupUserQueryOptions = <TData = Awaited<ReturnType<typeof lookupUser>>, TError = globalThis.Error & { info?: Def0; status?: number }>(params: LookupUserParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupUser>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getLookupUserQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof lookupUser>>> = ({ signal }) => lookupUser(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof lookupUser>>> = ({ signal }) => lookupUser(params, { signal, ...fetchOptions }, fetcherFn);
 
 
 
@@ -163,7 +163,7 @@ export function useLookupUser<TData = Awaited<ReturnType<typeof lookupUser>>, TE
           TError,
           Awaited<ReturnType<typeof lookupUser>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof lookupUser>>, TError> }
 /**
@@ -177,7 +177,7 @@ export function useLookupUser<TData = Awaited<ReturnType<typeof lookupUser>>, TE
           TError,
           Awaited<ReturnType<typeof lookupUser>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof lookupUser>>, TError> }
 /**
@@ -185,7 +185,7 @@ export function useLookupUser<TData = Awaited<ReturnType<typeof lookupUser>>, TE
  * @summary Look up a public user
  */
 export function useLookupUser<TData = Awaited<ReturnType<typeof lookupUser>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
- params: LookupUserParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupUser>>, TError, TData>>, fetch?: RequestInit}
+ params: LookupUserParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupUser>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof lookupUser>>, TError> }
 /**
@@ -193,7 +193,7 @@ export function useLookupUser<TData = Awaited<ReturnType<typeof lookupUser>>, TE
  * @summary Look up a public user
  */
 export function useLookupUser<TData = Awaited<ReturnType<typeof lookupUser>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
- params: LookupUserParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupUser>>, TError, TData>>, fetch?: RequestInit}
+ params: LookupUserParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lookupUser>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof lookupUser>>, TError> } {
 

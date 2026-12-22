@@ -1,4 +1,8 @@
 import { Inter } from "next/font/google";
+import { cookies } from "next/headers";
+import { Suspense } from "react";
+import { AuthProvider, SESSION_HINT_COOKIE } from "@/entities/auth";
+import { QueryProvider } from "@/shared/api/query-provider";
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -13,13 +17,21 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: LayoutProps<"/">) {
+  const hasSessionPromise = cookies().then((store) => store.has(SESSION_HINT_COOKIE));
+
   return (
     <html
       lang="ru"
       className={`dark font-sans ${inter.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
-        {children}
+        <QueryProvider>
+          <Suspense fallback={null}>
+            <AuthProvider hasSessionPromise={hasSessionPromise}>
+              {children}
+            </AuthProvider>
+          </Suspense>
+        </QueryProvider>
       </body>
     </html>
   );

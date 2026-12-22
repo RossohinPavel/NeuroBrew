@@ -98,9 +98,9 @@ export const getListChangelogUrl = () => {
  * Returns the application changelog.
  * @summary List changelog entries
  */
-export const listChangelog = async ( options?: RequestInit): Promise<listChangelogResponseSuccess> => {
+export const listChangelog = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<listChangelogResponseSuccess> => {
 
-  const res = await fetch(getListChangelogUrl(),
+  const res = await (fetchFn ?? fetch)(getListChangelogUrl(),
   {
     ...options,
     method: 'GET'
@@ -138,16 +138,16 @@ export const getListChangelogQueryKey = () => {
     }
 
 
-export const getListChangelogQueryOptions = <TData = Awaited<ReturnType<typeof listChangelog>>, TError = globalThis.Error & { info?: Def0; status?: number }>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChangelog>>, TError, TData>>, fetch?: RequestInit}
+export const getListChangelogQueryOptions = <TData = Awaited<ReturnType<typeof listChangelog>>, TError = globalThis.Error & { info?: Def0; status?: number }>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChangelog>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getListChangelogQueryKey();
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof listChangelog>>> = ({ signal }) => listChangelog({ signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listChangelog>>> = ({ signal }) => listChangelog({ signal, ...fetchOptions }, fetcherFn);
 
 
 
@@ -171,7 +171,7 @@ export function useListChangelog<TData = Awaited<ReturnType<typeof listChangelog
           TError,
           Awaited<ReturnType<typeof listChangelog>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listChangelog>>, TError> }
 /**
@@ -185,7 +185,7 @@ export function useListChangelog<TData = Awaited<ReturnType<typeof listChangelog
           TError,
           Awaited<ReturnType<typeof listChangelog>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listChangelog>>, TError> }
 /**
@@ -193,7 +193,7 @@ export function useListChangelog<TData = Awaited<ReturnType<typeof listChangelog
  * @summary List changelog entries
  */
 export function useListChangelog<TData = Awaited<ReturnType<typeof listChangelog>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChangelog>>, TError, TData>>, fetch?: RequestInit}
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChangelog>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listChangelog>>, TError> }
 /**
@@ -201,7 +201,7 @@ export function useListChangelog<TData = Awaited<ReturnType<typeof listChangelog
  * @summary List changelog entries
  */
 export function useListChangelog<TData = Awaited<ReturnType<typeof listChangelog>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChangelog>>, TError, TData>>, fetch?: RequestInit}
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChangelog>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listChangelog>>, TError> } {
 
@@ -251,9 +251,9 @@ export const getCreateChangelogUrl = () => {
  * Creates an application changelog entry.
  * @summary Create a changelog entry
  */
-export const createChangelog = async (createChangelogBody: CreateChangelogBody, options?: RequestInit): Promise<createChangelogResponseSuccess> => {
+export const createChangelog = async (createChangelogBody: CreateChangelogBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<createChangelogResponseSuccess> => {
 
-  const res = await fetch(getCreateChangelogUrl(),
+  const res = await (fetchFn ?? fetch)(getCreateChangelogUrl(),
   {
     ...options,
     method: 'POST',
@@ -286,11 +286,11 @@ export const createChangelog = async (createChangelogBody: CreateChangelogBody, 
 export const getCreateChangelogMutationKey = () => ['createChangelog'] as const;
 
 export const getCreateChangelogMutationOptions = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createChangelog>>, TError,CreateChangelogMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createChangelog>>, TError,CreateChangelogMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
 ): UseMutationOptions<Awaited<ReturnType<typeof createChangelog>>, TError,CreateChangelogMutationVariables, TContext> => {
 
 const mutationKey = getCreateChangelogMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
@@ -302,7 +302,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof createChangelog>>, CreateChangelogMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  createChangelog(data,fetchOptions)
+          return  createChangelog(data,fetchOptions, fetcherFn)
         }
 
 
@@ -322,7 +322,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
  * @summary Create a changelog entry
  */
 export const useCreateChangelog = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createChangelog>>, TError,CreateChangelogMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createChangelog>>, TError,CreateChangelogMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof createChangelog>>,
         TError,
