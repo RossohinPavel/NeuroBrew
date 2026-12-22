@@ -37,6 +37,7 @@ export function LoginForm() {
   });
 
   const { mutate: login, isPending } = useWebLogin({
+    fetch: { credentials: "include" },
     mutation: {
       onSuccess(token) {
         setToken(token);

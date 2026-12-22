@@ -1,6 +1,7 @@
 "use client";
 
 import { RiUser3Line } from "@remixicon/react";
+import { cn } from "cn";
 import Link from "next/link";
 import { useState } from "react";
 import { useAuthFetch } from "@/entities/auth";
@@ -20,7 +21,7 @@ import { buildUriPath } from "@/shared/utils";
 
 
 /** Отображает навигацию для авторизованного пользователя. */
-export function AuthenticatedNavigation() {
+export function AuthenticatedNavigation({ className }: { className?: string }) {
   const fetcher = useAuthFetch();
   const { data: user } = useGetUser({
     fetcher,
@@ -33,10 +34,14 @@ export function AuthenticatedNavigation() {
 
   if (user === undefined) {
     return (
-      <RiUser3Line
-        className="size-8 p-2"
-        aria-hidden="true"
-      />
+      <div className={cn("flex items-center", className)}>
+        <Avatar className="items-center justify-center bg-muted text-muted-foreground">
+          <RiUser3Line
+            className="size-4"
+            aria-hidden="true"
+          />
+        </Avatar>
+      </div>
     );
   }
 
@@ -47,6 +52,7 @@ export function AuthenticatedNavigation() {
     <NavigationMenu
       align="end"
       aria-label="Основная навигация"
+      className={cn("max-w-none flex-none", className)}
       value={value}
       onValueChange={(nextValue, eventDetails) => {
         if (eventDetails.reason === "trigger-hover") {
@@ -56,8 +62,11 @@ export function AuthenticatedNavigation() {
         setValue(nextValue as string | null);
       }}
     >
-      <NavigationMenuList>
-        <NavigationMenuItem value="user-menu">
+      <NavigationMenuList className="flex-none">
+        <NavigationMenuItem
+          className="flex"
+          value="user-menu"
+        >
           <NavigationMenuTrigger
             className="size-8 rounded-full p-0 [&>svg]:hidden"
             render={
@@ -69,7 +78,7 @@ export function AuthenticatedNavigation() {
               />
             }
           >
-            <Avatar>
+            <Avatar className="overflow-hidden">
               {avatar && (
                 <AvatarImage
                   className="absolute inset-0"

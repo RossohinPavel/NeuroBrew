@@ -1,15 +1,20 @@
 "use client";
 
+import { cn } from "cn";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { buttonVariants } from "@/shared/shadcn/ui/button";
 
 
 /** Отображает навигацию для неавторизованного пользователя. */
-export function UnauthenticatedNavigation() {
+export function UnauthenticatedNavigation({ className }: { className?: string }) {
   const pathname = usePathname();
+
   return (
-    <nav className="flex gap-1" aria-label="Основная навигация">
+    <nav
+      className={cn("flex gap-1", className)}
+      aria-label="Основная навигация"
+    >
       <Link
         href="/app/login"
         className={buttonVariants({ variant: "secondary", size: "lg" })}
