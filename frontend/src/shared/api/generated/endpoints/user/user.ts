@@ -74,28 +74,6 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type getUserResponse200 = {
-  data: GetUser200
-  status: 200
-}
-
-export type getUserResponse401 = {
-  data: Def0
-  status: 401
-}
-
-export type getUserResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type getUserResponseSuccess = (getUserResponse200) & {
-  headers: Headers;
-};
-export type getUserResponseError = (getUserResponse401 | getUserResponse500) & {
-  headers: Headers;
-};
-
 export const getGetUserUrl = () => {
 
 
@@ -108,7 +86,7 @@ export const getGetUserUrl = () => {
  * Returns the authenticated user.
  * @summary Get current user
  */
-export const getUser = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<getUserResponseSuccess> => {
+export const getUser = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<GetUser200> => {
 
   const res = await (fetchFn ?? fetch)(getGetUserUrl(),
   {
@@ -123,7 +101,7 @@ export const getUser = async ( options?: RequestInit, fetchFn?: typeof globalThi
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: getUserResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: GetUser200, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -132,8 +110,8 @@ export const getUser = async ( options?: RequestInit, fetchFn?: typeof globalThi
     }
     throw err;
   }
-  const data: getUserResponseSuccess['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getUserResponseSuccess
+  const data: GetUser200 = body ? JSON.parse(body) : {}
+  return data
 }
 
 
@@ -227,33 +205,6 @@ export function useGetUser<TData = Awaited<ReturnType<typeof getUser>>, TError =
 
 
 
-export type deleteUserResponse204 = {
-  data: void
-  status: 204
-}
-
-export type deleteUserResponse401 = {
-  data: Def0
-  status: 401
-}
-
-export type deleteUserResponse404 = {
-  data: Def0
-  status: 404
-}
-
-export type deleteUserResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type deleteUserResponseSuccess = (deleteUserResponse204) & {
-  headers: Headers;
-};
-export type deleteUserResponseError = (deleteUserResponse401 | deleteUserResponse404 | deleteUserResponse500) & {
-  headers: Headers;
-};
-
 export const getDeleteUserUrl = () => {
 
 
@@ -266,7 +217,7 @@ export const getDeleteUserUrl = () => {
  * Deletes the authenticated user.
  * @summary Delete current user
  */
-export const deleteUser = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<deleteUserResponseSuccess> => {
+export const deleteUser = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<void> => {
 
   const res = await (fetchFn ?? fetch)(getDeleteUserUrl(),
   {
@@ -281,7 +232,7 @@ export const deleteUser = async ( options?: RequestInit, fetchFn?: typeof global
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: deleteUserResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: void, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -290,8 +241,8 @@ export const deleteUser = async ( options?: RequestInit, fetchFn?: typeof global
     }
     throw err;
   }
-  const data: deleteUserResponseSuccess['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as deleteUserResponseSuccess
+  const data: void = body ? JSON.parse(body) : undefined
+  return data
 }
 
 
@@ -346,39 +297,7 @@ export const useDeleteUser = <TError = globalThis.Error & { info?: Def0; status?
       > => {
       return useMutation(getDeleteUserMutationOptions(options), queryClient);
     }
-    export type changeUsernameResponse204 = {
-  data: void
-  status: 204
-}
-
-export type changeUsernameResponse400 = {
-  data: Def0
-  status: 400
-}
-
-export type changeUsernameResponse401 = {
-  data: Def0
-  status: 401
-}
-
-export type changeUsernameResponse409 = {
-  data: Def0
-  status: 409
-}
-
-export type changeUsernameResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type changeUsernameResponseSuccess = (changeUsernameResponse204) & {
-  headers: Headers;
-};
-export type changeUsernameResponseError = (changeUsernameResponse400 | changeUsernameResponse401 | changeUsernameResponse409 | changeUsernameResponse500) & {
-  headers: Headers;
-};
-
-export const getChangeUsernameUrl = () => {
+    export const getChangeUsernameUrl = () => {
 
 
 
@@ -390,7 +309,7 @@ export const getChangeUsernameUrl = () => {
  * Changes the authenticated user's username.
  * @summary Change current user's username
  */
-export const changeUsername = async (changeUsernameBody: ChangeUsernameBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<changeUsernameResponseSuccess> => {
+export const changeUsername = async (changeUsernameBody: ChangeUsernameBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<void> => {
 
   const res = await (fetchFn ?? fetch)(getChangeUsernameUrl(),
   {
@@ -405,7 +324,7 @@ export const changeUsername = async (changeUsernameBody: ChangeUsernameBody, opt
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: changeUsernameResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: void, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -414,8 +333,8 @@ export const changeUsername = async (changeUsernameBody: ChangeUsernameBody, opt
     }
     throw err;
   }
-  const data: changeUsernameResponseSuccess['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as changeUsernameResponseSuccess
+  const data: void = body ? JSON.parse(body) : undefined
+  return data
 }
 
 
@@ -470,39 +389,7 @@ export const useChangeUsername = <TError = globalThis.Error & { info?: Def0; sta
       > => {
       return useMutation(getChangeUsernameMutationOptions(options), queryClient);
     }
-    export type changeEmailResponse204 = {
-  data: void
-  status: 204
-}
-
-export type changeEmailResponse400 = {
-  data: Def0
-  status: 400
-}
-
-export type changeEmailResponse401 = {
-  data: Def0
-  status: 401
-}
-
-export type changeEmailResponse409 = {
-  data: Def0
-  status: 409
-}
-
-export type changeEmailResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type changeEmailResponseSuccess = (changeEmailResponse204) & {
-  headers: Headers;
-};
-export type changeEmailResponseError = (changeEmailResponse400 | changeEmailResponse401 | changeEmailResponse409 | changeEmailResponse500) & {
-  headers: Headers;
-};
-
-export const getChangeEmailUrl = () => {
+    export const getChangeEmailUrl = () => {
 
 
 
@@ -514,7 +401,7 @@ export const getChangeEmailUrl = () => {
  * Changes the authenticated user's email.
  * @summary Change current user's email
  */
-export const changeEmail = async (changeEmailBody: ChangeEmailBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<changeEmailResponseSuccess> => {
+export const changeEmail = async (changeEmailBody: ChangeEmailBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<void> => {
 
   const res = await (fetchFn ?? fetch)(getChangeEmailUrl(),
   {
@@ -529,7 +416,7 @@ export const changeEmail = async (changeEmailBody: ChangeEmailBody, options?: Re
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: changeEmailResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: void, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -538,8 +425,8 @@ export const changeEmail = async (changeEmailBody: ChangeEmailBody, options?: Re
     }
     throw err;
   }
-  const data: changeEmailResponseSuccess['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as changeEmailResponseSuccess
+  const data: void = body ? JSON.parse(body) : undefined
+  return data
 }
 
 
@@ -594,34 +481,7 @@ export const useChangeEmail = <TError = globalThis.Error & { info?: Def0; status
       > => {
       return useMutation(getChangeEmailMutationOptions(options), queryClient);
     }
-    export type changePasswordResponse204 = {
-  data: void
-  status: 204
-}
-
-export type changePasswordResponse400 = {
-  data: Def0
-  status: 400
-}
-
-export type changePasswordResponse401 = {
-  data: Def0
-  status: 401
-}
-
-export type changePasswordResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type changePasswordResponseSuccess = (changePasswordResponse204) & {
-  headers: Headers;
-};
-export type changePasswordResponseError = (changePasswordResponse400 | changePasswordResponse401 | changePasswordResponse500) & {
-  headers: Headers;
-};
-
-export const getChangePasswordUrl = () => {
+    export const getChangePasswordUrl = () => {
 
 
 
@@ -633,7 +493,7 @@ export const getChangePasswordUrl = () => {
  * Changes the authenticated user's password.
  * @summary Change current user's password
  */
-export const changePassword = async (changePasswordBody: ChangePasswordBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<changePasswordResponseSuccess> => {
+export const changePassword = async (changePasswordBody: ChangePasswordBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<void> => {
 
   const res = await (fetchFn ?? fetch)(getChangePasswordUrl(),
   {
@@ -648,7 +508,7 @@ export const changePassword = async (changePasswordBody: ChangePasswordBody, opt
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: changePasswordResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: void, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -657,8 +517,8 @@ export const changePassword = async (changePasswordBody: ChangePasswordBody, opt
     }
     throw err;
   }
-  const data: changePasswordResponseSuccess['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as changePasswordResponseSuccess
+  const data: void = body ? JSON.parse(body) : undefined
+  return data
 }
 
 
@@ -713,49 +573,7 @@ export const useChangePassword = <TError = globalThis.Error & { info?: Def0; sta
       > => {
       return useMutation(getChangePasswordMutationOptions(options), queryClient);
     }
-    export type putAvatarResponse204 = {
-  data: void
-  status: 204
-}
-
-export type putAvatarResponse400 = {
-  data: Def0
-  status: 400
-}
-
-export type putAvatarResponse401 = {
-  data: Def0
-  status: 401
-}
-
-export type putAvatarResponse404 = {
-  data: Def0
-  status: 404
-}
-
-export type putAvatarResponse413 = {
-  data: Def0
-  status: 413
-}
-
-export type putAvatarResponse415 = {
-  data: Def0
-  status: 415
-}
-
-export type putAvatarResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type putAvatarResponseSuccess = (putAvatarResponse204) & {
-  headers: Headers;
-};
-export type putAvatarResponseError = (putAvatarResponse400 | putAvatarResponse401 | putAvatarResponse404 | putAvatarResponse413 | putAvatarResponse415 | putAvatarResponse500) & {
-  headers: Headers;
-};
-
-export const getPutAvatarUrl = () => {
+    export const getPutAvatarUrl = () => {
 
 
 
@@ -767,7 +585,7 @@ export const getPutAvatarUrl = () => {
  * Uploads one PNG, JPEG or WebP avatar via multipart (up to 1 MiB).
  * @summary Update current user's avatar
  */
-export const putAvatar = async (putAvatarBody: PutAvatarBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<putAvatarResponseSuccess> => {
+export const putAvatar = async (putAvatarBody: PutAvatarBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<void> => {
     const formData = new FormData();
 formData.append(`file`, putAvatarBody.file);
 
@@ -784,7 +602,7 @@ formData.append(`file`, putAvatarBody.file);
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: putAvatarResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: void, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -793,8 +611,8 @@ formData.append(`file`, putAvatarBody.file);
     }
     throw err;
   }
-  const data: putAvatarResponseSuccess['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as putAvatarResponseSuccess
+  const data: void = body ? JSON.parse(body) : undefined
+  return data
 }
 
 
@@ -849,34 +667,7 @@ export const usePutAvatar = <TError = globalThis.Error & { info?: Def0; status?:
       > => {
       return useMutation(getPutAvatarMutationOptions(options), queryClient);
     }
-    export type deleteAvatarResponse204 = {
-  data: void
-  status: 204
-}
-
-export type deleteAvatarResponse401 = {
-  data: Def0
-  status: 401
-}
-
-export type deleteAvatarResponse404 = {
-  data: Def0
-  status: 404
-}
-
-export type deleteAvatarResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type deleteAvatarResponseSuccess = (deleteAvatarResponse204) & {
-  headers: Headers;
-};
-export type deleteAvatarResponseError = (deleteAvatarResponse401 | deleteAvatarResponse404 | deleteAvatarResponse500) & {
-  headers: Headers;
-};
-
-export const getDeleteAvatarUrl = () => {
+    export const getDeleteAvatarUrl = () => {
 
 
 
@@ -888,7 +679,7 @@ export const getDeleteAvatarUrl = () => {
  * Clears the avatar image for the authenticated user.
  * @summary Delete current user's avatar
  */
-export const deleteAvatar = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<deleteAvatarResponseSuccess> => {
+export const deleteAvatar = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<void> => {
 
   const res = await (fetchFn ?? fetch)(getDeleteAvatarUrl(),
   {
@@ -903,7 +694,7 @@ export const deleteAvatar = async ( options?: RequestInit, fetchFn?: typeof glob
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: deleteAvatarResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: void, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -912,8 +703,8 @@ export const deleteAvatar = async ( options?: RequestInit, fetchFn?: typeof glob
     }
     throw err;
   }
-  const data: deleteAvatarResponseSuccess['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as deleteAvatarResponseSuccess
+  const data: void = body ? JSON.parse(body) : undefined
+  return data
 }
 
 
@@ -968,34 +759,7 @@ export const useDeleteAvatar = <TError = globalThis.Error & { info?: Def0; statu
       > => {
       return useMutation(getDeleteAvatarMutationOptions(options), queryClient);
     }
-    export type getProfileResponse200 = {
-  data: GetProfile200
-  status: 200
-}
-
-export type getProfileResponse401 = {
-  data: Def0
-  status: 401
-}
-
-export type getProfileResponse404 = {
-  data: Def0
-  status: 404
-}
-
-export type getProfileResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type getProfileResponseSuccess = (getProfileResponse200) & {
-  headers: Headers;
-};
-export type getProfileResponseError = (getProfileResponse401 | getProfileResponse404 | getProfileResponse500) & {
-  headers: Headers;
-};
-
-export const getGetProfileUrl = () => {
+    export const getGetProfileUrl = () => {
 
 
 
@@ -1007,7 +771,7 @@ export const getGetProfileUrl = () => {
  * Returns the profile of the authenticated user.
  * @summary Get current user's profile
  */
-export const getProfile = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<getProfileResponseSuccess> => {
+export const getProfile = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<GetProfile200> => {
 
   const res = await (fetchFn ?? fetch)(getGetProfileUrl(),
   {
@@ -1022,7 +786,7 @@ export const getProfile = async ( options?: RequestInit, fetchFn?: typeof global
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: getProfileResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: GetProfile200, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -1031,8 +795,8 @@ export const getProfile = async ( options?: RequestInit, fetchFn?: typeof global
     }
     throw err;
   }
-  const data: getProfileResponseSuccess['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getProfileResponseSuccess
+  const data: GetProfile200 = body ? JSON.parse(body) : {}
+  return data
 }
 
 
@@ -1126,38 +890,6 @@ export function useGetProfile<TData = Awaited<ReturnType<typeof getProfile>>, TE
 
 
 
-export type patchProfileResponse200 = {
-  data: PatchProfile200
-  status: 200
-}
-
-export type patchProfileResponse400 = {
-  data: Def0
-  status: 400
-}
-
-export type patchProfileResponse401 = {
-  data: Def0
-  status: 401
-}
-
-export type patchProfileResponse404 = {
-  data: Def0
-  status: 404
-}
-
-export type patchProfileResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type patchProfileResponseSuccess = (patchProfileResponse200) & {
-  headers: Headers;
-};
-export type patchProfileResponseError = (patchProfileResponse400 | patchProfileResponse401 | patchProfileResponse404 | patchProfileResponse500) & {
-  headers: Headers;
-};
-
 export const getPatchProfileUrl = () => {
 
 
@@ -1170,7 +902,7 @@ export const getPatchProfileUrl = () => {
  * Updates the profile of the authenticated user.
  * @summary Update current user's profile
  */
-export const patchProfile = async (patchProfileBody: PatchProfileBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<patchProfileResponseSuccess> => {
+export const patchProfile = async (patchProfileBody: PatchProfileBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<PatchProfile200> => {
 
   const res = await (fetchFn ?? fetch)(getPatchProfileUrl(),
   {
@@ -1185,7 +917,7 @@ export const patchProfile = async (patchProfileBody: PatchProfileBody, options?:
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: patchProfileResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: PatchProfile200, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -1194,8 +926,8 @@ export const patchProfile = async (patchProfileBody: PatchProfileBody, options?:
     }
     throw err;
   }
-  const data: patchProfileResponseSuccess['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as patchProfileResponseSuccess
+  const data: PatchProfile200 = body ? JSON.parse(body) : {}
+  return data
 }
 
 

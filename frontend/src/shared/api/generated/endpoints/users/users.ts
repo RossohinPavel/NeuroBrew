@@ -44,33 +44,6 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type lookupUserResponse200 = {
-  data: LookupUser200
-  status: 200
-}
-
-export type lookupUserResponse400 = {
-  data: Def0
-  status: 400
-}
-
-export type lookupUserResponse404 = {
-  data: Def0
-  status: 404
-}
-
-export type lookupUserResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type lookupUserResponseSuccess = (lookupUserResponse200) & {
-  headers: Headers;
-};
-export type lookupUserResponseError = (lookupUserResponse400 | lookupUserResponse404 | lookupUserResponse500) & {
-  headers: Headers;
-};
-
 export const getLookupUserUrl = (params: LookupUserParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -90,7 +63,7 @@ export const getLookupUserUrl = (params: LookupUserParams,) => {
  * Looks up a public user by the username query parameter.
  * @summary Look up a public user
  */
-export const lookupUser = async (params: LookupUserParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<lookupUserResponseSuccess> => {
+export const lookupUser = async (params: LookupUserParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<LookupUser200> => {
 
   const res = await (fetchFn ?? fetch)(getLookupUserUrl(params),
   {
@@ -105,7 +78,7 @@ export const lookupUser = async (params: LookupUserParams, options?: RequestInit
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: lookupUserResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: LookupUser200, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -114,8 +87,8 @@ export const lookupUser = async (params: LookupUserParams, options?: RequestInit
     }
     throw err;
   }
-  const data: lookupUserResponseSuccess['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as lookupUserResponseSuccess
+  const data: LookupUser200 = body ? JSON.parse(body) : {}
+  return data
 }
 
 

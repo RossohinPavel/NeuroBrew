@@ -72,33 +72,6 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type lookupProjectResponse200 = {
-  data: LookupProject200
-  status: 200
-}
-
-export type lookupProjectResponse400 = {
-  data: Def0
-  status: 400
-}
-
-export type lookupProjectResponse404 = {
-  data: Def0
-  status: 404
-}
-
-export type lookupProjectResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type lookupProjectResponseSuccess = (lookupProjectResponse200) & {
-  headers: Headers;
-};
-export type lookupProjectResponseError = (lookupProjectResponse400 | lookupProjectResponse404 | lookupProjectResponse500) & {
-  headers: Headers;
-};
-
 export const getLookupProjectUrl = (params: LookupProjectParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -118,7 +91,7 @@ export const getLookupProjectUrl = (params: LookupProjectParams,) => {
  * Looks up a project by the username and project name query parameters.
  * @summary Look up a project
  */
-export const lookupProject = async (params: LookupProjectParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<lookupProjectResponseSuccess> => {
+export const lookupProject = async (params: LookupProjectParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<LookupProject200> => {
 
   const res = await (fetchFn ?? fetch)(getLookupProjectUrl(params),
   {
@@ -133,7 +106,7 @@ export const lookupProject = async (params: LookupProjectParams, options?: Reque
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: lookupProjectResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: LookupProject200, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -142,8 +115,8 @@ export const lookupProject = async (params: LookupProjectParams, options?: Reque
     }
     throw err;
   }
-  const data: lookupProjectResponseSuccess['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as lookupProjectResponseSuccess
+  const data: LookupProject200 = body ? JSON.parse(body) : {}
+  return data
 }
 
 
@@ -237,28 +210,6 @@ export function useLookupProject<TData = Awaited<ReturnType<typeof lookupProject
 
 
 
-export type listProjectsResponse200 = {
-  data: ListProjects200Item[]
-  status: 200
-}
-
-export type listProjectsResponse400 = {
-  data: Def0
-  status: 400
-}
-
-export type listProjectsResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type listProjectsResponseSuccess = (listProjectsResponse200) & {
-  headers: Headers;
-};
-export type listProjectsResponseError = (listProjectsResponse400 | listProjectsResponse500) & {
-  headers: Headers;
-};
-
 export const getListProjectsUrl = (params: ListProjectsParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -278,7 +229,7 @@ export const getListProjectsUrl = (params: ListProjectsParams,) => {
  * Lists projects by the username query parameter.
  * @summary List projects
  */
-export const listProjects = async (params: ListProjectsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<listProjectsResponseSuccess> => {
+export const listProjects = async (params: ListProjectsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ListProjects200Item[]> => {
 
   const res = await (fetchFn ?? fetch)(getListProjectsUrl(params),
   {
@@ -293,7 +244,7 @@ export const listProjects = async (params: ListProjectsParams, options?: Request
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: listProjectsResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: ListProjects200Item[], status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -302,8 +253,8 @@ export const listProjects = async (params: ListProjectsParams, options?: Request
     }
     throw err;
   }
-  const data: listProjectsResponseSuccess['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as listProjectsResponseSuccess
+  const data: ListProjects200Item[] = body ? JSON.parse(body) : {}
+  return data
 }
 
 
@@ -397,38 +348,6 @@ export function useListProjects<TData = Awaited<ReturnType<typeof listProjects>>
 
 
 
-export type createProjectResponse201 = {
-  data: CreateProject201
-  status: 201
-}
-
-export type createProjectResponse400 = {
-  data: Def0
-  status: 400
-}
-
-export type createProjectResponse401 = {
-  data: Def0
-  status: 401
-}
-
-export type createProjectResponse409 = {
-  data: Def0
-  status: 409
-}
-
-export type createProjectResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type createProjectResponseSuccess = (createProjectResponse201) & {
-  headers: Headers;
-};
-export type createProjectResponseError = (createProjectResponse400 | createProjectResponse401 | createProjectResponse409 | createProjectResponse500) & {
-  headers: Headers;
-};
-
 export const getCreateProjectUrl = () => {
 
 
@@ -441,7 +360,7 @@ export const getCreateProjectUrl = () => {
  * Creates a project for the authenticated user.
  * @summary Create a project
  */
-export const createProject = async (createProjectBody: CreateProjectBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<createProjectResponseSuccess> => {
+export const createProject = async (createProjectBody: CreateProjectBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<CreateProject201> => {
 
   const res = await (fetchFn ?? fetch)(getCreateProjectUrl(),
   {
@@ -456,7 +375,7 @@ export const createProject = async (createProjectBody: CreateProjectBody, option
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: createProjectResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: CreateProject201, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -465,8 +384,8 @@ export const createProject = async (createProjectBody: CreateProjectBody, option
     }
     throw err;
   }
-  const data: createProjectResponseSuccess['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as createProjectResponseSuccess
+  const data: CreateProject201 = body ? JSON.parse(body) : {}
+  return data
 }
 
 
@@ -521,39 +440,7 @@ export const useCreateProject = <TError = globalThis.Error & { info?: Def0; stat
       > => {
       return useMutation(getCreateProjectMutationOptions(options), queryClient);
     }
-    export type deleteProjectResponse204 = {
-  data: void
-  status: 204
-}
-
-export type deleteProjectResponse400 = {
-  data: Def0
-  status: 400
-}
-
-export type deleteProjectResponse401 = {
-  data: Def0
-  status: 401
-}
-
-export type deleteProjectResponse404 = {
-  data: Def0
-  status: 404
-}
-
-export type deleteProjectResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type deleteProjectResponseSuccess = (deleteProjectResponse204) & {
-  headers: Headers;
-};
-export type deleteProjectResponseError = (deleteProjectResponse400 | deleteProjectResponse401 | deleteProjectResponse404 | deleteProjectResponse500) & {
-  headers: Headers;
-};
-
-export const getDeleteProjectUrl = (id: number,) => {
+    export const getDeleteProjectUrl = (id: number,) => {
 
 
 
@@ -565,7 +452,7 @@ export const getDeleteProjectUrl = (id: number,) => {
  * Deletes a project owned by the authenticated user.
  * @summary Delete a project
  */
-export const deleteProject = async (id: number, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<deleteProjectResponseSuccess> => {
+export const deleteProject = async (id: number, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<void> => {
 
   const res = await (fetchFn ?? fetch)(getDeleteProjectUrl(id),
   {
@@ -580,7 +467,7 @@ export const deleteProject = async (id: number, options?: RequestInit, fetchFn?:
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: deleteProjectResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: void, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -589,8 +476,8 @@ export const deleteProject = async (id: number, options?: RequestInit, fetchFn?:
     }
     throw err;
   }
-  const data: deleteProjectResponseSuccess['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as deleteProjectResponseSuccess
+  const data: void = body ? JSON.parse(body) : undefined
+  return data
 }
 
 

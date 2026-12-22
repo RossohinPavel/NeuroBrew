@@ -56,9 +56,9 @@ export function AuthProvider({
     }
 
     refreshPromiseRef.current ??= webRefresh({ credentials: "include" })
-      .then(({ data }) => {
-        setToken(data);
-        return `${data.tokenType} ${data.accessToken}`;
+      .then((token) => {
+        setToken(token);
+        return `${token.tokenType} ${token.accessToken}`;
       })
       .catch(() => {
         clearToken();

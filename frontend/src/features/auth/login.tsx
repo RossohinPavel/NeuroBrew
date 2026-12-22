@@ -38,8 +38,8 @@ export function LoginForm() {
 
   const { mutate: login, isPending } = useWebLogin({
     mutation: {
-      onSuccess({ data }) {
-        setToken(data);
+      onSuccess(token) {
+        setToken(token);
         router.replace("/");
       },
       onError(error) {

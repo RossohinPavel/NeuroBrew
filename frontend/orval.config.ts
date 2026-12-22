@@ -17,6 +17,7 @@ export default defineConfig({
       tagsSplitDeduplication: true,
       override: {
         fetch: {
+          includeHttpResponseReturnType: false,
           forceSuccessResponse: true,
           useRuntimeFetcher: true,
         },

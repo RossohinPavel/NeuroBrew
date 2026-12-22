@@ -47,28 +47,6 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
 };
 
 
-export type webRegisterResponse201 = {
-  data: WebRegister201
-  status: 201
-}
-
-export type webRegisterResponse409 = {
-  data: Def0
-  status: 409
-}
-
-export type webRegisterResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type webRegisterResponseSuccess = (webRegisterResponse201) & {
-  headers: Headers;
-};
-export type webRegisterResponseError = (webRegisterResponse409 | webRegisterResponse500) & {
-  headers: Headers;
-};
-
 export const getWebRegisterUrl = () => {
 
 
@@ -81,7 +59,7 @@ export const getWebRegisterUrl = () => {
  * Creates a new user account and starts a session.
  * @summary Register a user
  */
-export const webRegister = async (webRegisterBody: WebRegisterBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<webRegisterResponseSuccess> => {
+export const webRegister = async (webRegisterBody: WebRegisterBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<WebRegister201> => {
 
   const res = await (fetchFn ?? fetch)(getWebRegisterUrl(),
   {
@@ -96,7 +74,7 @@ export const webRegister = async (webRegisterBody: WebRegisterBody, options?: Re
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: webRegisterResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: WebRegister201, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -105,8 +83,8 @@ export const webRegister = async (webRegisterBody: WebRegisterBody, options?: Re
     }
     throw err;
   }
-  const data: webRegisterResponseSuccess['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as webRegisterResponseSuccess
+  const data: WebRegister201 = body ? JSON.parse(body) : {}
+  return data
 }
 
 
@@ -161,29 +139,7 @@ export const useWebRegister = <TError = globalThis.Error & { info?: Def0; status
       > => {
       return useMutation(getWebRegisterMutationOptions(options), queryClient);
     }
-    export type webLoginResponse200 = {
-  data: WebLogin200
-  status: 200
-}
-
-export type webLoginResponse401 = {
-  data: Def0
-  status: 401
-}
-
-export type webLoginResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type webLoginResponseSuccess = (webLoginResponse200) & {
-  headers: Headers;
-};
-export type webLoginResponseError = (webLoginResponse401 | webLoginResponse500) & {
-  headers: Headers;
-};
-
-export const getWebLoginUrl = () => {
+    export const getWebLoginUrl = () => {
 
 
 
@@ -195,7 +151,7 @@ export const getWebLoginUrl = () => {
  * Authenticates a user and starts a new session.
  * @summary Log in a user
  */
-export const webLogin = async (webLoginBody: WebLoginBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<webLoginResponseSuccess> => {
+export const webLogin = async (webLoginBody: WebLoginBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<WebLogin200> => {
 
   const res = await (fetchFn ?? fetch)(getWebLoginUrl(),
   {
@@ -210,7 +166,7 @@ export const webLogin = async (webLoginBody: WebLoginBody, options?: RequestInit
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: webLoginResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: WebLogin200, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -219,8 +175,8 @@ export const webLogin = async (webLoginBody: WebLoginBody, options?: RequestInit
     }
     throw err;
   }
-  const data: webLoginResponseSuccess['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as webLoginResponseSuccess
+  const data: WebLogin200 = body ? JSON.parse(body) : {}
+  return data
 }
 
 
@@ -275,29 +231,7 @@ export const useWebLogin = <TError = globalThis.Error & { info?: Def0; status?: 
       > => {
       return useMutation(getWebLoginMutationOptions(options), queryClient);
     }
-    export type webLogoutResponse204 = {
-  data: void
-  status: 204
-}
-
-export type webLogoutResponse401 = {
-  data: Def0
-  status: 401
-}
-
-export type webLogoutResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type webLogoutResponseSuccess = (webLogoutResponse204) & {
-  headers: Headers;
-};
-export type webLogoutResponseError = (webLogoutResponse401 | webLogoutResponse500) & {
-  headers: Headers;
-};
-
-export const getWebLogoutUrl = () => {
+    export const getWebLogoutUrl = () => {
 
 
 
@@ -309,7 +243,7 @@ export const getWebLogoutUrl = () => {
  * Revokes the current authentication session and clears the refresh token cookie.
  * @summary Log out current session
  */
-export const webLogout = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<webLogoutResponseSuccess> => {
+export const webLogout = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<void> => {
 
   const res = await (fetchFn ?? fetch)(getWebLogoutUrl(),
   {
@@ -324,7 +258,7 @@ export const webLogout = async ( options?: RequestInit, fetchFn?: typeof globalT
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: webLogoutResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: void, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -333,8 +267,8 @@ export const webLogout = async ( options?: RequestInit, fetchFn?: typeof globalT
     }
     throw err;
   }
-  const data: webLogoutResponseSuccess['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as webLogoutResponseSuccess
+  const data: void = body ? JSON.parse(body) : undefined
+  return data
 }
 
 
@@ -389,34 +323,7 @@ export const useWebLogout = <TError = globalThis.Error & { info?: Def0; status?:
       > => {
       return useMutation(getWebLogoutMutationOptions(options), queryClient);
     }
-    export type webRefreshResponse200 = {
-  data: WebRefresh200
-  status: 200
-}
-
-export type webRefreshResponse400 = {
-  data: Def0
-  status: 400
-}
-
-export type webRefreshResponse401 = {
-  data: Def0
-  status: 401
-}
-
-export type webRefreshResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type webRefreshResponseSuccess = (webRefreshResponse200) & {
-  headers: Headers;
-};
-export type webRefreshResponseError = (webRefreshResponse400 | webRefreshResponse401 | webRefreshResponse500) & {
-  headers: Headers;
-};
-
-export const getWebRefreshUrl = () => {
+    export const getWebRefreshUrl = () => {
 
 
 
@@ -428,7 +335,7 @@ export const getWebRefreshUrl = () => {
  * Renews authentication for the current session.
  * @summary Refresh authentication
  */
-export const webRefresh = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<webRefreshResponseSuccess> => {
+export const webRefresh = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<WebRefresh200> => {
 
   const res = await (fetchFn ?? fetch)(getWebRefreshUrl(),
   {
@@ -443,7 +350,7 @@ export const webRefresh = async ( options?: RequestInit, fetchFn?: typeof global
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: webRefreshResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: WebRefresh200, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -452,8 +359,8 @@ export const webRefresh = async ( options?: RequestInit, fetchFn?: typeof global
     }
     throw err;
   }
-  const data: webRefreshResponseSuccess['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as webRefreshResponseSuccess
+  const data: WebRefresh200 = body ? JSON.parse(body) : {}
+  return data
 }
 
 

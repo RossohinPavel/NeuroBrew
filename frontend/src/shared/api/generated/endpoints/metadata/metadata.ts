@@ -69,23 +69,6 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type listChangelogResponse200 = {
-  data: ListChangelog200Item[]
-  status: 200
-}
-
-export type listChangelogResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type listChangelogResponseSuccess = (listChangelogResponse200) & {
-  headers: Headers;
-};
-export type listChangelogResponseError = (listChangelogResponse500) & {
-  headers: Headers;
-};
-
 export const getListChangelogUrl = () => {
 
 
@@ -98,7 +81,7 @@ export const getListChangelogUrl = () => {
  * Returns the application changelog.
  * @summary List changelog entries
  */
-export const listChangelog = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<listChangelogResponseSuccess> => {
+export const listChangelog = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ListChangelog200Item[]> => {
 
   const res = await (fetchFn ?? fetch)(getListChangelogUrl(),
   {
@@ -113,7 +96,7 @@ export const listChangelog = async ( options?: RequestInit, fetchFn?: typeof glo
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: listChangelogResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: ListChangelog200Item[], status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -122,8 +105,8 @@ export const listChangelog = async ( options?: RequestInit, fetchFn?: typeof glo
     }
     throw err;
   }
-  const data: listChangelogResponseSuccess['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as listChangelogResponseSuccess
+  const data: ListChangelog200Item[] = body ? JSON.parse(body) : {}
+  return data
 }
 
 
@@ -217,28 +200,6 @@ export function useListChangelog<TData = Awaited<ReturnType<typeof listChangelog
 
 
 
-export type createChangelogResponse201 = {
-  data: CreateChangelog201
-  status: 201
-}
-
-export type createChangelogResponse400 = {
-  data: Def0
-  status: 400
-}
-
-export type createChangelogResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type createChangelogResponseSuccess = (createChangelogResponse201) & {
-  headers: Headers;
-};
-export type createChangelogResponseError = (createChangelogResponse400 | createChangelogResponse500) & {
-  headers: Headers;
-};
-
 export const getCreateChangelogUrl = () => {
 
 
@@ -251,7 +212,7 @@ export const getCreateChangelogUrl = () => {
  * Creates an application changelog entry.
  * @summary Create a changelog entry
  */
-export const createChangelog = async (createChangelogBody: CreateChangelogBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<createChangelogResponseSuccess> => {
+export const createChangelog = async (createChangelogBody: CreateChangelogBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<CreateChangelog201> => {
 
   const res = await (fetchFn ?? fetch)(getCreateChangelogUrl(),
   {
@@ -266,7 +227,7 @@ export const createChangelog = async (createChangelogBody: CreateChangelogBody, 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: createChangelogResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: CreateChangelog201, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -275,8 +236,8 @@ export const createChangelog = async (createChangelogBody: CreateChangelogBody, 
     }
     throw err;
   }
-  const data: createChangelogResponseSuccess['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as createChangelogResponseSuccess
+  const data: CreateChangelog201 = body ? JSON.parse(body) : {}
+  return data
 }
 
 

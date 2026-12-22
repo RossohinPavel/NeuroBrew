@@ -72,33 +72,6 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type lookupFileResponse200 = {
-  data: LookupFile200
-  status: 200
-}
-
-export type lookupFileResponse400 = {
-  data: Def0
-  status: 400
-}
-
-export type lookupFileResponse404 = {
-  data: Def0
-  status: 404
-}
-
-export type lookupFileResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type lookupFileResponseSuccess = (lookupFileResponse200) & {
-  headers: Headers;
-};
-export type lookupFileResponseError = (lookupFileResponse400 | lookupFileResponse404 | lookupFileResponse500) & {
-  headers: Headers;
-};
-
 export const getLookupFileUrl = (params: LookupFileParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -118,7 +91,7 @@ export const getLookupFileUrl = (params: LookupFileParams,) => {
  * Looks up a file by username, project name and file name query parameters.
  * @summary Look up a file
  */
-export const lookupFile = async (params: LookupFileParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<lookupFileResponseSuccess> => {
+export const lookupFile = async (params: LookupFileParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<LookupFile200> => {
 
   const res = await (fetchFn ?? fetch)(getLookupFileUrl(params),
   {
@@ -133,7 +106,7 @@ export const lookupFile = async (params: LookupFileParams, options?: RequestInit
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: lookupFileResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: LookupFile200, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -142,8 +115,8 @@ export const lookupFile = async (params: LookupFileParams, options?: RequestInit
     }
     throw err;
   }
-  const data: lookupFileResponseSuccess['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as lookupFileResponseSuccess
+  const data: LookupFile200 = body ? JSON.parse(body) : {}
+  return data
 }
 
 
@@ -237,28 +210,6 @@ export function useLookupFile<TData = Awaited<ReturnType<typeof lookupFile>>, TE
 
 
 
-export type listFilesResponse200 = {
-  data: ListFiles200Item[]
-  status: 200
-}
-
-export type listFilesResponse400 = {
-  data: Def0
-  status: 400
-}
-
-export type listFilesResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type listFilesResponseSuccess = (listFilesResponse200) & {
-  headers: Headers;
-};
-export type listFilesResponseError = (listFilesResponse400 | listFilesResponse500) & {
-  headers: Headers;
-};
-
 export const getListFilesUrl = (params: ListFilesParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -278,7 +229,7 @@ export const getListFilesUrl = (params: ListFilesParams,) => {
  * Lists files in a project by username and project name query parameters.
  * @summary List files
  */
-export const listFiles = async (params: ListFilesParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<listFilesResponseSuccess> => {
+export const listFiles = async (params: ListFilesParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<ListFiles200Item[]> => {
 
   const res = await (fetchFn ?? fetch)(getListFilesUrl(params),
   {
@@ -293,7 +244,7 @@ export const listFiles = async (params: ListFilesParams, options?: RequestInit, 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: listFilesResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: ListFiles200Item[], status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -302,8 +253,8 @@ export const listFiles = async (params: ListFilesParams, options?: RequestInit, 
     }
     throw err;
   }
-  const data: listFilesResponseSuccess['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as listFilesResponseSuccess
+  const data: ListFiles200Item[] = body ? JSON.parse(body) : {}
+  return data
 }
 
 
@@ -397,43 +348,6 @@ export function useListFiles<TData = Awaited<ReturnType<typeof listFiles>>, TErr
 
 
 
-export type createFileResponse201 = {
-  data: CreateFile201
-  status: 201
-}
-
-export type createFileResponse400 = {
-  data: Def0
-  status: 400
-}
-
-export type createFileResponse401 = {
-  data: Def0
-  status: 401
-}
-
-export type createFileResponse404 = {
-  data: Def0
-  status: 404
-}
-
-export type createFileResponse409 = {
-  data: Def0
-  status: 409
-}
-
-export type createFileResponse500 = {
-  data: Def0
-  status: 500
-}
-
-export type createFileResponseSuccess = (createFileResponse201) & {
-  headers: Headers;
-};
-export type createFileResponseError = (createFileResponse400 | createFileResponse401 | createFileResponse404 | createFileResponse409 | createFileResponse500) & {
-  headers: Headers;
-};
-
 export const getCreateFileUrl = () => {
 
 
@@ -446,7 +360,7 @@ export const getCreateFileUrl = () => {
  * Creates a file in a project owned by the authenticated user.
  * @summary Create a file
  */
-export const createFile = async (createFileBody: CreateFileBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<createFileResponseSuccess> => {
+export const createFile = async (createFileBody: CreateFileBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<CreateFile201> => {
 
   const res = await (fetchFn ?? fetch)(getCreateFileUrl(),
   {
@@ -461,7 +375,7 @@ export const createFile = async (createFileBody: CreateFileBody, options?: Reque
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: createFileResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: CreateFile201, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -470,8 +384,8 @@ export const createFile = async (createFileBody: CreateFileBody, options?: Reque
     }
     throw err;
   }
-  const data: createFileResponseSuccess['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as createFileResponseSuccess
+  const data: CreateFile201 = body ? JSON.parse(body) : {}
+  return data
 }
 
 

@@ -43,23 +43,6 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type healthResponse200 = {
-  data: Health200
-  status: 200
-}
-
-export type healthResponse503 = {
-  data: Health503
-  status: 503
-}
-
-export type healthResponseSuccess = (healthResponse200) & {
-  headers: Headers;
-};
-export type healthResponseError = (healthResponse503) & {
-  headers: Headers;
-};
-
 export const getHealthUrl = () => {
 
 
@@ -72,7 +55,7 @@ export const getHealthUrl = () => {
  * Returns the current health status of the backend service.
  * @summary Check service health
  */
-export const health = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<healthResponseSuccess> => {
+export const health = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<Health200> => {
 
   const res = await (fetchFn ?? fetch)(getHealthUrl(),
   {
@@ -87,7 +70,7 @@ export const health = async ( options?: RequestInit, fetchFn?: typeof globalThis
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
   if (!res.ok) {
 
-    const err: globalThis.Error & {info?: healthResponseError['data'], status?: number} = new globalThis.Error();
+    const err: globalThis.Error & {info?: Health200, status?: number} = new globalThis.Error();
     err.status = res.status;
     try {
       err.info = body ? JSON.parse(body) : {};
@@ -96,8 +79,8 @@ export const health = async ( options?: RequestInit, fetchFn?: typeof globalThis
     }
     throw err;
   }
-  const data: healthResponseSuccess['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as healthResponseSuccess
+  const data: Health200 = body ? JSON.parse(body) : {}
+  return data
 }
 
 

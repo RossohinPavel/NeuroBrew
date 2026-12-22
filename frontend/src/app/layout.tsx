@@ -1,6 +1,7 @@
 import { Inter } from "next/font/google";
 import { cookies } from "next/headers";
 import { Suspense } from "react";
+import { TopBar } from "@/components/top-bar";
 import { AuthProvider, SESSION_HINT_COOKIE } from "@/entities/auth";
 import { QueryProvider } from "@/shared/api/query-provider";
 import type { Metadata } from "next";
@@ -28,6 +29,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
         <QueryProvider>
           <Suspense fallback={null}>
             <AuthProvider hasSessionPromise={hasSessionPromise}>
+              <TopBar />
               {children}
             </AuthProvider>
           </Suspense>
