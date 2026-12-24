@@ -27,9 +27,9 @@ export const logoutRoute: RouteOptions<
   },
   onRequest: requireAccessToken,
   handler: async (request, reply) => {
-    const { jti, userId } = request.user;
+    const { sid, userId } = request.user;
 
-    if (!jti) {
+    if (!sid) {
       throw request.server.httpErrors.unauthorized("Invalid access token");
     }
 
@@ -37,7 +37,7 @@ export const logoutRoute: RouteOptions<
       .update(tables.authSession)
       .set({ revokedAt: new Date() })
       .where(and(
-        eq(tables.authSession.id, jti),
+        eq(tables.authSession.id, sid),
         eq(tables.authSession.userId, userId),
       ));
 

@@ -1,0 +1,1 @@
+ALTER TABLE "users"."auth_session" ALTER COLUMN "refresh_token_hash" SET NOT NULL;

@@ -8,10 +8,6 @@ const EnvSchema = v.object({
     v.string(),
     v.minLength(32),
   ),
-  JWT_REFRESH_SECRET: v.pipe(
-    v.string(),
-    v.minLength(32),
-  ),
   DATABASE_URL: v.pipe(
     v.string(),
     v.url(),

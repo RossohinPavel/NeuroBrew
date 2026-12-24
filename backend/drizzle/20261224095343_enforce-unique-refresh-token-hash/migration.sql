@@ -1,0 +1,1 @@
+ALTER TABLE "users"."auth_session" ADD CONSTRAINT "auth_session_refresh_token_hash_key" UNIQUE("refresh_token_hash");

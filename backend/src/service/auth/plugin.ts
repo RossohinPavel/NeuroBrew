@@ -1,8 +1,8 @@
 import * as tables from "../../database/index.js";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { Cookie } from "./cookie.js";
 import { FastifyClassPlugin } from "../class-plugin.js";
 import type { FastifyInstance } from "fastify";
-import { randomUUID } from "node:crypto";
 import type { SignPayloadType } from "@fastify/jwt";
 
 
@@ -10,33 +10,26 @@ export class Auth extends FastifyClassPlugin<Pick<FastifyInstance, "drizzle" | "
   async createSession(userId: number) {
     const sessionId = randomUUID();
 
-    const accessTokenPayload: SignPayloadType = { userId };
+    const accessTokenPayload: SignPayloadType = { userId, sid: sessionId };
     const accessToken = this.server.jwt.access.sign(accessTokenPayload, {
-      jti: sessionId,
       mutatePayload: true,
     });
-    
-    const refreshTokenPayload: SignPayloadType = { userId };
-    const refreshToken = this.server.jwt.refresh.sign(refreshTokenPayload, {
-      jti: sessionId,
-      mutatePayload: true,
-    });
-
-    if (
-      accessTokenPayload.exp === undefined ||
-      refreshTokenPayload.iat === undefined ||
-      refreshTokenPayload.exp === undefined
-    ) {
-      throw new Error("Token timestamps are missing");
+    if (accessTokenPayload.iat === undefined || accessTokenPayload.exp === undefined) {
+      throw new Error("Access token timestamps are missing");
     }
+
+    const refreshToken = randomBytes(32).toString("base64url");
+    const refreshTokenHash = createHash("sha256").update(refreshToken).digest("hex");
 
     await this.server.drizzle
       .insert(tables.authSession)
       .values({
         id: sessionId,
         userId,
-        createdAt: new Date(refreshTokenPayload.iat * 1000),
-        expiresAt: new Date(refreshTokenPayload.exp * 1000),
+        refreshTokenHash,
+        createdAt: new Date(accessTokenPayload.iat * 1000),
+        // Сессия выдаётся на 30 дней.
+        expiresAt: new Date((accessTokenPayload.iat + 30 * 24 * 60 * 60) * 1000),
       });
 
     return {
@@ -49,23 +42,22 @@ export class Auth extends FastifyClassPlugin<Pick<FastifyInstance, "drizzle" | "
 
   async createWebSession(userId: number) {
     const session = await this.createSession(userId);
-    const expiresAtSeconds = String(session.expiresAt.getTime() / 1000);
 
     return {
       accessCookie: [
         Cookie.accessToken.name, 
         session.accessToken,
-        Cookie.accessToken.options
+        Cookie.accessToken.options,
       ] as const,
       accessExpiredAtCookie: [
         Cookie.accessTokenExpiredAt.name,
-        expiresAtSeconds,
+        String(session.expiresAt.getTime() / 1000),
         Cookie.accessTokenExpiredAt.options,
       ] as const,
       refreshCookie: [
         Cookie.refreshToken.name, 
         session.refreshToken,
-        Cookie.refreshToken.options
+        Cookie.refreshToken.options,
       ] as const,
     };
   }

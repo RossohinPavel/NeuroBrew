@@ -1,8 +1,8 @@
 import * as tables from "../../../database/index.js";
 import { and, eq, gt, isNull } from "drizzle-orm";
+import { createHash, randomBytes } from "node:crypto";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { Cookie } from "../../../service/auth/cookie.js";
-import { requireRefreshToken } from "../../../service/auth/index.js";
 import type { RouteOptions } from "fastify";
 import type { SignPayloadType } from "@fastify/jwt";
 
@@ -27,43 +27,41 @@ export const refreshRoute: RouteOptions<
       500: { $ref: "HttpError" },
     },
   },
-  onRequest: requireRefreshToken,
   // Продлевает действующую сессию и перевыпускает её токены.
   handler: async (request, reply) => {
-    const { userId, jti } = request.user;
-
-    if (!jti) {
+    const currentRefreshToken = request.cookies[Cookie.refreshToken.name];
+    if (!currentRefreshToken) {
       throw request.server.httpErrors.unauthorized("Invalid refresh token");
     }
 
-    const refreshTokenPayload: SignPayloadType = { userId };
-    const refreshToken = request.server.jwt.refresh.sign(refreshTokenPayload, {
-      jti,
-      mutatePayload: true,
-    });
+    const currentRefreshTokenHash = createHash("sha256").update(currentRefreshToken).digest("hex");
 
-    if (refreshTokenPayload.iat === undefined || refreshTokenPayload.exp === undefined) {
-      throw new Error("Refresh token timestamps are missing");
-    }
+    const refreshToken = randomBytes(32).toString("base64url");
+    const refreshTokenHash = createHash("sha256").update(refreshToken).digest("hex");
 
+    const now = new Date();
     const [session] = await request.server.drizzle
       .update(tables.authSession)
-      .set({ expiresAt: new Date(refreshTokenPayload.exp * 1000) })
+      .set({
+        refreshTokenHash,
+        expiresAt: new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000),
+      })
       .where(and(
-        eq(tables.authSession.id, jti),
-        eq(tables.authSession.userId, userId),
         isNull(tables.authSession.revokedAt),
-        gt(tables.authSession.expiresAt, new Date()),
+        gt(tables.authSession.expiresAt, now),
+        eq(tables.authSession.refreshTokenHash, currentRefreshTokenHash),
       ))
-      .returning({ userId: tables.authSession.userId });
+      .returning({
+        userId: tables.authSession.userId,
+        id: tables.authSession.id,
+      });
 
     if (!session) {
       throw request.server.httpErrors.unauthorized("Invalid refresh token");
     }
 
-    const accessTokenPayload: SignPayloadType = { userId: session.userId };
+    const accessTokenPayload: SignPayloadType = { userId: session.userId, sid: session.id };
     const accessToken = request.server.jwt.access.sign(accessTokenPayload, {
-      jti,
       mutatePayload: true,
     });
 

@@ -1,0 +1,1 @@
+ALTER TABLE "users"."auth_session" ADD COLUMN "refresh_token_hash" varchar(64);

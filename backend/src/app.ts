@@ -1,4 +1,4 @@
-import { accessTokenOption, refreshTokenOption } from "./service/auth/jwt.js";
+import { accessTokenOption } from "./service/auth/jwt.js";
 import { apiRoutes } from "./routes/api-routes.js";
 import { appRedisPlugin } from "./redis/index.js";
 import { drizzlePlugin } from "./database/drizzle-plugin.js";
@@ -36,7 +36,6 @@ if (ENV.NODE_ENV === "development") {
 
 app.register(fastifyCookie);
 app.register(fastifyJwt, accessTokenOption);
-app.register(fastifyJwt, refreshTokenOption);
 app.register(sensible, { sharedSchemaId: "HttpError" });
 app.register(multipart, {
   attachFieldsToBody: true,
