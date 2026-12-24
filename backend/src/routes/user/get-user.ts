@@ -20,7 +20,7 @@ export const getUserRoute: RouteOptions<
     summary: "Get current user",
     description: "Returns the authenticated user.",
     tags: ["user"],
-    security: [{ bearerAuth: [] }],
+    security: [{ bearerAuth: [] }, { accessCookieAuth: [] }],
     response: {
       200: toJsonSchema(contracts.UserResponseSchema, {
         typeMode: "output",

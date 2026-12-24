@@ -20,7 +20,7 @@ export const patchProfileRoute: RouteOptions<
     summary: "Update current user's profile",
     description: "Updates the profile of the authenticated user.",
     tags: ["user"],
-    security: [{ bearerAuth: [] }],
+    security: [{ bearerAuth: [] }, { accessCookieAuth: [] }],
     body: toJsonSchema(contracts.PatchProfileRequestSchema, {
       typeMode: "input",
       errorMode: "throw",

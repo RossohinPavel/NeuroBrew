@@ -1,2 +1,2 @@
 export { Auth } from "./plugin.js";
-export { requireAccessToken } from "./jwt.js";
+export { requireAccessToken, requireRefreshToken } from "./jwt.js";

@@ -17,7 +17,7 @@ export const deleteUserRoute: RouteOptions<
     summary: "Delete current user",
     description: "Deletes the authenticated user.",
     tags: ["user"],
-    security: [{ bearerAuth: [] }],
+    security: [{ bearerAuth: [] }, { accessCookieAuth: [] }],
     response: {
       204: { type: "null" },
       401: { $ref: "HttpError" },

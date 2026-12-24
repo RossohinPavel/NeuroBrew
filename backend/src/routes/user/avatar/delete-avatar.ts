@@ -17,7 +17,7 @@ export const deleteAvatarRoute: RouteOptions<
     summary: "Delete current user's avatar",
     description: "Clears the avatar image for the authenticated user.",
     tags: ["user"],
-    security: [{ bearerAuth: [] }],
+    security: [{ bearerAuth: [] }, { accessCookieAuth: [] }],
     response: {
       204: { type: "null" },
       401: { $ref: "HttpError" },

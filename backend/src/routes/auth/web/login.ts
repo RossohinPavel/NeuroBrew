@@ -11,7 +11,7 @@ export const loginRoute: RouteOptions<
   Server,
   IncomingMessage,
   ServerResponse,
-  { Body: contracts.LoginRequest; Reply: contracts.WebTokenResponse }
+  { Body: contracts.LoginRequest }
 > = {
   method: "POST",
   url: "/login",
@@ -25,15 +25,12 @@ export const loginRoute: RouteOptions<
       errorMode: "throw",
     }),
     response: {
-      200: toJsonSchema(contracts.WebTokenResponseSchema, {
-        typeMode: "output",
-        errorMode: "throw",
-      }),
+      204: { type: "null" },
       401: { $ref: "HttpError" },
       500: { $ref: "HttpError" },
     },
   },
-  // Проверяет учётные данные и выдаёт refresh-токен в HttpOnly cookie.
+  // Проверяет учётные данные и устанавливает cookie новой сессии.
   handler: async (request, reply) => {
     const { email, password } = request.body;
 
@@ -47,8 +44,13 @@ export const loginRoute: RouteOptions<
       throw request.server.httpErrors.unauthorized("Invalid email or password");
     }
 
-    const { webToken, refreshCookie } = await request.server.service.auth.createWebSession(user.id);
+    const session = await request.server.service.auth.createWebSession(user.id);
 
-    return reply.code(200).setCookie(...refreshCookie).send(webToken);
+    return reply
+      .code(204)
+      .setCookie(...session.accessCookie)
+      .setCookie(...session.accessExpiredAtCookie)
+      .setCookie(...session.refreshCookie)
+      .send();
   },
 };

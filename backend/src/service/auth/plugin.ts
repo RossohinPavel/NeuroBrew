@@ -1,7 +1,5 @@
 import * as tables from "../../database/index.js";
-import { refreshTokenCookieName, refreshTokenCookieOption } from "./cookie.js";
-import type { TokenResponse, WebTokenResponse } from "@shared/contracts";
-import type { CookieSerializeOptions } from "@fastify/cookie";
+import { Cookie } from "./cookie.js";
 import { FastifyClassPlugin } from "../class-plugin.js";
 import type { FastifyInstance } from "fastify";
 import { randomUUID } from "node:crypto";
@@ -9,20 +7,27 @@ import type { SignPayloadType } from "@fastify/jwt";
 
 
 export class Auth extends FastifyClassPlugin<Pick<FastifyInstance, "drizzle" | "jwt">> {
-  async createSession(userId: number): Promise<TokenResponse> {
+  async createSession(userId: number) {
     const sessionId = randomUUID();
-    const accessToken = this.server.jwt.access.sign(
-      { userId },
-      { jti: sessionId },
-    );
+
+    const accessTokenPayload: SignPayloadType = { userId };
+    const accessToken = this.server.jwt.access.sign(accessTokenPayload, {
+      jti: sessionId,
+      mutatePayload: true,
+    });
+    
     const refreshTokenPayload: SignPayloadType = { userId };
     const refreshToken = this.server.jwt.refresh.sign(refreshTokenPayload, {
       jti: sessionId,
       mutatePayload: true,
     });
 
-    if (refreshTokenPayload.iat === undefined || refreshTokenPayload.exp === undefined) {
-      throw new Error("Refresh token timestamps are missing");
+    if (
+      accessTokenPayload.exp === undefined ||
+      refreshTokenPayload.iat === undefined ||
+      refreshTokenPayload.exp === undefined
+    ) {
+      throw new Error("Token timestamps are missing");
     }
 
     await this.server.drizzle
@@ -37,20 +42,31 @@ export class Auth extends FastifyClassPlugin<Pick<FastifyInstance, "drizzle" | "
     return {
       accessToken,
       refreshToken,
-      tokenType: "Bearer",
-      expiresIn: 900,
+      tokenType: "Bearer" as const,
+      expiresAt: new Date(accessTokenPayload.exp * 1000),
     };
   }
 
-  async createWebSession(userId: number): Promise<{
-    webToken: WebTokenResponse;
-    refreshCookie: [name: string, value: string, options: CookieSerializeOptions];
-  }> {
-    const { refreshToken, ...webToken } = await this.createSession(userId);
+  async createWebSession(userId: number) {
+    const session = await this.createSession(userId);
+    const expiresAtSeconds = String(session.expiresAt.getTime() / 1000);
 
     return {
-      webToken,
-      refreshCookie: [refreshTokenCookieName, refreshToken, refreshTokenCookieOption],
+      accessCookie: [
+        Cookie.accessToken.name, 
+        session.accessToken,
+        Cookie.accessToken.options
+      ] as const,
+      accessExpiredAtCookie: [
+        Cookie.accessTokenExpiredAt.name,
+        expiresAtSeconds,
+        Cookie.accessTokenExpiredAt.options,
+      ] as const,
+      refreshCookie: [
+        Cookie.refreshToken.name, 
+        session.refreshToken,
+        Cookie.refreshToken.options
+      ] as const,
     };
   }
 }

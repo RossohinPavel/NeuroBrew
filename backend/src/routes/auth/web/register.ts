@@ -10,7 +10,7 @@ export const registerRoute: RouteOptions<
   Server,
   IncomingMessage,
   ServerResponse,
-  { Body: contracts.RegisterRequest; Reply: contracts.WebTokenResponse }
+  { Body: contracts.RegisterRequest }
 > = {
   method: "POST",
   url: "/register",
@@ -24,10 +24,7 @@ export const registerRoute: RouteOptions<
       errorMode: "throw",
     }),
     response: {
-      201: toJsonSchema(contracts.WebTokenResponseSchema, {
-        typeMode: "output",
-        errorMode: "throw",
-      }),
+      204: { type: "null" },
       409: { $ref: "HttpError" },
       500: { $ref: "HttpError" },
     },
@@ -60,8 +57,13 @@ export const registerRoute: RouteOptions<
       return user.id;
     });
 
-    const { webToken, refreshCookie } = await request.server.service.auth.createWebSession(userId);
+    const session = await request.server.service.auth.createWebSession(userId);
 
-    return reply.code(201).setCookie(...refreshCookie).send(webToken);
+    return reply
+      .code(204)
+      .setCookie(...session.accessCookie)
+      .setCookie(...session.accessExpiredAtCookie)
+      .setCookie(...session.refreshCookie)
+      .send();
   },
 };

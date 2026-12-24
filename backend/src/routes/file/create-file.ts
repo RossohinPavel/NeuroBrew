@@ -21,7 +21,7 @@ export const createFileRoute: RouteOptions<
     summary: "Create a file",
     description: "Creates a file in a project owned by the authenticated user.",
     tags: ["file"],
-    security: [{ bearerAuth: [] }],
+    security: [{ bearerAuth: [] }, { accessCookieAuth: [] }],
     body: toJsonSchema(contracts.CreateFileRequestSchema, {
       typeMode: "input",
       errorMode: "throw",

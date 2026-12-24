@@ -19,7 +19,7 @@ export const putAvatarRoute: RouteOptions<
     summary: "Update current user's avatar",
     description: "Uploads one PNG, JPEG or WebP avatar via multipart (up to 1 MiB).",
     tags: ["user"],
-    security: [{ bearerAuth: [] }],
+    security: [{ bearerAuth: [] }, { accessCookieAuth: [] }],
     body: {
       content: {
         "multipart/form-data": {

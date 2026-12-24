@@ -19,12 +19,9 @@ export const TokenResponseSchema = v.object({
   accessToken: v.string(),
   refreshToken: v.string(),
   tokenType: v.literal("Bearer"),
-  expiresIn: v.number(),
+  expiresAt: v.string(),
 });
 
-export const WebTokenResponseSchema = v.omit(TokenResponseSchema, ["refreshToken"]);
-
 export type TokenResponse = v.InferOutput<typeof TokenResponseSchema>;
-export type WebTokenResponse = v.InferOutput<typeof WebTokenResponseSchema>;
 export type RegisterRequest = v.InferInput<typeof RegisterRequestSchema>;
 export type LoginRequest = v.InferInput<typeof LoginRequestSchema>;

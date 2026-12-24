@@ -20,7 +20,7 @@ export const deleteProjectRoute: RouteOptions<
     summary: "Delete a project",
     description: "Deletes a project owned by the authenticated user.",
     tags: ["project"],
-    security: [{ bearerAuth: [] }],
+    security: [{ bearerAuth: [] }, { accessCookieAuth: [] }],
     params: toJsonSchema(contracts.PostgresIdParamsSchema, {
       typeMode: "input",
       errorMode: "throw",

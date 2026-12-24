@@ -19,7 +19,7 @@ export const createProjectRoute: RouteOptions<
     summary: "Create a project",
     description: "Creates a project for the authenticated user.",
     tags: ["project"],
-    security: [{ bearerAuth: [] }],
+    security: [{ bearerAuth: [] }, { accessCookieAuth: [] }],
     body: toJsonSchema(contracts.CreateProjectRequestSchema, {
       typeMode: "input",
       errorMode: "throw",

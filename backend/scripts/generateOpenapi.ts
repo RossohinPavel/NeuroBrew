@@ -3,7 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { ajvFilePlugin } from "@fastify/multipart";
 import fastify from "fastify";
 import { loadEnvFile } from "node:process";
-import { refreshTokenCookieName } from "../src/service/auth/cookie.js";
+import { Cookie } from "../src/service/auth/cookie.js";
 import sensible from "@fastify/sensible";
 import swagger from "@fastify/swagger";
 import { apiRoutes } from "../src/routes/api-routes.js";
@@ -32,10 +32,15 @@ try {
             scheme: "bearer",
             bearerFormat: "JWT",
           },
+          accessCookieAuth: {
+            type: "apiKey",
+            in: "cookie",
+            name: Cookie.accessToken.name,
+          },
           refreshCookieAuth: {
             type: "apiKey",
             in: "cookie",
-            name: refreshTokenCookieName,
+            name: Cookie.refreshToken.name,
           },
         },
       },

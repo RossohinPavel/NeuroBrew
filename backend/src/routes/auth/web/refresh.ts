@@ -1,18 +1,16 @@
-import * as contracts from "@shared/contracts";
 import * as tables from "../../../database/index.js";
 import { and, eq, gt, isNull } from "drizzle-orm";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
-import { refreshTokenCookieName, refreshTokenCookieOption } from "../../../service/auth/cookie.js";
+import { Cookie } from "../../../service/auth/cookie.js";
+import { requireRefreshToken } from "../../../service/auth/index.js";
 import type { RouteOptions } from "fastify";
 import type { SignPayloadType } from "@fastify/jwt";
-import { toJsonSchema } from "@valibot/to-json-schema";
 
 
 export const refreshRoute: RouteOptions<
   Server,
   IncomingMessage,
-  ServerResponse,
-  { Reply: contracts.WebTokenResponse }
+  ServerResponse
 > = {
   method: "POST",
   url: "/refresh",
@@ -23,16 +21,13 @@ export const refreshRoute: RouteOptions<
     tags: ["auth"],
     security: [{ refreshCookieAuth: [] }],
     response: {
-      200: toJsonSchema(contracts.WebTokenResponseSchema, {
-        typeMode: "output",
-        errorMode: "throw",
-      }),
+      204: { type: "null" },
       400: { $ref: "HttpError" },
       401: { $ref: "HttpError" },
       500: { $ref: "HttpError" },
     },
   },
-  onRequest: (request) => request.refreshJwtVerify({ onlyCookie: true }),
+  onRequest: requireRefreshToken,
   // Продлевает действующую сессию и перевыпускает её токены.
   handler: async (request, reply) => {
     const { userId, jti } = request.user;
@@ -66,18 +61,25 @@ export const refreshRoute: RouteOptions<
       throw request.server.httpErrors.unauthorized("Invalid refresh token");
     }
 
-    const accessToken = request.server.jwt.access.sign(
-      { userId: session.userId },
-      { jti },
-    );
+    const accessTokenPayload: SignPayloadType = { userId: session.userId };
+    const accessToken = request.server.jwt.access.sign(accessTokenPayload, {
+      jti,
+      mutatePayload: true,
+    });
+
+    if (accessTokenPayload.exp === undefined) {
+      throw new Error("Access token expiration timestamp is missing");
+    }
 
     return reply
-      .code(200)
-      .setCookie(refreshTokenCookieName, refreshToken, refreshTokenCookieOption)
-      .send({
-        accessToken,
-        tokenType: "Bearer",
-        expiresIn: 900,
-      });
+      .code(204)
+      .setCookie(Cookie.accessToken.name, accessToken, Cookie.accessToken.options)
+      .setCookie(
+        Cookie.accessTokenExpiredAt.name,
+        String(accessTokenPayload.exp),
+        Cookie.accessTokenExpiredAt.options,
+      )
+      .setCookie(Cookie.refreshToken.name, refreshToken, Cookie.refreshToken.options)
+      .send();
   },
 };

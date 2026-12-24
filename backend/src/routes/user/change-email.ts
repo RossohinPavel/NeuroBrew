@@ -21,7 +21,7 @@ export const changeEmailRoute: RouteOptions<
     summary: "Change current user's email",
     description: "Changes the authenticated user's email.",
     tags: ["user"],
-    security: [{ bearerAuth: [] }],
+    security: [{ bearerAuth: [] }, { accessCookieAuth: [] }],
     body: toJsonSchema(contracts.ChangeEmailRequestSchema, {
       typeMode: "input",
       errorMode: "throw",

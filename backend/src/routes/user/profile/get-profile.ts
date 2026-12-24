@@ -20,7 +20,7 @@ export const getProfileRoute: RouteOptions<
     summary: "Get current user's profile",
     description: "Returns the profile of the authenticated user.",
     tags: ["user"],
-    security: [{ bearerAuth: [] }],
+    security: [{ bearerAuth: [] }, { accessCookieAuth: [] }],
     response: {
       200: toJsonSchema(contracts.ProfileResponseSchema, {
         typeMode: "output",

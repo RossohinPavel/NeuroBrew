@@ -21,7 +21,7 @@ export const changePasswordRoute: RouteOptions<
     summary: "Change current user's password",
     description: "Changes the authenticated user's password.",
     tags: ["user"],
-    security: [{ bearerAuth: [] }],
+    security: [{ bearerAuth: [] }, { accessCookieAuth: [] }],
     body: toJsonSchema(contracts.ChangePasswordRequestSchema, {
       typeMode: "input",
       errorMode: "throw",

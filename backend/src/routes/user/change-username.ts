@@ -21,7 +21,7 @@ export const changeUsernameRoute: RouteOptions<
     summary: "Change current user's username",
     description: "Changes the authenticated user's username.",
     tags: ["user"],
-    security: [{ bearerAuth: [] }],
+    security: [{ bearerAuth: [] }, { accessCookieAuth: [] }],
     body: toJsonSchema(contracts.ChangeUsernameRequestSchema, {
       typeMode: "input",
       errorMode: "throw",
