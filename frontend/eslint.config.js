@@ -53,6 +53,6 @@ export default [
     },
   },
   {
-    ignores: ['eslint.config.js', 'src/routeTree.gen.ts'],
+    ignores: ['eslint.config.js', 'src/runtime/routeTree.gen.ts'],
   },
 ]

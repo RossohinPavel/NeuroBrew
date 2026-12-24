@@ -6,9 +6,9 @@ import {
   createRootRoute,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import Footer from "../components/Footer";
-import Header from "../components/Header";
-import appCss from "../styles.css?url";
+import Footer from "../modules/footer";
+import Header from "../modules/header";
+import appCss from "./styles.css?url";
 
 
 const THEME_INIT_SCRIPT =
