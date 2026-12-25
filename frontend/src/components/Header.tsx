@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import ThemeToggle from "./theme-toggle";
+import ThemeToggle from "./ThemeToggle";
 
 
 export default function Header() {

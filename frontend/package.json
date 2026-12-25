@@ -28,7 +28,7 @@
     "@tailwindcss/typography": "^0.5.16",
     "@tanstack/devtools-vite": "0.8.8",
     "@tanstack/eslint-config": "0.5.0",
-    "@tanstack/virtual-file-routes": "1.162.1",
+    "@tanstack/intent": "0.5.7",
     "@typescript-eslint/eslint-plugin": "8.77.0",
     "@types/node": "^22.10.2",
     "@types/react": "^19.2.0",
@@ -38,5 +38,35 @@
     "eslint-plugin-unused-imports": "4.4.1",
     "typescript": "^6.0.2",
     "vite": "^8.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "lightningcss"
+    ]
+  },
+  "intent": {
+    "skills": [
+      "@tailwindcss/typography",
+      "@tailwindcss/vite",
+      "@tanstack/devtools-vite",
+      "@tanstack/eslint-config",
+      "@tanstack/react-devtools",
+      "@tanstack/react-router",
+      "@tanstack/react-router-devtools",
+      "@tanstack/react-start",
+      "@tanstack/router-core",
+      "@types/node",
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "eslint",
+      "nitro",
+      "react",
+      "react-dom",
+      "tailwindcss",
+      "typescript",
+      "vite"
+    ]
   }
 }

@@ -13,14 +13,7 @@ const config = defineConfig({
     devtools(),
     nitro({ rollupConfig: { external: [/^@sentry\//] } }),
     tailwindcss(),
-    tanstackStart({
-      router: {
-        entry: 'runtime/router.tsx',
-        routesDirectory: '.',
-        generatedRouteTree: 'runtime/routeTree.gen.ts',
-        virtualRouteConfig: './src/runtime/routes.ts',
-      },
-    }),
+    tanstackStart(),
     viteReact(),
   ],
 })
