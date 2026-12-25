@@ -74,8 +74,8 @@ function App() {
             Edit <code>src/routes/index.tsx</code> to customize the home page.
           </li>
           <li>
-            Update <code>src/components/Header.tsx</code> and{" "}
-            <code>src/components/Footer.tsx</code> for brand links.
+            Update <code>src/modules/header.tsx</code> and{" "}
+            <code>src/modules/footer.tsx</code> for brand links.
           </li>
           <li>
             Add routes in <code>src/routes</code> and tweak visual tokens in{" "}
