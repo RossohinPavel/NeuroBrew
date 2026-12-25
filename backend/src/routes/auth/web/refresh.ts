@@ -57,7 +57,11 @@ export const refreshRoute: RouteOptions<
       });
 
     if (!session) {
-      throw request.server.httpErrors.unauthorized("Invalid refresh token");
+      return reply
+        .clearCookie(Cookie.accessToken.name, Cookie.accessToken.options)
+        .clearCookie(Cookie.accessTokenExpiredAt.name, Cookie.accessTokenExpiredAt.options)
+        .clearCookie(Cookie.refreshToken.name, Cookie.refreshToken.options)
+        .unauthorized("Invalid refresh token");
     }
 
     const accessTokenPayload: SignPayloadType = { userId: session.userId, sid: session.id };

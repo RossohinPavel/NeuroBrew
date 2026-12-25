@@ -29,7 +29,7 @@ export const Cookie = {
       httpOnly: true,
       secure: ENV.NODE_ENV === "production",
       sameSite: "lax",
-      path: "/auth/web/refresh",
+      path: "/",
       // Срок хранения cookie определяется сроком действия refresh JWT (sign.expiresIn).
       maxAge: 30 * 24 * 60 * 60,
     },
