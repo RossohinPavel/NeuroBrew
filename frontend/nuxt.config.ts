@@ -3,6 +3,12 @@ import tailwindcss from "@tailwindcss/vite";
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: ["@nuxt/eslint", "shadcn-nuxt"],
+  app: {
+    head: {
+      title: "NeuroBrew",
+      htmlAttrs: { lang: "ru" },
+    },
+  },
   runtimeConfig: {
     apiBaseInternal: "",
     public: {
