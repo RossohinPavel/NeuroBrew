@@ -16,6 +16,7 @@
   "dependencies": {
     "@lucide/vue": "^1.96.0",
     "@tanstack/vue-query": "^5.108.10",
+    "@vueuse/core": "^15.1.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "nuxt": "^4.7.1",

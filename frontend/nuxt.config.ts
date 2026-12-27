@@ -6,7 +6,6 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: "NeuroBrew",
-      htmlAttrs: { lang: "ru" },
     },
   },
   runtimeConfig: {
