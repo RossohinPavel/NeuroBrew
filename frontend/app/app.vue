@@ -3,6 +3,8 @@
   <Body class="flex min-h-dvh flex-col">
     <NuxtRouteAnnouncer />
     <TopBar />
-    <NuxtLayout />
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
   </Body>
 </template>

@@ -7,7 +7,7 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "lint": "eslint app --fix",
+    "lint": "eslint app server shared --fix",
     "preview": "nuxt preview",
     "start": "nuxt start",
     "shadcn": "shadcn-vue",
