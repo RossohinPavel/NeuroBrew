@@ -4,7 +4,7 @@ import withNuxt from "./.nuxt/eslint.config.mjs";
 
 
 export default withNuxt(
-  globalIgnores(["app/components/shadcn/"]),
+  globalIgnores(["app/api/generated/", "app/components/shadcn/"]),
   {
     plugins: {
       "@stylistic": stylistic,

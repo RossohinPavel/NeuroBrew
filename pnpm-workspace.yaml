@@ -10,7 +10,7 @@ allowBuilds:
   argon2: true
   esbuild: true
   unrs-resolver: true
-
+  vue-demi: true
 minimumReleaseAgeExclude:
   - '@tanstack/history@1.162.6'
   - '@tanstack/react-router-devtools@1.167.7'

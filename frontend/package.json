@@ -3,6 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "api:generate": "orval",
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
@@ -14,6 +15,7 @@
   },
   "dependencies": {
     "@lucide/vue": "^1.96.0",
+    "@tanstack/vue-query": "^5.108.10",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "nuxt": "^4.7.1",
@@ -29,6 +31,7 @@
     "@stylistic/eslint-plugin": "^5.10.0",
     "@tailwindcss/vite": "^4.3.5",
     "eslint": "^10.17.0",
+    "orval": "^8.55.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3"
   }

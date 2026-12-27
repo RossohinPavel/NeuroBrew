@@ -3,6 +3,12 @@ import tailwindcss from "@tailwindcss/vite";
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: ["@nuxt/eslint", "shadcn-nuxt"],
+  runtimeConfig: {
+    apiBaseInternal: "",
+    public: {
+      apiBase: "",
+    },
+  },
   components: [
     { path: "~/components/islands", island: true },
     { path: "~/components/global", global: true },
