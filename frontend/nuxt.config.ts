@@ -1,6 +1,21 @@
+import tailwindcss from "@tailwindcss/vite";
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ["@nuxt/eslint"],
+  modules: ["@nuxt/eslint", "shadcn-nuxt"],
+  components: [
+    { path: "~/components/islands", island: true },
+    { path: "~/components/global", global: true },
+    { path: "~/components", ignore: ["shadcn/**"] },
+  ],
+  shadcn: {
+    prefix: "Ui",
+    componentDir: "@/components/shadcn/ui",
+  },
+  css: ["~/assets/css/tailwind.css"],
+  vite: {
+    plugins: [tailwindcss()],
+  },
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
   eslint: {
