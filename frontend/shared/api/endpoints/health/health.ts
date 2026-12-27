@@ -25,7 +25,7 @@ import type {
   Health503
 } from '../../models';
 
-import { apiFetch } from '../../../fetcher';
+import { apiFetch } from '../../fetcher';
 
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];

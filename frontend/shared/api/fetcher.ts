@@ -1,6 +1,7 @@
 import type { FetchOptions } from "nuxt/app";
 import { ensureBrowserSession } from "./session.client";
 import { ensureServerSession } from "./session.server";
+import { $fetch, useRuntimeConfig } from "#imports";
 
 
 type OperationMeta = {

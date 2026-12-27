@@ -1,3 +1,6 @@
+import { useRequestEvent } from "#imports";
+
+
 export function ensureServerSession(_baseURL: string) {
   const event = useRequestEvent();
   if (!event) {

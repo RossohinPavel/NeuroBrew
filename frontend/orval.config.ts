@@ -6,15 +6,15 @@ export default defineConfig({
     input: "../backend/.temp/openapi.json",
     output: {
       mode: "tags-split",
-      target: "./app/api/generated/endpoints",
-      schemas: "./app/api/generated/models",
+      target: "./shared/api/endpoints",
+      schemas: "./shared/api/models",
       client: "vue-query",
       httpClient: "fetch",
       clean: true,
       tagsSplitDeduplication: true,
       override: {
         mutator: {
-          path: "./app/api/fetcher.ts",
+          path: "./shared/api/fetcher.ts",
           name: "apiFetch",
         },
         fetch: {
