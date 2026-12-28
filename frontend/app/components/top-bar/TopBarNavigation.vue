@@ -1,8 +1,5 @@
 <script setup lang="ts">
-const isAuthenticated = useState(
-  "isAuthenticated",
-  () => useRequestEvent()?.context.isAuthenticated ?? false,
-);
+const isAuthenticated = useIsAuthenticated();
 </script>
 
 <template>
