@@ -1,48 +1,37 @@
 import type { FetchOptions } from "nuxt/app";
-import { ensureBrowserSession } from "./session.client";
-import { ensureServerSession } from "./session.server";
-import { $fetch, useRuntimeConfig } from "#imports";
+import { useRequestEvent } from "nuxt/app";
+import { ApiCookie } from "./constants";
+import { ensureClientSession } from "./fetcher.client";
+import { ensureServerSession, proxyRequestCookies } from "./fetcher.server";
 
 
-type OperationMeta = {
-  security?: Record<string, string[]>[];
-};
-
-export async function apiFetch<T>(url: string, options: FetchOptions, meta: OperationMeta) {
+export const apiFetch = async <T>(
+  url: string,
+  options: FetchOptions,
+  meta?: { security?: Record<string, string[]>[] },
+) => {
   const config = useRuntimeConfig();
-  const needsSession = meta.security?.some((scheme) => "accessCookieAuth" in scheme) ?? false;
-  const headers = new Headers(options.headers);
-  headers.delete("cookie");
-
-  const request = {
-    ...options,
-    body: options.body ?? undefined,
-    headers,
-  };
+  const needsSession = meta?.security?.
+    some((scheme) => ApiCookie.accessToken.security in scheme) ?? false;
 
   if (import.meta.server) {
     const baseURL = config.apiBaseInternal;
+    const event = useRequestEvent();
 
     if (needsSession) {
-      const cookie = await ensureServerSession(baseURL);
-      if (cookie) {
-        headers.set("cookie", cookie);
-      }
+      await ensureServerSession(event, baseURL);
     }
 
-    return $fetch<T>(url, { ...request, baseURL });
+    const headers = proxyRequestCookies(event, options.headers);
+
+    return $fetch<T>(url, { ...options, baseURL, headers });
   }
 
   const baseURL = config.public.apiBase;
-  const credentials = needsSession ? "include" : options.credentials ?? "omit";
 
   if (needsSession) {
-    await ensureBrowserSession(baseURL);
+    await ensureClientSession(baseURL);
   }
 
-  return $fetch<T>(url, {
-    ...request,
-    baseURL,
-    credentials,
-  });
-}
+  return $fetch<T>(url, { ...options, baseURL });
+};
