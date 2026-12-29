@@ -1,39 +1,27 @@
 {
   "name": "frontend",
-  "type": "module",
+  "version": "0.1.0",
   "private": true,
   "scripts": {
-    "api:generate": "orval",
-    "build": "nuxt build",
-    "dev": "nuxt dev",
-    "generate": "nuxt generate",
-    "lint": "eslint app server shared --fix",
-    "preview": "nuxt preview",
-    "start": "nuxt start",
-    "shadcn": "shadcn-vue",
-    "postinstall": "nuxt prepare"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
   },
   "dependencies": {
-    "@lucide/vue": "^1.96.0",
-    "@tanstack/vue-query": "^5.108.10",
-    "@vueuse/core": "^15.1.0",
-    "class-variance-authority": "^0.7.1",
-    "cn": "^0.5.2",
-    "nuxt": "^4.7.1",
-    "reka-ui": "^2.13.0",
-    "shadcn-nuxt": "2.9.0",
-    "shadcn-vue": "^2.9.0",
-    "tw-animate-css": "^1.5.0",
-    "vue": "^3.5.46",
-    "vue-router": "^5.5.3"
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@nuxt/eslint": "1.17.0",
-    "@stylistic/eslint-plugin": "^5.10.0",
-    "@tailwindcss/vite": "^4.3.5",
-    "eslint": "^10.17.0",
-    "orval": "^8.55.0",
-    "tailwindcss": "^4.3.5",
-    "typescript": "~6.0.3"
-  }
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@12.31.0"
 }
