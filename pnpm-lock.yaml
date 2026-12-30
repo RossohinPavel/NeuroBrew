@@ -284,6 +284,9 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
+      cookie:
+        specifier: ^2.0.2
+        version: 2.0.2
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
