@@ -6,11 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "api:generate": "orval",
     "lint": "eslint \"src/**/*.{ts,tsx}\" --fix",
     "shadcn": "pnpm dlx shadcn@latest"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
+    "@tanstack/react-query": "^5.109.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.96.0",
@@ -30,6 +32,7 @@
     "eslint": "^10.17.0",
     "eslint-config-next": "16.5.3",
     "eslint-plugin-import-x": "4.20.5",
+    "orval": "^8.57.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5.9.3",
     "typescript-eslint": "8.77.0"
