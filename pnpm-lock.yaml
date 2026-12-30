@@ -302,6 +302,9 @@ importers:
       tw-animate-css:
         specifier: ^1.5.0
         version: 1.5.0
+      valibot:
+        specifier: 'catalog:'
+        version: 1.6.0(typescript@5.9.3)
     devDependencies:
       '@eslint/js':
         specifier: 10.0.1
