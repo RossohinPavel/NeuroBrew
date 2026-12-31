@@ -22,6 +22,17 @@ export const TokenResponseSchema = v.object({
   expiresAt: v.string(),
 });
 
+// Путь редиректа начинается с одного прямого слеша. Обратные слеши
+// и управляющие ASCII-символы запрещены в любой позиции.
+// Например, /my project допустим, а //example.com отклоняется.
+export const WebRefreshQuerySchema = v.object({
+  redirectTo: v.optional(v.pipe(
+    v.string(),
+    v.regex(/^\/(?!\/)[^\\\x00-\x1F\x7F]*$/),
+  )),
+});
+
 export type TokenResponse = v.InferOutput<typeof TokenResponseSchema>;
 export type RegisterRequest = v.InferInput<typeof RegisterRequestSchema>;
 export type LoginRequest = v.InferInput<typeof LoginRequestSchema>;
+export type WebRefreshQuery = v.InferInput<typeof WebRefreshQuerySchema>;

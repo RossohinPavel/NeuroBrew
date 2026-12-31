@@ -17,6 +17,7 @@ import type {
 import type {
   Def0,
   WebLoginBody,
+  WebRefreshParams,
   WebRegisterBody
 } from '../../models';
 
@@ -320,21 +321,28 @@ export const useWebLogout = <TError = globalThis.Error & { info?: Def0; status?:
       > => {
       return useMutation(getWebLogoutMutationOptions(options), queryClient);
     }
-    export const getWebRefreshUrl = () => {
+    export const getWebRefreshUrl = (params?: WebRefreshParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/web/refresh`
+  return stringifiedParams.length > 0 ? `${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/web/refresh?${stringifiedParams}` : `${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/web/refresh`
 }
 
 /**
- * Renews authentication for the current session.
+ * Renews the session and optionally redirects to the internal path in redirectTo.
  * @summary Refresh authentication
  */
-export const webRefresh = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<void> => {
+export const webRefresh = async (params?: WebRefreshParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<void> => {
 
-  const res = await (fetchFn ?? fetch)(getWebRefreshUrl(),
+  const res = await (fetchFn ?? fetch)(getWebRefreshUrl(params),
   {
     ...options,
     method: 'POST'
@@ -366,9 +374,9 @@ export const webRefresh = async ( options?: RequestInit, fetchFn?: typeof global
 
 export const getWebRefreshMutationKey = () => ['webRefresh'] as const;
 
-export const getWebRefreshMutationOptions = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webRefresh>>, TError,void, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
-): UseMutationOptions<Awaited<ReturnType<typeof webRefresh>>, TError,void, TContext> => {
+export const getWebRefreshMutationOptions = <TError = globalThis.Error & { info?: void | Def0; status?: number },
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webRefresh>>, TError,WebRefreshMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
+): UseMutationOptions<Awaited<ReturnType<typeof webRefresh>>, TError,WebRefreshMutationVariables, TContext> => {
 
 const mutationKey = getWebRefreshMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
@@ -380,10 +388,10 @@ const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = opt
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof webRefresh>>, void> = () => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof webRefresh>>, WebRefreshMutationVariables> = (props) => {
+          const {params} = props ?? {};
 
-
-          return  webRefresh(fetchOptions, fetcherFn)
+          return  webRefresh(params,fetchOptions, fetcherFn)
         }
 
 
@@ -395,19 +403,19 @@ const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = opt
 
     export type WebRefreshMutationResult = NonNullable<Awaited<ReturnType<typeof webRefresh>>>
 
-    export type WebRefreshMutationError = globalThis.Error & { info?: Def0; status?: number }
-
+    export type WebRefreshMutationError = globalThis.Error & { info?: void | Def0; status?: number }
+    export type WebRefreshMutationVariables = {params?: WebRefreshParams}
 
     /**
- * Renews authentication for the current session.
+ * Renews the session and optionally redirects to the internal path in redirectTo.
  * @summary Refresh authentication
  */
-export const useWebRefresh = <TError = globalThis.Error & { info?: Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webRefresh>>, TError,void, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
+export const useWebRefresh = <TError = globalThis.Error & { info?: void | Def0; status?: number },
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webRefresh>>, TError,WebRefreshMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof webRefresh>>,
         TError,
-        void,
+        WebRefreshMutationVariables,
         TContext
       > => {
       return useMutation(getWebRefreshMutationOptions(options), queryClient);

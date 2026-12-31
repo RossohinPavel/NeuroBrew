@@ -48,4 +48,5 @@ export * from './patchProfile200';
 export * from './patchProfileBody';
 export * from './putAvatarBody';
 export * from './webLoginBody';
+export * from './webRefreshParams';
 export * from './webRegisterBody';

@@ -7,6 +7,7 @@
 import type {
   Def0,
   WebLoginBody,
+  WebRefreshParams,
   WebRegisterBody
 } from '../../models';
 
@@ -203,6 +204,11 @@ export type webRefreshResponse204 = {
   status: 204
 }
 
+export type webRefreshResponse303 = {
+  data: void
+  status: 303
+}
+
 export type webRefreshResponse400 = {
   data: Def0
   status: 400
@@ -221,27 +227,34 @@ export type webRefreshResponse500 = {
 export type webRefreshResponseSuccess = (webRefreshResponse204) & {
   headers: Headers;
 };
-export type webRefreshResponseError = (webRefreshResponse400 | webRefreshResponse401 | webRefreshResponse500) & {
+export type webRefreshResponseError = (webRefreshResponse303 | webRefreshResponse400 | webRefreshResponse401 | webRefreshResponse500) & {
   headers: Headers;
 };
 
 export type webRefreshResponse = (webRefreshResponseSuccess | webRefreshResponseError)
 
-export const getWebRefreshUrl = () => {
+export const getWebRefreshUrl = (params?: WebRefreshParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `${process.env.BACKEND_ORIGIN}/auth/web/refresh`
+  return stringifiedParams.length > 0 ? `${process.env.BACKEND_ORIGIN}/auth/web/refresh?${stringifiedParams}` : `${process.env.BACKEND_ORIGIN}/auth/web/refresh`
 }
 
 /**
- * Renews authentication for the current session.
+ * Renews the session and optionally redirects to the internal path in redirectTo.
  * @summary Refresh authentication
  */
-export const webRefresh = async ( options?: RequestInit): Promise<webRefreshResponse> => {
+export const webRefresh = async (params?: WebRefreshParams, options?: RequestInit): Promise<webRefreshResponse> => {
 
-  const res = await fetch(getWebRefreshUrl(),
+  const res = await fetch(getWebRefreshUrl(params),
   {
     ...options,
     method: 'POST'
