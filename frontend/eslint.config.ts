@@ -14,7 +14,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "src/shared/shadcn/**",
-    "src/shared/api/generated/**",
+    "src/shared/api/**",
   ]),
   eslint.configs.recommended,
   ...nextVitals,

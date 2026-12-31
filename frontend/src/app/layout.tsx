@@ -1,6 +1,8 @@
 import { Inter } from "next/font/google";
 import type { Metadata } from "next";
 import "./globals.css";
+import { TopBar } from "@/components/top-bar";
+import { isAuthorized } from "@/entities/session";
 import { cn } from "@/shared/shadcn/utils";
 
 
@@ -15,13 +17,16 @@ export const metadata: Metadata = {
 
 export const instant = false;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const authorized = await isAuthorized();
+
   return (
     <html
       lang="ru"
       className={cn("dark font-sans", inter.variable)}
     >
       <body className="flex min-h-dvh flex-col">
+        <TopBar authorized={authorized} />
         {children}
       </body>
     </html>
