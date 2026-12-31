@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { TopBar } from "@/components/top-bar";
 import { isAuthorized } from "@/entities/session";
+import { QueryProvider } from "@/shared/api/browser/query-provider";
 import { cn } from "@/shared/shadcn/utils";
 
 
@@ -26,8 +27,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("dark font-sans", inter.variable)}
     >
       <body className="flex min-h-dvh flex-col">
-        <TopBar authorized={authorized} />
-        {children}
+        <QueryProvider>
+          <TopBar authorized={authorized} />
+          {children}
+        </QueryProvider>
       </body>
     </html>
   );

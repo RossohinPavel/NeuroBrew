@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@shared/contracts": ["../shared/contracts/dist/index.js"]
     }
   },
   "include": [
