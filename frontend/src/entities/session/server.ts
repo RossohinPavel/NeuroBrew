@@ -4,13 +4,13 @@ import { parseSetCookie, stringifyCookie } from "cookie";
 import { cookies } from "next/headers";
 import { cache } from "react";
 import { getWebRefreshUrl } from "@/shared/api/generated/endpoints/auth/auth";
-import { ENV } from "@/shared/env";
-import { unixSecondsToDate } from "@/shared/utils";
 import {
   ACCESS_TOKEN_COOKIE_NAME,
   ACCESS_TOKEN_EXPIRED_AT_COOKIE_NAME,
   REFRESH_TOKEN_COOKIE_NAME,
-} from "./cookies";
+} from "@/shared/api/constants";
+import { ENV } from "@/shared/env";
+import { unixSecondsToDate } from "@/shared/utils";
 import type { NextRequest, NextResponse } from "next/server";
 
 
