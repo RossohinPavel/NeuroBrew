@@ -59,9 +59,9 @@ export const getLookupUserUrl = (params: LookupUserParams,) => {
  * Looks up a public user by the username query parameter.
  * @summary Look up a public user
  */
-export const lookupUser = async (params: LookupUserParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<lookupUserResponse> => {
+export const lookupUser = async (params: LookupUserParams, options?: RequestInit): Promise<lookupUserResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getLookupUserUrl(params),
+  const res = await fetch(getLookupUserUrl(params),
   {
     ...options,
     method: 'GET'

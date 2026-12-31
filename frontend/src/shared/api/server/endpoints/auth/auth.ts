@@ -73,9 +73,9 @@ export const getWebRegisterUrl = () => {
  * Creates a new user account and starts a session.
  * @summary Register a user
  */
-export const webRegister = async (webRegisterBody: WebRegisterBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<webRegisterResponse> => {
+export const webRegister = async (webRegisterBody: WebRegisterBody, options?: RequestInit): Promise<webRegisterResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getWebRegisterUrl(),
+  const res = await fetch(getWebRegisterUrl(),
   {
     ...options,
     ...jsonRequestOptions('POST', webRegisterBody, options?.headers)
@@ -126,9 +126,9 @@ export const getWebLoginUrl = () => {
  * Authenticates a user and starts a new session.
  * @summary Log in a user
  */
-export const webLogin = async (webLoginBody: WebLoginBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<webLoginResponse> => {
+export const webLogin = async (webLoginBody: WebLoginBody, options?: RequestInit): Promise<webLoginResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getWebLoginUrl(),
+  const res = await fetch(getWebLoginUrl(),
   {
     ...options,
     ...jsonRequestOptions('POST', webLoginBody, options?.headers)
@@ -179,9 +179,9 @@ export const getWebLogoutUrl = () => {
  * Revokes the current authentication session and clears its cookies.
  * @summary Log out current session
  */
-export const webLogout = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<webLogoutResponse> => {
+export const webLogout = async ( options?: RequestInit): Promise<webLogoutResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getWebLogoutUrl(),
+  const res = await fetch(getWebLogoutUrl(),
   {
     ...options,
     method: 'POST'
@@ -239,9 +239,9 @@ export const getWebRefreshUrl = () => {
  * Renews authentication for the current session.
  * @summary Refresh authentication
  */
-export const webRefresh = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<webRefreshResponse> => {
+export const webRefresh = async ( options?: RequestInit): Promise<webRefreshResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getWebRefreshUrl(),
+  const res = await fetch(getWebRefreshUrl(),
   {
     ...options,
     method: 'POST'

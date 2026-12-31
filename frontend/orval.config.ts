@@ -31,7 +31,6 @@ export default defineConfig({
         fetch: {
           includeHttpResponseReturnType: true,
           forceSuccessResponse: false,
-          useRuntimeFetcher: true,
         },
       },
     },

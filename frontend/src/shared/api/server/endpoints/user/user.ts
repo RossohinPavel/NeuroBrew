@@ -79,9 +79,9 @@ export const getGetUserUrl = () => {
  * Returns the authenticated user.
  * @summary Get current user
  */
-export const getUser = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<getUserResponse> => {
+export const getUser = async ( options?: RequestInit): Promise<getUserResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getGetUserUrl(),
+  const res = await fetch(getGetUserUrl(),
   {
     ...options,
     method: 'GET'
@@ -139,9 +139,9 @@ export const getDeleteUserUrl = () => {
  * Deletes the authenticated user.
  * @summary Delete current user
  */
-export const deleteUser = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<deleteUserResponse> => {
+export const deleteUser = async ( options?: RequestInit): Promise<deleteUserResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getDeleteUserUrl(),
+  const res = await fetch(getDeleteUserUrl(),
   {
     ...options,
     method: 'DELETE'
@@ -204,9 +204,9 @@ export const getChangeUsernameUrl = () => {
  * Changes the authenticated user's username.
  * @summary Change current user's username
  */
-export const changeUsername = async (changeUsernameBody: ChangeUsernameBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<changeUsernameResponse> => {
+export const changeUsername = async (changeUsernameBody: ChangeUsernameBody, options?: RequestInit): Promise<changeUsernameResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getChangeUsernameUrl(),
+  const res = await fetch(getChangeUsernameUrl(),
   {
     ...options,
     ...jsonRequestOptions('PUT', changeUsernameBody, options?.headers)
@@ -267,9 +267,9 @@ export const getChangeEmailUrl = () => {
  * Changes the authenticated user's email.
  * @summary Change current user's email
  */
-export const changeEmail = async (changeEmailBody: ChangeEmailBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<changeEmailResponse> => {
+export const changeEmail = async (changeEmailBody: ChangeEmailBody, options?: RequestInit): Promise<changeEmailResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getChangeEmailUrl(),
+  const res = await fetch(getChangeEmailUrl(),
   {
     ...options,
     ...jsonRequestOptions('PUT', changeEmailBody, options?.headers)
@@ -325,9 +325,9 @@ export const getChangePasswordUrl = () => {
  * Changes the authenticated user's password.
  * @summary Change current user's password
  */
-export const changePassword = async (changePasswordBody: ChangePasswordBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<changePasswordResponse> => {
+export const changePassword = async (changePasswordBody: ChangePasswordBody, options?: RequestInit): Promise<changePasswordResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getChangePasswordUrl(),
+  const res = await fetch(getChangePasswordUrl(),
   {
     ...options,
     ...jsonRequestOptions('PUT', changePasswordBody, options?.headers)
@@ -398,11 +398,11 @@ export const getPutAvatarUrl = () => {
  * Uploads one PNG, JPEG or WebP avatar via multipart (up to 1 MiB).
  * @summary Update current user's avatar
  */
-export const putAvatar = async (putAvatarBody: PutAvatarBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<putAvatarResponse> => {
+export const putAvatar = async (putAvatarBody: PutAvatarBody, options?: RequestInit): Promise<putAvatarResponse> => {
     const formData = new FormData();
 formData.append(`file`, putAvatarBody.file);
 
-  const res = await (fetchFn ?? fetch)(getPutAvatarUrl(),
+  const res = await fetch(getPutAvatarUrl(),
   {
     ...options,
     method: 'PUT'
@@ -460,9 +460,9 @@ export const getDeleteAvatarUrl = () => {
  * Clears the avatar image for the authenticated user.
  * @summary Delete current user's avatar
  */
-export const deleteAvatar = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<deleteAvatarResponse> => {
+export const deleteAvatar = async ( options?: RequestInit): Promise<deleteAvatarResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getDeleteAvatarUrl(),
+  const res = await fetch(getDeleteAvatarUrl(),
   {
     ...options,
     method: 'DELETE'
@@ -520,9 +520,9 @@ export const getGetProfileUrl = () => {
  * Returns the profile of the authenticated user.
  * @summary Get current user's profile
  */
-export const getProfile = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<getProfileResponse> => {
+export const getProfile = async ( options?: RequestInit): Promise<getProfileResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getGetProfileUrl(),
+  const res = await fetch(getGetProfileUrl(),
   {
     ...options,
     method: 'GET'
@@ -585,9 +585,9 @@ export const getPatchProfileUrl = () => {
  * Updates the profile of the authenticated user.
  * @summary Update current user's profile
  */
-export const patchProfile = async (patchProfileBody: PatchProfileBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<patchProfileResponse> => {
+export const patchProfile = async (patchProfileBody: PatchProfileBody, options?: RequestInit): Promise<patchProfileResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getPatchProfileUrl(),
+  const res = await fetch(getPatchProfileUrl(),
   {
     ...options,
     ...jsonRequestOptions('PATCH', patchProfileBody, options?.headers)

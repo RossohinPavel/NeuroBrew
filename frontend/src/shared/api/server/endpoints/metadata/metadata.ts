@@ -63,9 +63,9 @@ export const getListChangelogUrl = () => {
  * Returns the application changelog.
  * @summary List changelog entries
  */
-export const listChangelog = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<listChangelogResponse> => {
+export const listChangelog = async ( options?: RequestInit): Promise<listChangelogResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getListChangelogUrl(),
+  const res = await fetch(getListChangelogUrl(),
   {
     ...options,
     method: 'GET'
@@ -118,9 +118,9 @@ export const getCreateChangelogUrl = () => {
  * Creates an application changelog entry.
  * @summary Create a changelog entry
  */
-export const createChangelog = async (createChangelogBody: CreateChangelogBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<createChangelogResponse> => {
+export const createChangelog = async (createChangelogBody: CreateChangelogBody, options?: RequestInit): Promise<createChangelogResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getCreateChangelogUrl(),
+  const res = await fetch(getCreateChangelogUrl(),
   {
     ...options,
     method: 'POST',

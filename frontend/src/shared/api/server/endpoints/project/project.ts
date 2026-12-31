@@ -83,9 +83,9 @@ export const getLookupProjectUrl = (params: LookupProjectParams,) => {
  * Looks up a project by the username and project name query parameters.
  * @summary Look up a project
  */
-export const lookupProject = async (params: LookupProjectParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<lookupProjectResponse> => {
+export const lookupProject = async (params: LookupProjectParams, options?: RequestInit): Promise<lookupProjectResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getLookupProjectUrl(params),
+  const res = await fetch(getLookupProjectUrl(params),
   {
     ...options,
     method: 'GET'
@@ -145,9 +145,9 @@ export const getListProjectsUrl = (params: ListProjectsParams,) => {
  * Lists projects by the username query parameter.
  * @summary List projects
  */
-export const listProjects = async (params: ListProjectsParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<listProjectsResponse> => {
+export const listProjects = async (params: ListProjectsParams, options?: RequestInit): Promise<listProjectsResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getListProjectsUrl(params),
+  const res = await fetch(getListProjectsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -210,9 +210,9 @@ export const getCreateProjectUrl = () => {
  * Creates a project for the authenticated user.
  * @summary Create a project
  */
-export const createProject = async (createProjectBody: CreateProjectBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<createProjectResponse> => {
+export const createProject = async (createProjectBody: CreateProjectBody, options?: RequestInit): Promise<createProjectResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getCreateProjectUrl(),
+  const res = await fetch(getCreateProjectUrl(),
   {
     ...options,
     method: 'POST',
@@ -275,9 +275,9 @@ export const getDeleteProjectUrl = (id: number,) => {
  * Deletes a project owned by the authenticated user.
  * @summary Delete a project
  */
-export const deleteProject = async (id: number, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<deleteProjectResponse> => {
+export const deleteProject = async (id: number, options?: RequestInit): Promise<deleteProjectResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getDeleteProjectUrl(id),
+  const res = await fetch(getDeleteProjectUrl(id),
   {
     ...options,
     method: 'DELETE'

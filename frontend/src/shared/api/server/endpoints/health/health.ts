@@ -41,9 +41,9 @@ export const getHealthUrl = () => {
  * Returns the current health status of the backend service.
  * @summary Check service health
  */
-export const health = async ( options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<healthResponse> => {
+export const health = async ( options?: RequestInit): Promise<healthResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getHealthUrl(),
+  const res = await fetch(getHealthUrl(),
   {
     ...options,
     method: 'GET'

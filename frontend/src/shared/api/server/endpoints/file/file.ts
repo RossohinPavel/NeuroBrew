@@ -83,9 +83,9 @@ export const getLookupFileUrl = (params: LookupFileParams,) => {
  * Looks up a file by username, project name and file name query parameters.
  * @summary Look up a file
  */
-export const lookupFile = async (params: LookupFileParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<lookupFileResponse> => {
+export const lookupFile = async (params: LookupFileParams, options?: RequestInit): Promise<lookupFileResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getLookupFileUrl(params),
+  const res = await fetch(getLookupFileUrl(params),
   {
     ...options,
     method: 'GET'
@@ -145,9 +145,9 @@ export const getListFilesUrl = (params: ListFilesParams,) => {
  * Lists files in a project by username and project name query parameters.
  * @summary List files
  */
-export const listFiles = async (params: ListFilesParams, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<listFilesResponse> => {
+export const listFiles = async (params: ListFilesParams, options?: RequestInit): Promise<listFilesResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getListFilesUrl(params),
+  const res = await fetch(getListFilesUrl(params),
   {
     ...options,
     method: 'GET'
@@ -215,9 +215,9 @@ export const getCreateFileUrl = () => {
  * Creates a file in a project owned by the authenticated user.
  * @summary Create a file
  */
-export const createFile = async (createFileBody: CreateFileBody, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<createFileResponse> => {
+export const createFile = async (createFileBody: CreateFileBody, options?: RequestInit): Promise<createFileResponse> => {
 
-  const res = await (fetchFn ?? fetch)(getCreateFileUrl(),
+  const res = await fetch(getCreateFileUrl(),
   {
     ...options,
     method: 'POST',
