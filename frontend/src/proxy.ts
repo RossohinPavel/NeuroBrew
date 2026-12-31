@@ -17,6 +17,7 @@ export const proxy = (request: NextRequest) => {
   return NextResponse.redirect(getSessionRefreshRedirectUrl(request.nextUrl), 303);
 };
 
+// В обход Proxy идут /_next и пути с точкой в первом сегменте, включая вложенные пути.
 export const config = {
   matcher: "/((?!_next(?:/|$)|[^/]*\\.).*)",
 };
