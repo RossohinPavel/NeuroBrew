@@ -1,11 +1,22 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { rotateSessionTokens } from "@/entities/session";
+import {
+  getSessionRefreshRedirectUrl,
+  hasAccessToken,
+  hasNoSessionCookies,
+} from "@/entities/session";
 
 
-export const proxy = async (request: NextRequest) => {
-  const response = NextResponse.next();
+export const proxy = (request: NextRequest) => {
+  // eslint-disable-next-line no-console
+  console.log(`[proxy] ${request.method} ${request.nextUrl.pathname}`);
 
-  await rotateSessionTokens(request.cookies, response.cookies);
+  if (hasAccessToken(request.cookies) || hasNoSessionCookies(request.cookies)) {
+    return NextResponse.next();
+  }
 
-  return response;
+  return NextResponse.redirect(getSessionRefreshRedirectUrl(request.nextUrl), 303);
+};
+
+export const config = {
+  matcher: "/((?!_next|\\.well-known(?:/|$)).*)",
 };
