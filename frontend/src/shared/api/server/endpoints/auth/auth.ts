@@ -257,7 +257,7 @@ export const webRefresh = async (params?: WebRefreshParams, options?: RequestIni
   const res = await fetch(getWebRefreshUrl(params),
   {
     ...options,
-    method: 'POST'
+    method: 'GET'
 
 
   }

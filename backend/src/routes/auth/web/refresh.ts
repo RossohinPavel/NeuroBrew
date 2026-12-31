@@ -15,8 +15,9 @@ export const refreshRoute: RouteOptions<
   ServerResponse,
   { Querystring: contracts.WebRefreshQuery }
 > = {
-  method: "POST",
+  method: "GET",
   url: "/refresh",
+  exposeHeadRoute: false,
   schema: {
     operationId: "webRefresh",
     summary: "Refresh authentication",
@@ -37,6 +38,8 @@ export const refreshRoute: RouteOptions<
   },
   // Продлевает действующую сессию и перевыпускает её токены.
   handler: async (request, reply) => {
+    reply.header("Cache-Control", "no-store");
+
     const currentRefreshToken = request.cookies[Cookie.refreshToken.name];
     if (!currentRefreshToken) {
       throw request.server.httpErrors.unauthorized("Invalid refresh token");

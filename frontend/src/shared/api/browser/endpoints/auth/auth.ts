@@ -5,13 +5,22 @@
  * OpenAPI spec version: 1.0.0
  */
 import {
-  useMutation
+  useMutation,
+  useQuery
 } from '@tanstack/react-query';
 import type {
+  DataTag,
+  DefinedInitialDataOptions,
+  DefinedUseQueryResult,
   MutationFunction,
   QueryClient,
+  QueryFunction,
+  QueryKey,
+  UndefinedInitialDataOptions,
   UseMutationOptions,
-  UseMutationResult
+  UseMutationResult,
+  UseQueryOptions,
+  UseQueryResult
 } from '@tanstack/react-query';
 
 import type {
@@ -44,6 +53,21 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+
+const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
+  const result = { queryKey } as T & { queryKey: K };
+  for (const key of Object.keys(query)) {
+    // The explicit queryKey always wins, matching the previous
+    // `{ ...query, queryKey }` spread where it was set last.
+    if (key === 'queryKey') continue;
+    Object.defineProperty(result, key, {
+      enumerable: true,
+      configurable: true,
+      get: () => (query as Record<string, unknown>)[key],
+    });
+  }
+  return result;
+};
 
 export const getWebRegisterUrl = () => {
 
@@ -345,7 +369,7 @@ export const webRefresh = async (params?: WebRefreshParams, options?: RequestIni
   const res = await (fetchFn ?? fetch)(getWebRefreshUrl(params),
   {
     ...options,
-    method: 'POST'
+    method: 'GET'
 
 
   }
@@ -372,51 +396,90 @@ export const webRefresh = async (params?: WebRefreshParams, options?: RequestIni
 
 
 
-export const getWebRefreshMutationKey = () => ['webRefresh'] as const;
-
-export const getWebRefreshMutationOptions = <TError = globalThis.Error & { info?: void | Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webRefresh>>, TError,WebRefreshMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
-): UseMutationOptions<Awaited<ReturnType<typeof webRefresh>>, TError,WebRefreshMutationVariables, TContext> => {
-
-const mutationKey = getWebRefreshMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, fetch: undefined};
+export const getWebRefreshQueryKey = (params?: WebRefreshParams,) => {
+    const queryKey = [
+    `${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/web/refresh`, ...(params ? [params] : [])
+    ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof webRefresh>>, globalThis.Error & { info?: void | Def0; status?: number }>;
+    }
 
 
+export const getWebRefreshQueryOptions = <TData = Awaited<ReturnType<typeof webRefresh>>, TError = globalThis.Error & { info?: void | Def0; status?: number }>(params?: WebRefreshParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof webRefresh>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
+) => {
+
+const {query: queryOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getWebRefreshQueryKey(params);
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof webRefresh>>, WebRefreshMutationVariables> = (props) => {
-          const {params} = props ?? {};
 
-          return  webRefresh(params,fetchOptions, fetcherFn)
-        }
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof webRefresh>>> = ({ signal }) => webRefresh(params, { signal, ...fetchOptions }, fetcherFn);
 
 
 
 
 
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof webRefresh>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof webRefresh>>, TError> }
+}
 
-  return  { mutationFn, ...mutationOptions }}
+export type WebRefreshQueryResult = NonNullable<Awaited<ReturnType<typeof webRefresh>>>
+export type WebRefreshQueryError = globalThis.Error & { info?: void | Def0; status?: number }
 
-    export type WebRefreshMutationResult = NonNullable<Awaited<ReturnType<typeof webRefresh>>>
 
-    export type WebRefreshMutationError = globalThis.Error & { info?: void | Def0; status?: number }
-    export type WebRefreshMutationVariables = {params?: WebRefreshParams}
-
-    /**
+/**
  * Renews the session and optionally redirects to the internal path in redirectTo.
  * @summary Refresh authentication
  */
-export const useWebRefresh = <TError = globalThis.Error & { info?: void | Def0; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof webRefresh>>, TError,WebRefreshMutationVariables, TContext>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof webRefresh>>,
-        TError,
-        WebRefreshMutationVariables,
-        TContext
-      > => {
-      return useMutation(getWebRefreshMutationOptions(options), queryClient);
-    }
+export function useWebRefresh<TData = Awaited<ReturnType<typeof webRefresh>>, TError = globalThis.Error & { info?: void | Def0; status?: number }>(
+ params: undefined |  WebRefreshParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof webRefresh>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof webRefresh>>,
+          TError,
+          Awaited<ReturnType<typeof webRefresh>>
+        > , 'initialData'
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof webRefresh>>, TError> }
+/**
+ * Renews the session and optionally redirects to the internal path in redirectTo.
+ * @summary Refresh authentication
+ */
+export function useWebRefresh<TData = Awaited<ReturnType<typeof webRefresh>>, TError = globalThis.Error & { info?: void | Def0; status?: number }>(
+ params?: WebRefreshParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof webRefresh>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof webRefresh>>,
+          TError,
+          Awaited<ReturnType<typeof webRefresh>>
+        > , 'initialData'
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof webRefresh>>, TError> }
+/**
+ * Renews the session and optionally redirects to the internal path in redirectTo.
+ * @summary Refresh authentication
+ */
+export function useWebRefresh<TData = Awaited<ReturnType<typeof webRefresh>>, TError = globalThis.Error & { info?: void | Def0; status?: number }>(
+ params?: WebRefreshParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof webRefresh>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof webRefresh>>, TError> }
+/**
+ * Renews the session and optionally redirects to the internal path in redirectTo.
+ * @summary Refresh authentication
+ */
+export function useWebRefresh<TData = Awaited<ReturnType<typeof webRefresh>>, TError = globalThis.Error & { info?: void | Def0; status?: number }>(
+ params?: WebRefreshParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof webRefresh>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof webRefresh>>, TError> } {
+
+  const queryOptions = getWebRefreshQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof webRefresh>>, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+

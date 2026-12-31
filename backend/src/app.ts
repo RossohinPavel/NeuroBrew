@@ -28,7 +28,7 @@ export const app = fastify({
 // Плагины
 if (ENV.NODE_ENV === "development") {
   app.register(fastifyCors, {
-    origin: ENV.CORS_ALLOWED_ORIGIN,
+    origin: ENV.FRONTEND_ORIGIN,
     methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"],
     credentials: true,
   });

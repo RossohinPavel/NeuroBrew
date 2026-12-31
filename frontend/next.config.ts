@@ -8,6 +8,16 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: false
   },
+  headers() {
+    return [
+      {
+        source: "/:file(favicon\\.ico|NeuroBrew\\.svg)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

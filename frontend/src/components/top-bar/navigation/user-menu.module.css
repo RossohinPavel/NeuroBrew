@@ -1,0 +1,13 @@
+@reference "../../../app/globals.css";
+
+.placeholder {
+  @apply grid size-8 place-items-center rounded-full bg-muted text-muted-foreground;
+}
+
+.popup {
+  @apply min-w-40 rounded-lg bg-popover p-1 text-popover-foreground shadow ring-1 ring-foreground/10;
+}
+
+.link {
+  @apply block rounded-md p-2 text-sm outline-none data-highlighted:bg-muted;
+}

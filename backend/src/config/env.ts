@@ -16,7 +16,7 @@ const EnvSchema = v.object({
     v.string(),
     v.url(),
   ),
-  CORS_ALLOWED_ORIGIN: v.pipe(
+  FRONTEND_ORIGIN: v.pipe(
     v.string(),
     v.url(),
   ),
