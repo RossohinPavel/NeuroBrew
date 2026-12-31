@@ -1,4 +1,3 @@
-import * as contracts from "@shared/contracts";
 import * as tables from "../../../database/index.js";
 import { and, eq, gt, isNull } from "drizzle-orm";
 import { createHash, randomBytes } from "node:crypto";
@@ -6,31 +5,23 @@ import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { Cookie } from "../../../service/auth/cookie.js";
 import type { RouteOptions } from "fastify";
 import type { SignPayloadType } from "@fastify/jwt";
-import { toJsonSchema } from "@valibot/to-json-schema";
 
 
 export const refreshRoute: RouteOptions<
   Server,
   IncomingMessage,
-  ServerResponse,
-  { Querystring: contracts.WebRefreshQuery }
+  ServerResponse
 > = {
-  method: "GET",
+  method: "POST",
   url: "/refresh",
-  exposeHeadRoute: false,
   schema: {
     operationId: "webRefresh",
     summary: "Refresh authentication",
-    description: "Renews the session and optionally redirects to the internal path in redirectTo.",
+    description: "Renews authentication for the current session.",
     tags: ["auth"],
     security: [{ refreshCookieAuth: [] }],
-    querystring: toJsonSchema(contracts.WebRefreshQuerySchema, {
-      typeMode: "input",
-      errorMode: "throw",
-    }),
     response: {
       204: { type: "null" },
-      303: { type: "null" },
       400: { $ref: "HttpError" },
       401: { $ref: "HttpError" },
       500: { $ref: "HttpError" },
@@ -38,8 +29,6 @@ export const refreshRoute: RouteOptions<
   },
   // Продлевает действующую сессию и перевыпускает её токены.
   handler: async (request, reply) => {
-    reply.header("Cache-Control", "no-store");
-
     const currentRefreshToken = request.cookies[Cookie.refreshToken.name];
     if (!currentRefreshToken) {
       throw request.server.httpErrors.unauthorized("Invalid refresh token");
@@ -84,22 +73,15 @@ export const refreshRoute: RouteOptions<
       throw new Error("Access token expiration timestamp is missing");
     }
 
-    reply
+    return reply
+      .code(204)
       .setCookie(Cookie.accessToken.name, accessToken, Cookie.accessToken.options)
       .setCookie(
         Cookie.accessTokenExpiredAt.name,
         String(accessTokenPayload.exp),
         Cookie.accessTokenExpiredAt.options,
       )
-      .setCookie(Cookie.refreshToken.name, refreshToken, Cookie.refreshToken.options);
-
-    const { redirectTo } = request.query;
-    if (redirectTo !== undefined) {
-      // Кодируем пробелы и Unicode для Location, сохраняя уже закодированные части пути.
-      const location = redirectTo.replace(/[^\x21-\x7E]+/gu, encodeURI);
-      return reply.redirect(location, 303);
-    }
-
-    return reply.code(204).send();
+      .setCookie(Cookie.refreshToken.name, refreshToken, Cookie.refreshToken.options)
+      .send();
   },
 };

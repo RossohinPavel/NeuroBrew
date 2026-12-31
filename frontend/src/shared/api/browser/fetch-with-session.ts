@@ -12,7 +12,7 @@ export const fetchWithSession: typeof fetch = async (input, init) => {
 
   if (expiresAt && expiresAt.getTime() < Date.now()) {
     // Параллельные запросы ждут одного перевыпуска токенов.
-    refreshPromise ??= fetch(refreshUrl, { method: "GET", credentials: "include" })
+    refreshPromise ??= fetch(refreshUrl, { method: "POST", credentials: "include" })
       .finally(() => {
         refreshPromise = undefined;
       });
