@@ -18,5 +18,5 @@ export const proxy = (request: NextRequest) => {
 };
 
 export const config = {
-  matcher: "/((?!_next|\\.well-known(?:/|$)).*)",
+  matcher: "/((?!_next(?:/|$)|[^/]*\\.).*)",
 };
