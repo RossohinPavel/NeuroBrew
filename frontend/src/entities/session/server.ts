@@ -57,6 +57,7 @@ export const rotateSessionTokens = async (
   const expiresAt = unixSecondsToDate(expiresAtCookie?.value);
 
   if (refreshToken?.value && expiresAt && expiresAt.getTime() < Date.now()) {
+    // Нужен исходный Response, чтобы перенести Set-Cookie из ответа бэкенда в ответ Next.js.
     const response = await serverFetch(getWebRefreshUrl(), {
       method: "POST",
       headers: {
