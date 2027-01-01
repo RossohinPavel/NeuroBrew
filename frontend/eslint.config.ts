@@ -93,8 +93,18 @@ const eslintConfig = defineConfig([
           before: true,
         },
       ],
+      "@stylistic/list-style": [
+        "error",
+        {
+          overrides: {
+            "{}": { singleLine: { spacing: "always" } },
+            "[]": "off",
+            "()": "off",
+            "<>": "off",
+          },
+        },
+      ],
       "@stylistic/max-len": ["error", { code: 100 }],
-      "@stylistic/object-curly-spacing": ["error", "always"],
       "@stylistic/quotes": ["error", "double"],
       "@stylistic/semi": ["error", "always"],
       "@stylistic/space-before-blocks": ["error", "always"],
