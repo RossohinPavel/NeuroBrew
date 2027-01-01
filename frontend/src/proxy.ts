@@ -1,5 +1,5 @@
-import { NextResponse, type NextRequest } from "next/server";
 import { parseSetCookie } from "cookie";
+import { NextResponse, type NextRequest } from "next/server";
 import { getSessionRefreshOptions } from "@/entities/session";
 import { webRefresh } from "@/shared/api/server/endpoints/auth/auth";
 

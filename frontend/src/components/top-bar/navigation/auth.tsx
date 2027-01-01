@@ -1,11 +1,9 @@
 "use client";
 
-import { RiUser3Line } from "@remixicon/react";
 import { cn } from "cn";
 import Link from "next/link";
 import { useState } from "react";
-import { useAuthFetch } from "@/entities/auth";
-import { useGetUser } from "@/shared/api/generated/endpoints/user/user";
+import type { GetUser200 } from "@/shared/api/server/models/getUser200";
 import { Avatar, AvatarFallback, AvatarImage } from "@/shared/shadcn/ui/avatar";
 import { Button } from "@/shared/shadcn/ui/button";
 import {
@@ -17,36 +15,20 @@ import {
   NavigationMenuTrigger,
 } from "@/shared/shadcn/ui/navigation-menu";
 import { Separator } from "@/shared/shadcn/ui/separator";
-import { buildUriPath } from "@/shared/utils";
 
 
 /** Отображает навигацию для авторизованного пользователя. */
-export function AuthenticatedNavigation({ className }: { className?: string }) {
-  const fetcher = useAuthFetch();
-  const { data: user } = useGetUser({
-    fetcher,
-    query: {
-      staleTime: 5 * 60 * 1000,
-      gcTime: 10 * 60 * 1000,
-    },
-  });
+export function AuthenticatedNavigation({
+  user,
+  className,
+}: {
+  user: GetUser200;
+  className?: string;
+}) {
   const [value, setValue] = useState<string | null>(null);
 
-  if (user === undefined) {
-    return (
-      <div className={cn("flex items-center", className)}>
-        <Avatar className="items-center justify-center bg-muted text-muted-foreground">
-          <RiUser3Line
-            className="size-4"
-            aria-hidden="true"
-          />
-        </Avatar>
-      </div>
-    );
-  }
-
   const { avatar, username } = user;
-  const profileHref = buildUriPath(username);
+  const profileHref = encodeURI(`/${username}`);
 
   return (
     <NavigationMenu

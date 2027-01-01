@@ -1,10 +1,9 @@
 import { Inter } from "next/font/google";
-import type { Metadata } from "next";
-import "./globals.css";
 import { TopBar } from "@/components/top-bar";
-import { isAuthorized } from "@/entities/session";
 import { QueryProvider } from "@/shared/api/browser/query-provider";
 import { cn } from "@/shared/shadcn/utils";
+import type { Metadata } from "next";
+import "./globals.css";
 
 
 const inter = Inter({
@@ -18,9 +17,7 @@ export const metadata: Metadata = {
 
 export const instant = false;
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const authorized = await isAuthorized();
-
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ru"
@@ -28,7 +25,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-dvh flex-col">
         <QueryProvider>
-          <TopBar authorized={authorized} />
+          <TopBar />
           {children}
         </QueryProvider>
       </body>

@@ -11,6 +11,21 @@ import { unixSecondsToDate } from "@/shared/utils";
 import type { NextRequest } from "next/server";
 
 
+export const getSessionOptions = async () => {
+  const cookieStore = await cookies();
+  const accessToken = cookieStore.get(ACCESS_TOKEN_COOKIE_NAME)?.value;
+
+  if (!accessToken) {
+    return undefined;
+  }
+
+  return {
+    headers: {
+      Cookie: `${ACCESS_TOKEN_COOKIE_NAME}=${accessToken}`,
+    },
+  };
+};
+
 export const getSessionRefreshOptions = (cookieStore: Pick<NextRequest["cookies"], "get">) => {
   const refreshToken = cookieStore.get(REFRESH_TOKEN_COOKIE_NAME)?.value;
   const expiresAt = unixSecondsToDate(cookieStore.get(ACCESS_TOKEN_EXPIRED_AT_COOKIE_NAME)?.value);
