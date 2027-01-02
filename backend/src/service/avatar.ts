@@ -11,8 +11,4 @@ export class Avatar extends FastifyClassPlugin {
       .toBuffer()
       .catch(() => undefined);
   }
-
-  toDataUrl(data: Buffer): string {
-    return `data:image/webp;base64,${data.toString("base64")}`;
-  }
 }

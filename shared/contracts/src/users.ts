@@ -13,5 +13,10 @@ export const PublicUserResponseSchema = v.object({
   createdAt: v.string(),
 });
 
+export const GetAvatarParamsSchema = v.object({
+  uuid: v.pipe(v.string(), v.uuid()),
+});
+
 export type LookupUserQuery = v.InferInput<typeof LookupUserQuerySchema>;
 export type PublicUserResponse = v.InferOutput<typeof PublicUserResponseSchema>;
+export type GetAvatarParams = v.InferInput<typeof GetAvatarParamsSchema>;

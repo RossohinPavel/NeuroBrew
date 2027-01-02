@@ -182,3 +182,134 @@ export function useLookupUser<TData = Awaited<ReturnType<typeof lookupUser>>, TE
 
 
 
+export const getGetAvatarUrl = (uuid: string,) => {
+
+
+
+
+  return `${process.env.NEXT_PUBLIC_BACKEND_URL}/users/avatar/${uuid}`
+}
+
+/**
+ * Returns the public WebP avatar identified by its UUID.
+ * @summary Get a user's avatar
+ */
+export const getAvatar = async (uuid: string, options?: RequestInit, fetchFn?: typeof globalThis.fetch): Promise<Blob> => {
+
+  const res = await (fetchFn ?? fetch)(getGetAvatarUrl(uuid),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+  if (!res.ok) {
+    const errorBody = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+    const err: globalThis.Error & {info?: Blob, status?: number} = new globalThis.Error();
+    err.status = res.status;
+    try {
+      err.info = errorBody ? JSON.parse(errorBody) : {};
+    } catch (cause) {
+      Object.defineProperty(err, 'cause', { value: cause, configurable: true, writable: true });
+    }
+    throw err;
+  }
+  const body = [204, 205, 304].includes(res.status) ? null : await res.blob();
+  const data: Blob = body as Blob
+  return data
+}
+
+
+
+
+
+export const getGetAvatarQueryKey = (uuid: string,) => {
+    const queryKey = [
+    `${process.env.NEXT_PUBLIC_BACKEND_URL}/users/avatar/${uuid}`
+    ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getAvatar>>, globalThis.Error & { info?: Def0; status?: number }>;
+    }
+
+
+export const getGetAvatarQueryOptions = <TData = Awaited<ReturnType<typeof getAvatar>>, TError = globalThis.Error & { info?: Def0; status?: number }>(uuid: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAvatar>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
+) => {
+
+const {query: queryOptions, fetch: fetchOptions, fetcher: fetcherFn} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAvatarQueryKey(uuid);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAvatar>>> = ({ signal }) => getAvatar(uuid, { signal, ...fetchOptions }, fetcherFn);
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: uuid !== null && uuid !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAvatar>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAvatar>>, TError> }
+}
+
+export type GetAvatarQueryResult = NonNullable<Awaited<ReturnType<typeof getAvatar>>>
+export type GetAvatarQueryError = globalThis.Error & { info?: Def0; status?: number }
+
+
+/**
+ * Returns the public WebP avatar identified by its UUID.
+ * @summary Get a user's avatar
+ */
+export function useGetAvatar<TData = Awaited<ReturnType<typeof getAvatar>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
+ uuid: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAvatar>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAvatar>>,
+          TError,
+          Awaited<ReturnType<typeof getAvatar>>
+        > , 'initialData'
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAvatar>>, TError> }
+/**
+ * Returns the public WebP avatar identified by its UUID.
+ * @summary Get a user's avatar
+ */
+export function useGetAvatar<TData = Awaited<ReturnType<typeof getAvatar>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
+ uuid: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAvatar>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAvatar>>,
+          TError,
+          Awaited<ReturnType<typeof getAvatar>>
+        > , 'initialData'
+      >, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAvatar>>, TError> }
+/**
+ * Returns the public WebP avatar identified by its UUID.
+ * @summary Get a user's avatar
+ */
+export function useGetAvatar<TData = Awaited<ReturnType<typeof getAvatar>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
+ uuid: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAvatar>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAvatar>>, TError> }
+/**
+ * Returns the public WebP avatar identified by its UUID.
+ * @summary Get a user's avatar
+ */
+export function useGetAvatar<TData = Awaited<ReturnType<typeof getAvatar>>, TError = globalThis.Error & { info?: Def0; status?: number }>(
+ uuid: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAvatar>>, TError, TData>>, fetch?: RequestInit, fetcher?: typeof globalThis.fetch}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAvatar>>, TError> } {
+
+  const queryOptions = getGetAvatarQueryOptions(uuid,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAvatar>>, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+

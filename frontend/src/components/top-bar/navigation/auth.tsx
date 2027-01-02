@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import Link from "next/link";
 import { useState } from "react";
+import { getGetAvatarUrl } from "@/shared/api/browser/endpoints/users/users";
 import type { GetUser200 } from "@/shared/api/server/models/getUser200";
 import { Avatar, AvatarFallback, AvatarImage } from "@/shared/shadcn/ui/avatar";
 import { Button } from "@/shared/shadcn/ui/button";
@@ -27,7 +28,7 @@ export function AuthenticatedNavigation({
 }) {
   const [value, setValue] = useState<string | null>(null);
 
-  const { avatar, username } = user;
+  const { avatarUuid, username } = user;
   const profileHref = encodeURI(`/${username}`);
 
   return (
@@ -61,10 +62,10 @@ export function AuthenticatedNavigation({
             }
           >
             <Avatar className="overflow-hidden">
-              {avatar && (
+              {avatarUuid && (
                 <AvatarImage
                   className="absolute inset-0"
-                  src={avatar}
+                  src={getGetAvatarUrl(avatarUuid)}
                   alt=""
                 />
               )}

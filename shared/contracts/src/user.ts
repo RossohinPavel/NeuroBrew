@@ -5,7 +5,7 @@ import * as fields from "./fields.js";
 export const UserResponseSchema = v.object({
   id: v.number(),
   username: v.string(),
-  avatar: v.nullable(v.string()),
+  avatarUuid: v.nullable(v.pipe(v.string(), v.uuid())),
 });
 
 export const ChangeUsernameRequestSchema = v.object({

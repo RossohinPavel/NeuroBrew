@@ -78,3 +78,62 @@ export const lookupUser = async (params: LookupUserParams, options?: RequestInit
 }
 
 
+export type getAvatarResponse200 = {
+  data: Blob
+  status: 200
+}
+
+export type getAvatarResponse400 = {
+  data: Def0
+  status: 400
+}
+
+export type getAvatarResponse404 = {
+  data: Def0
+  status: 404
+}
+
+export type getAvatarResponse500 = {
+  data: Def0
+  status: 500
+}
+
+export type getAvatarResponseSuccess = (getAvatarResponse200) & {
+  headers: Headers;
+};
+export type getAvatarResponseError = (getAvatarResponse400 | getAvatarResponse404 | getAvatarResponse500) & {
+  headers: Headers;
+};
+
+export type getAvatarResponse = (getAvatarResponseSuccess | getAvatarResponseError)
+
+export const getGetAvatarUrl = (uuid: string,) => {
+
+
+
+
+  return `${process.env.BACKEND_ORIGIN}/users/avatar/${uuid}`
+}
+
+/**
+ * Returns the public WebP avatar identified by its UUID.
+ * @summary Get a user's avatar
+ */
+export const getAvatar = async (uuid: string, options?: RequestInit): Promise<getAvatarResponse> => {
+
+  const res = await fetch(getGetAvatarUrl(uuid),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.blob();
+  const data: getAvatarResponse['data'] = body as getAvatarResponse['data']
+  return { data, status: res.status, headers: res.headers } as getAvatarResponse
+}
+
+

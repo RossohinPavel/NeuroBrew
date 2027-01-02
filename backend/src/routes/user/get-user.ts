@@ -38,7 +38,7 @@ export const getUserRoute: RouteOptions<
       .select({
         id: tables.user.id,
         username: tables.user.username,
-        avatar: tables.avatar.data,
+        avatarUuid: tables.avatar.uuid,
       })
       .from(tables.user)
       .leftJoin(tables.avatar, eq(tables.avatar.userId, tables.user.id))
@@ -52,7 +52,7 @@ export const getUserRoute: RouteOptions<
     return reply.code(200).send({
       id: user.id,
       username: user.username,
-      avatar: user.avatar ? request.server.service.avatar.toDataUrl(user.avatar) : null,
+      avatarUuid: user.avatarUuid,
     });
   },
 };
